@@ -55,6 +55,22 @@ code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.9
 details{max-width:760px;border-bottom:1px solid var(--line)}
 summary{padding:14px 0;font-weight:700;cursor:pointer}
 details>*:not(summary){margin-bottom:14px}
+main>form{margin-bottom:52px}
+.go{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:light-dark(#0c2b23,#ffc629);color:light-dark(#fff,#0c2b23);font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.go:hover{filter:brightness(1.15)}.go:disabled{opacity:.6;cursor:wait}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:8px}.row input{flex:1 1 220px;margin:0}
+#quiz{background:var(--tint);border-radius:14px;padding:clamp(20px,4vw,44px);margin-bottom:52px}
+#preguntas>*+.go,#resultado>*+*{margin-top:14px}#resultado{margin-top:26px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:14px;font:700 21px/1.2 "Familjen Grotesk",system-ui,sans-serif}
+legend~*{clear:both}
+.read{font-size:19px;line-height:1.65;max-width:62ch;margin-bottom:12px}
+fieldset pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);color:#e6f5ec;border-radius:8px;padding:14px 16px;margin-bottom:14px;max-width:760px}
+.ask{font-weight:700;margin-bottom:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:8px;cursor:pointer;max-width:66ch}
+.opt:hover,.opt:has(:checked){background:var(--bg)}.opt input{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:light-dark(#1c7a4f,#ffc629)}
+.mark{margin-top:8px;font-weight:700}.mark:not(:empty){background:var(--bg);padding:12px 14px;border-radius:8px;max-width:760px}
+.score{font:700 clamp(32px,4vw,46px)/1.1 "Familjen Grotesk",system-ui,sans-serif}
 footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 @media(max-width:860px){.hero,.body{grid-template-columns:minmax(0,1fr)}.toc{position:static}.body{padding-top:32px}}
 @media(max-width:480px){.cmd{display:block}.cmd button{width:100%;border-left:0;border-top:1px solid #e6f5ec33;border-radius:0 0 8px 8px}}
@@ -96,9 +112,16 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 <li><a href="#paso-7">7. Úsala con un repositorio</a></li>
 <li><a href="#errores">Si algo falla</a></li>
 <li><a href="#cuidados">Cuida tu llave</a></li>
+<li><a href="#quiz">Quiz de lectura</a></li>
 </ol>
 </nav>
 <main id="contenido">
+<form id="alumno" class="mail">
+<label for="nombre">Tu nombre o apodo</label>
+<div class="row"><input id="nombre" autocomplete="nickname" maxlength="40" required aria-describedby="nombre-nota"><button class="go">Guardar mi avance</button></div>
+<small id="nombre-nota">Se guardan tu nombre, los pasos que marcas y tus respuestas del quiz. El resultado del quiz se publica en el canal de Slack del curso, donde lo ven los demás.</small>
+<p id="nombre-aviso" role="status"></p>
+</form>
 <section id="paso-1">
 <h2>1. Prepara la terminal</h2>
 <p>Abre la terminal con <strong>Ctrl + Alt + T</strong>. Instala Git, SSH y <code>xclip</code>, que sirve para copiar texto al portapapeles:</p>
@@ -213,6 +236,12 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
 <li>Si olvidas la frase de contraseña no se puede recuperar. Crea una llave nueva y reemplaza la anterior en GitHub.</li>
 </ul>
 </section>
+<section id="quiz">
+<h2>Quiz de lectura</h2>
+<p>Son diez situaciones cortas. <strong>Lee cada una completa antes de elegir</strong>: a veces la respuesta depende de una sola palabra o de una línea de la terminal.</p>
+<p>No hay límite de tiempo y puedes volver al manual cuando quieras. Se aprueba con ocho aciertos. Si fallas, te diremos qué parte releer.</p>
+<form id="preguntas"></form>
+</section>
 <p>Fuente: <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh" target="_blank" rel="noopener">documentación oficial de GitHub</a>, consultada en diciembre de 2026. Las páginas en español pueden mostrar todavía otro tipo de llave, <code>ed25519</code>.</p>
 </main>
 </div>
@@ -237,7 +266,7 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
     box.type = 'checkbox';
     box.id = `listo-${step.id}`;
     box.checked = saved.includes(step.id);
-    box.addEventListener('change', () => { save(doneIds()); render(); });
+    box.addEventListener('change', () => { save(doneIds()); render(); syncProgress(); });
     label.append(box, 'Paso listo');
     step.append(label);
   }
@@ -291,6 +320,215 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
     if (!showEmail()) emailNotice.textContent = 'Revisa el correo: no se puede usar así en el comando.';
   });
   showEmail(); // El navegador puede restaurar el campo al recargar.
+
+  // --- Avance y quiz ---------------------------------------------------------
+  const SYNC_DELAY_MS = 1500;
+  const REQUEST_TIMEOUT_MS = 15000;
+  const API = 'https://manuales-aprender.cswni.workers.dev';
+  const MANUAL = 'llaves-ssh-github';
+  const STUDENT_KEY = 'alumno'; // compartido por todos los manuales
+  const BEST_KEY = `quiz-${MANUAL}`;
+  const NAME = /^[\p{L}\p{M}][\p{L}\p{M}\p{N}' -]{1,39}$/u; // igual que en servicio/worker.js
+
+  // Los ids deben coincidir con servicio/quizzes.js, que tiene la clave de respuestas.
+  const QUESTIONS = [{
+    id: 'companero',
+    read: 'Ana quiere ayudar a Luis a conectar su computadora con GitHub. Le escribe: «Mándame tu archivo id_ecdsa por correo y yo lo agrego a tu cuenta».',
+    ask: '¿Qué debería hacer Luis?',
+    options: { a: 'Enviarlo, porque Ana lo agregará a la cuenta de Luis y no a la suya.', b: 'No enviarlo: ese es el archivo privado. A GitHub solo se le da el que termina en .pub.', c: 'Enviarlo por chat en vez de por correo, porque es más seguro.' },
+    review: ['cuidados', 'Cuida tu llave'],
+  }, {
+    id: 'listado',
+    read: 'Marta sigue el paso 2 y la terminal le muestra esto:',
+    code: '$ ls -al ~/.ssh\n-rw------- 1 marta marta  120 config\n-rw-r--r-- 1 marta marta  978 known_hosts',
+    ask: '¿Qué le toca hacer ahora?',
+    options: { a: 'Saltar al paso 4, porque la carpeta ya tiene dos archivos.', b: 'Agregar known_hosts a GitHub.', c: 'Crear su llave con el paso 3.' },
+    review: ['paso-2', 'Paso 2'],
+  }, {
+    id: 'sobrescribir',
+    read: 'Pedro ya usa una llave para entrar al servidor de su trabajo. Hoy ejecuta ssh-keygen, pulsa Enter en la primera pregunta y lee:',
+    code: '/home/pedro/.ssh/id_ecdsa already exists.\nOverwrite (y/n)?',
+    ask: '¿Qué debe responder para no perder su acceso al servidor?',
+    options: { a: 'n', b: 'y', c: 'Cualquiera de las dos: la llave del trabajo está en el servidor.' },
+    review: ['paso-3', 'Paso 3'],
+  }, {
+    id: 'invisible',
+    read: 'Al crear su llave, Rosa escribe la frase de contraseña. En la pantalla no aparece nada: ni letras, ni puntos, ni asteriscos.',
+    ask: '¿Qué está pasando?',
+    options: { a: 'El teclado dejó de responder y debe cerrar la terminal.', b: 'Es normal: la terminal oculta lo que escribe. Debe terminar y pulsar Enter.', c: 'La frase quedó vacía y la llave no tendrá protección.' },
+    review: ['paso-3', 'Paso 3'],
+  }, {
+    id: 'config',
+    read: 'En el archivo de configuración, Diego lee estas líneas:',
+    code: 'Host github.com\n    IdentityFile ~/.ssh/id_ecdsa\n    AddKeysToAgent yes',
+    ask: '¿Para qué sirve la última línea?',
+    options: { a: 'Para recordar la llave durante la sesión y no pedirle la frase cada vez.', b: 'Para agregar la llave a su cuenta de GitHub automáticamente.', c: 'Para crear una llave nueva cada vez que se conecta.' },
+    review: ['paso-4', 'Paso 4'],
+  }, {
+    id: 'portapapeles',
+    read: 'Elena copió su llave y la pegó en el formulario de GitHub. Antes de guardar, se fija en cómo empieza el texto:',
+    code: '-----BEGIN OPENSSH PRIVATE KEY-----',
+    ask: '¿Qué debe hacer?',
+    options: { a: 'Guardarla: todas las llaves de SSH empiezan así.', b: 'Borrar solo esa primera línea y guardar el resto.', c: 'No guardarla y copiar el archivo que termina en .pub.' },
+    review: ['paso-5', 'Paso 5'],
+  }, {
+    id: 'huella',
+    read: 'Es la primera vez que Tomás se conecta a GitHub. SSH le muestra la huella del servidor. Él la busca en la lista oficial de GitHub y no la encuentra.',
+    ask: 'SSH le pregunta si quiere continuar. ¿Qué responde?',
+    options: { a: 'yes, porque la primera vez siempre aparece esa pregunta.', b: 'no, porque podría no estar hablando con GitHub.', c: 'yes, y después compara la huella otra vez.' },
+    review: ['paso-6', 'Paso 6'],
+  }, {
+    id: 'exito',
+    read: 'Sofía prueba su conexión y recibe este mensaje:',
+    code: "Hi sofia! You've successfully authenticated, but GitHub does not provide shell access.",
+    ask: '¿Qué significa?',
+    options: { a: 'Todo funciona. GitHub la reconoció; solo aclara que no ofrece una terminal.', b: 'GitHub rechazó su llave y debe crear otra.', c: 'Le falta pagar para tener acceso completo.' },
+    review: ['paso-6', 'Paso 6'],
+  }, {
+    id: 'direccion',
+    read: 'Hace un mes, Julio descargó un proyecto con una dirección que empieza por https://. Ya configuró su llave SSH, pero en ese proyecto GitHub le sigue pidiendo usuario y contraseña.',
+    ask: '¿Qué debe hacer?',
+    options: { a: 'Crear otra llave solo para ese proyecto.', b: 'Repetir ssh-add hasta que deje de pedirla.', c: 'Cambiar la dirección del proyecto por la que empieza por git@github.com:' },
+    review: ['paso-7', 'Paso 7'],
+  }, {
+    id: 'perdida',
+    read: 'A Carmen le robaron la computadora. Tenía ahí la llave que usa con GitHub, y también tiene otra computadora con una llave diferente.',
+    ask: '¿Qué es lo más importante que debe hacer en GitHub?',
+    options: { a: 'Borrar la llave de la computadora robada. La otra puede seguir usándola.', b: 'Borrar todos sus repositorios.', c: 'Nada: sin la computadora, la llave deja de funcionar.' },
+    review: ['cuidados', 'Cuida tu llave'],
+  }];
+
+  const byId = id => document.getElementById(id);
+  const element = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const readStore = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const writeStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sin almacenamiento */ } };
+
+  const post = async (path, data) => {
+    const response = await fetch(API + path, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    }).catch(() => { throw new Error('No hay conexión con el servicio. Revisa tu internet e inténtalo de nuevo.'); });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) throw new Error(body.error || 'Algo falló al guardar. Inténtalo de nuevo.');
+    return body;
+  };
+
+  const storedStudent = readStore(STUDENT_KEY);
+  let student = typeof storedStudent?.id === 'string' && NAME.test(storedStudent.nombre) ? storedStudent : null;
+  const payload = extra => ({ alumno: student.id, nombre: student.nombre, manual: MANUAL, pasos: doneIds(), ...extra });
+  byId('nombre').value = student?.nombre ?? '';
+
+  // Los envíos van en fila para que un avance viejo no reemplace a uno nuevo.
+  // La espera junta varios pasos marcados seguidos en una sola solicitud.
+  let queue = Promise.resolve();
+  let syncTimer;
+  const syncProgress = () => {
+    clearTimeout(syncTimer);
+    if (student) syncTimer = setTimeout(sendProgress, SYNC_DELAY_MS);
+  };
+  const sendProgress = () => {
+    queue = queue.then(() => post('/progreso', payload())).then(
+      () => { byId('nombre-aviso').textContent = `Avance guardado, ${student.nombre}.`; },
+      error => { byId('nombre-aviso').textContent = error.message; },
+    );
+  };
+
+  const startOver = () => {
+    for (const box of document.querySelectorAll('.done input')) box.checked = false;
+    save([]);
+    render();
+    writeStore(BEST_KEY, null);
+    quizForm.reset();
+    result.replaceChildren();
+    for (const mark of quizForm.querySelectorAll('.mark')) mark.replaceChildren();
+  };
+
+  const saveStudent = () => {
+    const nombre = byId('nombre').value.trim();
+    if (!NAME.test(nombre)) {
+      byId('nombre-aviso').textContent = 'Escribe un nombre de 2 a 40 letras, sin símbolos.';
+      byId('nombre').focus();
+      return false;
+    }
+    const hasNewName = student && student.nombre.toLowerCase() !== nombre.toLowerCase();
+    const isSomeoneElse = hasNewName
+      && confirm(`Esta computadora tiene el avance de ${student.nombre}. ¿Eres otra persona?\n\nAceptar: empezar de cero como ${nombre}.\nCancelar: soy la misma persona y solo cambio mi nombre.`);
+    if (isSomeoneElse) startOver();
+    student = { id: isSomeoneElse || !student ? crypto.randomUUID() : student.id, nombre };
+    writeStore(STUDENT_KEY, student);
+    return true;
+  };
+  byId('alumno').addEventListener('submit', event => {
+    event.preventDefault();
+    if (saveStudent()) sendProgress();
+  });
+
+  const shuffle = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+  const quizForm = byId('preguntas');
+  for (const [index, question] of QUESTIONS.entries()) {
+    const options = shuffle(Object.entries(question.options)).map(([value, text]) => element('label', { className: 'opt' },
+      element('input', { type: 'radio', name: question.id, value, required: true }), element('span', { textContent: text })));
+    const fieldset = element('fieldset', { id: `pregunta-${question.id}` },
+      element('legend', { textContent: `Situación ${index + 1}` }),
+      element('p', { className: 'read', textContent: question.read }),
+      ...(question.code ? [element('pre', { textContent: question.code, tabIndex: 0 })] : []),
+      element('p', { className: 'ask', textContent: question.ask }),
+      ...options,
+      element('div', { className: 'mark', id: `correccion-${question.id}` }));
+    fieldset.setAttribute('aria-describedby', `correccion-${question.id}`);
+    quizForm.append(fieldset);
+  }
+  const submit = element('button', { className: 'go', textContent: 'Enviar mis respuestas' });
+  const result = element('div', { id: 'resultado', tabIndex: -1 });
+  result.setAttribute('role', 'status');
+  quizForm.append(element('p', { textContent: 'Al enviar, tu nombre y tu resultado se publican en el canal de Slack del curso.' }), submit, result);
+
+  const best = readStore(BEST_KEY);
+  if (Number.isInteger(best)) result.append(element('p', { textContent: `Tu mejor resultado hasta ahora: ${best} de ${QUESTIONS.length}.` }));
+
+  const showMarks = wrongIds => {
+    for (const { id, review: [anchor, label] } of QUESTIONS) {
+      const mark = quizForm.querySelector(`#pregunta-${id} .mark`);
+      mark.replaceChildren(...(wrongIds.includes(id)
+        ? ['Todavía no. Vuelve a leer: ', element('a', { href: `#${anchor}`, textContent: label })]
+        : ['Correcto ✓']));
+    }
+  };
+  const clearMark = event => { event.target.closest('fieldset')?.querySelector('.mark').replaceChildren(); };
+  quizForm.addEventListener('change', clearMark);
+
+  const showResult = data => {
+    showMarks(data.fallos);
+    result.replaceChildren(
+      element('p', { className: 'score', textContent: `${data.aciertos} de ${data.total}` }),
+      element('p', { textContent: data.aprobado
+        ? 'Aprobaste. Leíste con atención y ya puedes usar tu llave con confianza.'
+        : 'Aún no llegas a ocho. Relee las partes señaladas arriba, cambia esas respuestas y envía de nuevo.' }),
+      element('p', { textContent: `${data.enviado ? 'Tu resultado se guardó y se envió a Slack.' : 'Tu resultado se guardó, pero no se pudo enviar a Slack.'} Mejor resultado: ${data.mejor} de ${data.total}.` }));
+    result.focus();
+  };
+
+  quizForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!saveStudent()) return;
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    try {
+      const data = await post('/resultados', payload({ respuestas: Object.fromEntries(new FormData(quizForm)) }));
+      writeStore(BEST_KEY, data.mejor);
+      showResult(data);
+    } catch (error) {
+      result.replaceChildren(element('p', { className: 'note', textContent: error.message }));
+      result.focus();
+    } finally {
+      submit.disabled = false;
+      submit.textContent = 'Enviar mis respuestas';
+    }
+  });
 }
 </script>
 </body>
