@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Llaves SSH en GitHub</title>
+<meta name="description" content="Cómo crear una llave SSH en Linux Mint, agregarla a GitHub y comprobar que funciona, paso a paso.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2b23'/%3E%3Cpath d='M8 10l6 6-6 6M17 22h8' fill='none' stroke='%23ffc629' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1d18);--ink:light-dark(#0c2b23,#e6f5ec);--soft:light-dark(#40594f,#a9c4b7);
+--field:light-dark(#93dfb4,#14483a);--line:light-dark(#0c2b2326,#e6f5ec2b);--tint:light-dark(#e9f7ef,#12332a);
+--warn:light-dark(#ffe9a8,#4a3a08);--key:#ffc629;--dark:#0c2b23;--focus:light-dark(#b3261e,#ffc629)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.8vw,54px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px}
+p,ul,ol{margin:0;max-width:66ch}li+li{margin-top:6px}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:10px;z-index:9}
+.top{background:var(--field);padding-bottom:36px}
+header .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:12px}
+header a{padding-block:10px}.brand{font-weight:700;font-size:20px;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-top:20px}
+.hero p{font-size:19px;margin-top:18px}
+.hero svg{display:block;width:100%;height:auto}
+.body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:48px 72px}
+.toc{position:sticky;top:24px;align-self:start}
+.toc ol{list-style:none;padding:0;margin-top:10px}
+.toc li+li{margin:0}.toc a{display:block;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{text-decoration:underline}.toc a.ok::after{content:" ✓";font-weight:700}
+progress{width:100%;height:10px;accent-color:light-dark(#1c7a4f,#ffc629)}
+main>section{padding-bottom:52px}main>section>*+*{margin-top:16px}
+.cmd{position:relative;max-width:760px;background:var(--dark);color:#e6f5ec;border-radius:8px;display:flex;align-items:stretch}
+pre{margin:0;overflow-x:auto;font:16px/1.55 ui-monospace,"DejaVu Sans Mono",Consolas,monospace}
+.cmd pre{flex:1;padding:16px}
+.cmd button{flex:none;min-width:88px;min-height:44px;border:0;border-left:1px solid #e6f5ec33;background:none;color:var(--key);font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;border-radius:0 8px 8px 0}
+.cmd button:hover{background:#ffffff14}
+.out{max-width:760px;border:1px solid var(--line);border-radius:8px;padding:12px 16px 14px}
+.out b{display:block;font-size:15px;color:var(--soft)}.out pre{font-size:15px}
+code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}
+:is(p,li,summary) code{background:var(--tint);padding:1px 5px;border-radius:4px}
+.note{background:var(--warn);padding:16px 18px;border-radius:8px;max-width:760px}
+.mail{background:var(--tint);padding:18px;border-radius:8px;max-width:760px}
+.mail label{font-weight:700;display:block}
+.mail input{display:block;width:100%;max-width:420px;min-height:46px;margin-block:8px;padding:8px 12px;font:16px "Atkinson Hyperlegible",system-ui,sans-serif;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
+.mail small{font-size:15px;color:var(--soft)}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:light-dark(#1c7a4f,#ffc629)}
+details{max-width:760px;border-bottom:1px solid var(--line)}
+summary{padding:14px 0;font-weight:700;cursor:pointer}
+details>*:not(summary){margin-bottom:14px}
+footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
+@media(max-width:860px){.hero,.body{grid-template-columns:minmax(0,1fr)}.toc{position:static}.body{padding-top:32px}}
+@media(max-width:480px){.cmd{display:block}.cmd button{width:100%;border-left:0;border-top:1px solid #e6f5ec33;border-radius:0 0 8px 8px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="top">
+<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#manuales">Todos los manuales</a></div></header>
+<div class="in hero">
+<div>
+<h1>Crea y configura tus llaves SSH en GitHub</h1>
+<p>Al terminar, tu computadora con Linux Mint podrá descargar y subir código a GitHub sin pedirte la contraseña de tu cuenta.</p>
+<p>La idea: creas un par de archivos. El <strong>público</strong> es un candado que le das a GitHub. El <strong>privado</strong> es la única llave que lo abre, y nunca sale de tu computadora.</p>
+</div>
+<svg viewBox="0 0 600 400" role="img" aria-label="La llave privada id_ecdsa se queda en tu computadora; el candado público id_ecdsa.pub se entrega a GitHub">
+<ellipse cx="160" cy="336" rx="140" ry="12" fill="#0c2b23" opacity=".25"/><ellipse cx="470" cy="336" rx="110" ry="12" fill="#0c2b23" opacity=".25"/>
+<path d="M130 250h60l10 84h-80z" fill="#9dbcac"/><path d="M96 324h128v12H96z" fill="#d9ebe1"/>
+<rect x="10" y="40" width="300" height="222" rx="14" fill="#0c2b23"/><rect x="24" y="54" width="272" height="194" rx="5" fill="#1b5a47"/>
+<g transform="rotate(-14 160 150)"><path d="M120 141h150v18H120z" fill="#ffc629"/><path d="M120 151h150v8H120z" fill="#d99a00"/><path d="M212 157h17v30h-17zM241 157h17v22h-17z" fill="#ffc629"/><circle cx="92" cy="150" r="42" fill="#ffc629"/><path d="M92 192a42 42 0 0 0 38-60 48 48 0 0 1-71 44 42 42 0 0 0 33 16z" fill="#d99a00"/><circle cx="80" cy="150" r="16" fill="#1b5a47"/></g>
+<path d="M326 206h38m-13-13l14 13-14 13" fill="none" stroke="#e8472b" stroke-width="8"/>
+<path d="M418 166v-46a52 52 0 0 1 104 0v46" fill="none" stroke="#d9ebe1" stroke-width="22"/>
+<rect x="380" y="160" width="180" height="174" rx="16" fill="#e8472b"/><path d="M524 160h20a16 16 0 0 1 16 16v142a16 16 0 0 1-16 16H396a16 16 0 0 1-14-8h118a24 24 0 0 0 24-24z" fill="#b83019"/>
+<circle cx="462" cy="232" r="19" fill="#0c2b23"/><path d="M455 240h14l7 42h-28z" fill="#0c2b23"/>
+<g font-family="Atkinson Hyperlegible,system-ui,sans-serif" font-size="24" text-anchor="middle" fill="var(--ink)"><text x="160" y="368" font-weight="700">id_ecdsa</text><text x="160" y="394">se queda contigo</text><text x="470" y="368" font-weight="700">id_ecdsa.pub</text><text x="470" y="394">va a GitHub</text></g>
+</svg>
+</div></div>
+<div class="in body">
+<nav class="toc" aria-label="Pasos del manual">
+<label for="avance"><strong id="cuenta">0 de 7 pasos listos</strong></label>
+<progress id="avance" max="7" value="0"></progress>
+<ol>
+<li><a href="#paso-1">1. Prepara la terminal</a></li>
+<li><a href="#paso-2">2. Busca llaves existentes</a></li>
+<li><a href="#paso-3">3. Crea tu llave</a></li>
+<li><a href="#paso-4">4. Configura SSH</a></li>
+<li><a href="#paso-5">5. Agrégala a GitHub</a></li>
+<li><a href="#paso-6">6. Prueba la conexión</a></li>
+<li><a href="#paso-7">7. Úsala con un repositorio</a></li>
+<li><a href="#errores">Si algo falla</a></li>
+<li><a href="#cuidados">Cuida tu llave</a></li>
+</ol>
+</nav>
+<main id="contenido">
+<section id="paso-1">
+<h2>1. Prepara la terminal</h2>
+<p>Abre la terminal con <strong>Ctrl + Alt + T</strong>. Instala Git, SSH y <code>xclip</code>, que sirve para copiar texto al portapapeles:</p>
+<div class="cmd"><pre><code>sudo apt update
+sudo apt install -y git openssh-client xclip</code></pre></div>
+<p>Te pedirá la contraseña de tu usuario de Linux Mint. Mientras la escribes no verás nada en pantalla: es normal. Pulsa Enter al terminar.</p>
+</section>
+<section id="paso-2">
+<h2>2. Busca llaves existentes</h2>
+<p>Quizá ya tengas una. Revísalo antes de crear otra:</p>
+<div class="cmd"><pre><code>ls -al ~/.ssh</code></pre></div>
+<ul>
+<li>Si dice que el archivo o directorio no existe, o no ves ningún archivo que termine en <code>.pub</code>, no tienes llaves. Sigue con el paso 3.</li>
+<li>Si aparecen <code>id_ecdsa</code> e <code>id_ecdsa.pub</code>, ya tienes un par. Puedes usarlo y saltar al paso 4.</li>
+<li>Si aparece otro par, como <code>id_ed25519</code> e <code>id_ed25519.pub</code>, también puedes usarlo. Salta al paso 4 y cambia el nombre <code>id_ecdsa</code> por el tuyo en el resto del manual.</li>
+</ul>
+</section>
+<section id="paso-3">
+<h2>3. Crea tu llave</h2>
+<div class="mail"><label for="correo">Tu correo</label><input id="correo" type="email" autocomplete="email" placeholder="tu_correo@ejemplo.com" aria-describedby="correo-nota"><small id="correo-nota">Opcional. Lo pone en el comando de abajo. No se guarda ni se envía a ningún sitio.</small><p id="correo-aviso" role="status"></p></div>
+<div class="cmd"><pre><code>ssh-keygen -t ecdsa -b 384 -C "<span id="mail">tu_correo@ejemplo.com</span>"</code></pre></div>
+<p>El correo es solo una etiqueta para reconocer la llave. El comando te hará tres preguntas:</p>
+<ol>
+<li><strong>Dónde guardarla</strong> (<code>Enter file in which to save the key</code>). Pulsa Enter para aceptar el lugar habitual.</li>
+<li><strong>Una frase de contraseña</strong> (<code>Enter passphrase</code>). Escribe una que recuerdes. Tampoco se verá en pantalla.</li>
+<li><strong>La misma frase otra vez</strong> (<code>Enter same passphrase again</code>).</li>
+</ol>
+<div class="out"><b>Deberías ver algo así</b><pre>Your identification has been saved in /home/ana/.ssh/id_ecdsa
+Your public key has been saved in /home/ana/.ssh/id_ecdsa.pub</pre></div>
+<p class="note"><strong>Si pregunta <code>Overwrite (y/n)?</code>, responde <code>n</code>.</strong> Significa que ya existe una llave con ese nombre. Si la reemplazas, perderás el acceso a todo lo que la usaba.</p>
+</section>
+<section id="paso-4">
+<h2>4. Configura SSH</h2>
+<p>Indica qué llave usar con GitHub y pide que la recuerde durante la sesión, para no escribir la frase a cada rato. Abre el archivo de configuración:</p>
+<div class="cmd"><pre><code>nano ~/.ssh/config</code></pre></div>
+<p>Pega este bloque con <strong>Ctrl + Shift + V</strong>:</p>
+<div class="cmd"><pre><code>Host github.com
+    User git
+    IdentityFile ~/.ssh/id_ecdsa
+    AddKeysToAgent yes</code></pre></div>
+<p>Guarda con <strong>Ctrl + O</strong> y Enter, y sal con <strong>Ctrl + X</strong>. Después deja el archivo accesible solo para ti:</p>
+<div class="cmd"><pre><code>chmod 600 ~/.ssh/config</code></pre></div>
+<p>Carga la llave ahora y escribe tu frase cuando la pida:</p>
+<div class="cmd"><pre><code>ssh-add ~/.ssh/id_ecdsa</code></pre></div>
+<div class="out"><b>Deberías ver algo así</b><pre>Identity added: /home/ana/.ssh/id_ecdsa (tu_correo@ejemplo.com)</pre></div>
+</section>
+<section id="paso-5">
+<h2>5. Agrégala a GitHub</h2>
+<p>Copia la llave <strong>pública</strong>, la que termina en <code>.pub</code>:</p>
+<div class="cmd"><pre><code>xclip -selection clipboard &lt; ~/.ssh/id_ecdsa.pub</code></pre></div>
+<p>El comando no muestra nada, pero la llave ya está en el portapapeles. Si prefieres copiarla a mano, muéstrala y selecciona la línea completa:</p>
+<div class="cmd"><pre><code>cat ~/.ssh/id_ecdsa.pub</code></pre></div>
+<p>Ahora ve a GitHub:</p>
+<ol>
+<li>Haz clic en tu foto de perfil, arriba a la derecha, y entra en <strong>Settings</strong>.</li>
+<li>En el menú lateral, abre <strong>SSH and GPG keys</strong>.</li>
+<li>Pulsa <strong>New SSH key</strong>. También puedes <a href="https://github.com/settings/ssh/new" target="_blank" rel="noopener">abrir ese formulario directamente</a>.</li>
+<li>En <strong>Title</strong> escribe un nombre para esta computadora, por ejemplo «Laptop Mint».</li>
+<li>En <strong>Key type</strong> deja <strong>Authentication Key</strong>.</li>
+<li>En <strong>Key</strong> pega la llave con Ctrl + V. Si la creaste en el paso 3, empieza por <code>ecdsa-sha2-nistp384</code>. Una que ya tenías puede empezar por <code>ssh-ed25519</code>, <code>ssh-rsa</code> o <code>ecdsa-sha2</code>.</li>
+<li>Pulsa <strong>Add SSH key</strong> y confirma tu identidad si GitHub lo pide.</li>
+</ol>
+<p class="note"><strong>Si lo que copiaste empieza por <code>-----BEGIN</code>, detente.</strong> Esa es la llave privada. No la pegues en ningún sitio: copia el archivo que termina en <code>.pub</code>.</p>
+</section>
+<section id="paso-6">
+<h2>6. Prueba la conexión</h2>
+<div class="cmd"><pre><code>ssh -T git@github.com</code></pre></div>
+<p>La primera vez, SSH te pregunta si confías en el servidor y muestra su huella. Compárala con la que publica GitHub:</p>
+<div class="out"><b>Huella ED25519 de github.com</b><pre>SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU</pre></div>
+<p>Si coincide, escribe <code>yes</code> y pulsa Enter. Si muestra otro tipo de huella, búscala en la <a href="https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints" target="_blank" rel="noopener">lista oficial</a>. Si no está ahí, responde <code>no</code>.</p>
+<div class="out"><b>Deberías ver esto, con tu usuario</b><pre>Hi ana! You've successfully authenticated, but GitHub does not provide shell access.</pre></div>
+<p>Ese mensaje es el éxito. Solo aclara que GitHub no te da una terminal en su servidor.</p>
+</section>
+<section id="paso-7">
+<h2>7. Úsala con un repositorio</h2>
+<p>En la página de un repositorio, pulsa <strong>Code</strong>, elige <strong>SSH</strong> y copia la dirección. Empieza por <code>git@github.com:</code>. Para descargarlo, cambia <code>USUARIO</code> y <code>REPOSITORIO</code>:</p>
+<div class="cmd"><pre><code>git clone git@github.com:USUARIO/REPOSITORIO.git</code></pre></div>
+<p>Si ya lo tenías descargado con una dirección <code>https://</code>, entra en su carpeta y cámbiala:</p>
+<div class="cmd"><pre><code>git remote set-url origin git@github.com:USUARIO/REPOSITORIO.git</code></pre></div>
+<p>Desde ahora, <code>git pull</code> y <code>git push</code> usarán tu llave.</p>
+</section>
+<section id="errores">
+<h2>Si algo falla</h2>
+<details><summary>Permission denied (publickey)</summary>
+<p>GitHub no reconoció tu llave. Mira cuáles tienes cargadas:</p>
+<div class="cmd"><pre><code>ssh-add -l</code></pre></div>
+<p>Si no aparece ninguna, repite <code>ssh-add</code> del paso 4. Si aparece, comprueba que agregaste esa misma llave a tu cuenta en el paso 5.</p></details>
+<details><summary>Could not open a connection to your authentication agent</summary>
+<p>El programa que recuerda las llaves no está en marcha. Inícialo y repite <code>ssh-add</code> en la misma terminal:</p>
+<div class="cmd"><pre><code>eval "$(ssh-agent -s)"</code></pre></div></details>
+<details><summary>UNPROTECTED PRIVATE KEY FILE</summary>
+<p>Otros usuarios de la computadora pueden leer tu llave privada y SSH se niega a usarla. Corrige los permisos:</p>
+<div class="cmd"><pre><code>chmod 700 ~/.ssh
+chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
+<details><summary>Connection timed out, o se queda esperando</summary>
+<p>Algunas redes de escuelas y oficinas bloquean el puerto de SSH. Prueba por el puerto 443:</p>
+<div class="cmd"><pre><code>ssh -T -p 443 git@ssh.github.com</code></pre></div>
+<p>Si funciona, agrega estas dos líneas al bloque <code>Host github.com</code> de <code>~/.ssh/config</code>:</p>
+<div class="cmd"><pre><code>    Hostname ssh.github.com
+    Port 443</code></pre></div></details>
+<details><summary>Key is already in use</summary>
+<p>Esa llave ya está en una cuenta de GitHub, la tuya u otra. Bórrala de la cuenta que ya no la necesita, o crea una llave distinta.</p></details>
+<details><summary>REMOTE HOST IDENTIFICATION HAS CHANGED</summary>
+<p>La huella del servidor no es la que tu computadora recuerda. No continúes hasta comparar la nueva con la <a href="https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints" target="_blank" rel="noopener">lista oficial de GitHub</a>.</p></details>
+</section>
+<section id="cuidados">
+<h2>Cuida tu llave</h2>
+<ul>
+<li>Nunca envíes <code>id_ecdsa</code> por correo o chat, ni lo subas a un repositorio.</li>
+<li>Crea una llave distinta en cada computadora. Así puedes quitar una sin afectar a las demás.</li>
+<li>Si pierdes la computadora o alguien ve tu llave privada, bórrala en <a href="https://github.com/settings/keys" target="_blank" rel="noopener">SSH and GPG keys</a> y crea otra.</li>
+<li>Si olvidas la frase de contraseña no se puede recuperar. Crea una llave nueva y reemplaza la anterior en GitHub.</li>
+</ul>
+</section>
+<p>Fuente: <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh" target="_blank" rel="noopener">documentación oficial de GitHub</a>, consultada en diciembre de 2026. Las páginas en español pueden mostrar todavía otro tipo de llave, <code>ed25519</code>.</p>
+</main>
+</div>
+<div id="aviso-copia" class="skip" role="status"></div>
+<footer><div class="in"><a href="../../#manuales">Volver a los manuales</a></div></footer>
+<script>
+{
+  const STORAGE_KEY = 'manual-llaves-ssh-github';
+  const COPIED_MS = 1800;
+  const steps = [...document.querySelectorAll('section[id^="paso-"]')];
+
+  // El almacenamiento puede estar bloqueado; el manual funciona igual, sin recordar el avance.
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } };
+  const save = ids => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); } catch { /* sin almacenamiento */ } };
+
+  const stored = load();
+  const saved = Array.isArray(stored) ? stored : [];
+  for (const step of steps) {
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    label.className = 'done';
+    box.type = 'checkbox';
+    box.id = `listo-${step.id}`;
+    box.checked = saved.includes(step.id);
+    box.addEventListener('change', () => { save(doneIds()); render(); });
+    label.append(box, 'Paso listo');
+    step.append(label);
+  }
+
+  const doneIds = () => steps.filter(s => s.querySelector('.done input').checked).map(s => s.id);
+  const render = () => {
+    const ids = doneIds();
+    document.getElementById('avance').value = ids.length;
+    document.getElementById('cuenta').textContent = `${ids.length} de ${steps.length} pasos listos`;
+    for (const step of steps) document.querySelector(`.toc a[href="#${step.id}"]`).classList.toggle('ok', ids.includes(step.id));
+  };
+  render();
+
+  const notice = document.getElementById('aviso-copia');
+  const copy = async (code, button) => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copiado';
+      notice.textContent = 'Comando copiado';
+    } catch {
+      getSelection().selectAllChildren(code);
+      button.textContent = 'Ctrl + C';
+      notice.textContent = 'Comando seleccionado. Pulsa Ctrl + C para copiarlo';
+    }
+    setTimeout(() => { button.textContent = 'Copiar'; notice.textContent = ''; }, COPIED_MS);
+  };
+  for (const [index, block] of document.querySelectorAll('.cmd').entries()) {
+    const button = document.createElement('button');
+    const code = block.querySelector('code');
+    code.id = `comando-${index + 1}`;
+    button.type = 'button';
+    button.textContent = 'Copiar';
+    button.setAttribute('aria-describedby', code.id);
+    button.addEventListener('click', () => copy(code, button));
+    block.append(button);
+  }
+
+  // Solo caracteres seguros: el texto termina dentro de un comando de terminal.
+  const SAFE_EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
+  const emailInput = document.getElementById('correo');
+  const emailNotice = document.getElementById('correo-aviso');
+  const showEmail = () => {
+    const email = emailInput.value.trim();
+    const isSafe = SAFE_EMAIL.test(email);
+    document.getElementById('mail').textContent = isSafe ? email : 'tu_correo@ejemplo.com';
+    emailNotice.textContent = '';
+    return isSafe || !email;
+  };
+  emailInput.addEventListener('input', showEmail);
+  emailInput.addEventListener('change', () => {
+    if (!showEmail()) emailNotice.textContent = 'Revisa el correo: no se puede usar así en el comando.';
+  });
+  showEmail(); // El navegador puede restaurar el campo al recargar.
+}
+</script>
+</body>
+</html>
