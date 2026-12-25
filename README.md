@@ -33,15 +33,18 @@ Para anunciar un manual a mano: **Actions → Avisar en Slack de un manual nuevo
 
 ## Progresos y quiz
 
-Cada manual termina con un quiz de lectura. El servicio de `servicio/` (un Worker de Cloudflare con una base de datos D1) corrige las respuestas, guarda los progresos y envía el resultado a Slack. El webhook es un secreto del Worker: nunca aparece en la página.
+Cada manual termina con un quiz de lectura. El servicio de `servicio/` (un Worker de Cloudflare con una base de datos D1) corrige las respuestas, guarda los progresos y envía el resultado a Slack. Los alumnos entran con su cuenta de GitHub; el servicio solo lee su perfil público. Las claves son secretos del Worker: nunca aparecen en la página.
 
 - `progresos`: pasos marcados por cada alumno en cada manual.
 - `intentos`: cada envío del quiz, con sus respuestas y aciertos.
+- `sesiones` y `entradas`: inicios de sesión. Solo guardan hashes, no claves.
+
+La OAuth App de GitHub usa como *callback* `https://manuales-aprender.cswni.workers.dev/callback`.
 
 ```bash
 node --test servicio/worker.test.mjs   # pruebas (Node 22.13 o posterior)
 cd servicio
 npx wrangler deploy                    # publicar cambios
-npx wrangler secret put SLACK_WEBHOOK_URL
+npx wrangler secret put NOMBRE         # SLACK_WEBHOOK_URL, GITHUB_CLIENT_ID o GITHUB_CLIENT_SECRET
 npx wrangler d1 execute manuales-aprender --remote --command "SELECT nombre, manual, aciertos, total, creado FROM intentos ORDER BY creado DESC LIMIT 20"
 ```

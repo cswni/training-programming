@@ -1,4 +1,6 @@
 // Guarda el avance de los alumnos en D1 y envía los resultados del quiz a Slack.
+import { createSession, endSession, finishLogin, requireUser, startLogin } from './auth.js';
+import { HttpError } from './http.js';
 import { QUIZZES } from './quizzes.js';
 
 const PASS_RATIO = 0.8;
@@ -8,34 +10,29 @@ const MAX_NOTICES_PER_DAY = 100; // en total: después se guarda el resultado si
 const SLACK_TIMEOUT_MS = 8000;
 const DAY_MS = 24 * 60 * 60 * 1000;
 
-const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
-// Sin puntos ni símbolos: el nombre no puede formar enlaces ni menciones en Slack.
-const NAME = /^[\p{L}\p{M}][\p{L}\p{M}\p{N}' -]{1,39}$/u;
-
-class HttpError extends Error {
-  constructor(status, message) {
-    super(message);
-    this.status = status;
-  }
-}
-
 const isObject = value => typeof value === 'object' && value !== null && !Array.isArray(value);
 
-async function readStudent(request) {
+async function readBody(request) {
   const text = await request.text();
   if (text.length > MAX_BODY_CHARS) throw new HttpError(413, 'La solicitud es demasiado grande.');
   let body;
   try { body = JSON.parse(text); } catch { throw new HttpError(400, 'La solicitud no es válida.'); }
-  if (!isObject(body) || typeof body.alumno !== 'string' || !UUID.test(body.alumno)) throw new HttpError(400, 'La solicitud no es válida.');
+  if (!isObject(body)) throw new HttpError(400, 'La solicitud no es válida.');
+  return body;
+}
 
-  const nombre = typeof body.nombre === 'string' ? body.nombre.trim() : '';
-  if (!NAME.test(nombre)) throw new HttpError(400, 'Escribe un nombre de 2 a 40 letras, sin símbolos.');
-  if (typeof body.manual !== 'string' || !Object.hasOwn(QUIZZES, body.manual)) throw new HttpError(404, 'Ese manual no existe.');
+function findQuiz(manual) {
+  if (typeof manual !== 'string' || !Object.hasOwn(QUIZZES, manual)) throw new HttpError(404, 'Ese manual no existe.');
+  return QUIZZES[manual];
+}
 
-  const quiz = QUIZZES[body.manual];
+async function readStudent(request, env) {
+  const user = await requireUser(request, env);
+  const body = await readBody(request);
+  const quiz = findQuiz(body.manual);
   const valid = Array.from({ length: quiz.pasos }, (_, i) => `paso-${i + 1}`);
   const pasos = Array.isArray(body.pasos) ? valid.filter(id => body.pasos.includes(id)) : [];
-  return { alumno: body.alumno, nombre, manual: body.manual, pasos, quiz, respuestas: body.respuestas };
+  return { ...user, manual: body.manual, pasos, quiz, respuestas: body.respuestas };
 }
 
 function grade(quiz, answers) {
@@ -60,23 +57,19 @@ const saveProgress = (db, student, now) => db.prepare(
    nombre = excluded.nombre, pasos = excluded.pasos, actualizado = excluded.actualizado`,
 ).bind(student.alumno, student.manual, student.nombre, JSON.stringify(student.pasos), now);
 
-const saveAttempt = (db, student, result, now) => db.prepare(
+// El límite va dentro del INSERT para que varios envíos simultáneos no puedan saltárselo.
+const saveAttempt = (db, student, result, now, since) => db.prepare(
   `INSERT INTO intentos (alumno, manual, nombre, aciertos, total, respuestas, creado)
-   VALUES (?, ?, ?, ?, ?, ?, ?)`,
+   SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7
+   WHERE (SELECT COUNT(*) FROM intentos WHERE alumno = ?1 AND manual = ?2 AND creado > ?8) < ?9`,
 ).bind(student.alumno, student.manual, student.nombre, result.aciertos, result.total,
-  JSON.stringify(result.respuestas), now);
+  JSON.stringify(result.respuestas), now, since, MAX_ATTEMPTS_PER_DAY);
 
-// Devuelve si todavía se puede avisar a Slack hoy.
-async function checkDailyLimits(db, student, now) {
-  const since = new Date(now.getTime() - DAY_MS).toISOString();
-  const row = await db.prepare(
-    `SELECT COUNT(*) AS todos,
-     COALESCE(SUM(alumno = ? AND manual = ?), 0) AS propios
-     FROM intentos WHERE creado > ?`,
-  ).bind(student.alumno, student.manual, since).first();
-  if (row.propios >= MAX_ATTEMPTS_PER_DAY) throw new HttpError(429, 'Ya usaste tus intentos de hoy. Relee el manual y vuelve mañana.');
-  return row.todos < MAX_NOTICES_PER_DAY;
-}
+const readHistory = (db, student, since) => db.prepare(
+  `SELECT COUNT(*) AS intentos, MAX(aciertos) AS mejor,
+   (SELECT COUNT(*) FROM intentos WHERE creado > ?3) AS recientes
+   FROM intentos WHERE alumno = ?1 AND manual = ?2`,
+).bind(student.alumno, student.manual, since).first();
 
 export function slackMessage(student, result, intento) {
   const estado = result.aprobado ? 'aprobado' : 'por repasar';
@@ -107,50 +100,79 @@ async function notifySlack(env, text) {
   }
 }
 
+async function getProgress(request, env) {
+  const { alumno, nombre } = await requireUser(request, env);
+  const manual = new URL(request.url).searchParams.get('manual');
+  findQuiz(manual);
+  const row = await env.DB.prepare(
+    `SELECT (SELECT pasos FROM progresos WHERE alumno = ?1 AND manual = ?2) AS pasos,
+     (SELECT MAX(aciertos) FROM intentos WHERE alumno = ?1 AND manual = ?2) AS mejor`,
+  ).bind(alumno, manual).first();
+  return { usuario: nombre, pasos: JSON.parse(row.pasos ?? '[]'), mejor: row.mejor };
+}
+
 async function postProgress(request, env) {
-  const student = await readStudent(request);
+  const student = await readStudent(request, env);
   await saveProgress(env.DB, student, new Date().toISOString()).run();
   return { guardado: true };
 }
 
 async function postResult(request, env) {
-  const student = await readStudent(request);
+  const student = await readStudent(request, env);
   const result = grade(student.quiz, student.respuestas);
   const now = new Date();
-  const canNotify = await checkDailyLimits(env.DB, student, now);
-  await env.DB.batch([
+  const since = new Date(now.getTime() - DAY_MS).toISOString();
+  const [, attempt] = await env.DB.batch([
     saveProgress(env.DB, student, now.toISOString()),
-    saveAttempt(env.DB, student, result, now.toISOString()),
+    saveAttempt(env.DB, student, result, now.toISOString(), since),
   ]);
-  const history = await env.DB.prepare(
-    'SELECT COUNT(*) AS intentos, MAX(aciertos) AS mejor FROM intentos WHERE alumno = ? AND manual = ?',
-  ).bind(student.alumno, student.manual).first();
-  const enviado = canNotify && await notifySlack(env, slackMessage(student, result, history.intentos));
+  if (!attempt.meta.changes) throw new HttpError(429, 'Ya usaste tus intentos de hoy. Relee el manual y vuelve mañana.');
+  const history = await readHistory(env.DB, student, since);
+  const enviado = history.recientes <= MAX_NOTICES_PER_DAY
+    && await notifySlack(env, slackMessage(student, result, history.intentos));
   const { aciertos, total, aprobado, fallos } = result;
   return { aciertos, total, aprobado, fallos, mejor: history.mejor, enviado };
 }
 
-const ROUTES = { '/progreso': postProgress, '/resultados': postResult };
+// Las abre el navegador como página, así que llegan sin cabecera Origin.
+const PAGES = { '/entrar': startLogin, '/callback': finishLogin };
+const API = {
+  'POST /sesion': async (request, env) => createSession(await readBody(request), env),
+  'POST /salir': endSession,
+  'GET /progreso': getProgress,
+  'POST /progreso': postProgress,
+  'POST /resultados': postResult,
+};
+
+async function checkRate(request, env, pathname) {
+  const { success } = await env.LIMITE.limit({ key: `${request.headers.get('CF-Connecting-IP')}${pathname}` });
+  if (!success) throw new HttpError(429, 'Demasiadas solicitudes. Espera un minuto.');
+}
 
 export default {
   async fetch(request, env) {
     const headers = {
       'Access-Control-Allow-Origin': env.ALLOWED_ORIGIN,
-      'Access-Control-Allow-Headers': 'Content-Type',
-      'Access-Control-Allow-Methods': 'POST',
+      'Access-Control-Allow-Headers': 'Content-Type, Authorization',
+      'Access-Control-Allow-Methods': 'GET, POST',
+      'Access-Control-Max-Age': '86400',
+      'Cache-Control': 'no-store',
       'X-Content-Type-Options': 'nosniff',
       Vary: 'Origin',
     };
     const reply = (status, body) => Response.json(body, { status, headers });
     try {
+      const { pathname } = new URL(request.url);
+      if (request.method === 'GET' && Object.hasOwn(PAGES, pathname)) {
+        await checkRate(request, env, pathname);
+        return await PAGES[pathname](request, env);
+      }
       if (request.headers.get('Origin') !== env.ALLOWED_ORIGIN) throw new HttpError(403, 'Origen no permitido.');
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });
-      const { pathname } = new URL(request.url);
-      if (!Object.hasOwn(ROUTES, pathname)) throw new HttpError(404, 'No encontrado.');
-      if (request.method !== 'POST') throw new HttpError(405, 'Método no permitido.');
-      const { success } = await env.LIMITE.limit({ key: `${request.headers.get('CF-Connecting-IP')}${pathname}` });
-      if (!success) throw new HttpError(429, 'Demasiadas solicitudes. Espera un minuto.');
-      return reply(200, await ROUTES[pathname](request, env));
+      const route = `${request.method} ${pathname}`;
+      if (!Object.hasOwn(API, route)) throw new HttpError(404, 'No encontrado.');
+      await checkRate(request, env, pathname);
+      return reply(200, await API[route](request, env));
     } catch (error) {
       if (error instanceof HttpError) return reply(error.status, { error: error.message });
       console.error(error);

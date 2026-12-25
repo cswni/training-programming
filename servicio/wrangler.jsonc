@@ -5,12 +5,12 @@
   "workers_dev": true,
   "preview_urls": false,
   "observability": { "enabled": true },
-  "vars": { "ALLOWED_ORIGIN": "https://cswni.github.io" },
+  "vars": { "ALLOWED_ORIGIN": "https://cswni.github.io", "SITE_URL": "https://cswni.github.io/training-programming" },
   "d1_databases": [
     { "binding": "DB", "database_name": "manuales-aprender", "database_id": "3d6f556d-3184-4085-b20b-0d5903a2ebc5" }
   ],
   "ratelimits": [
     { "name": "LIMITE", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }
   ]
-  // SLACK_WEBHOOK_URL es un secreto: npx wrangler secret put SLACK_WEBHOOK_URL
+  // Secretos: SLACK_WEBHOOK_URL, GITHUB_CLIENT_ID y GITHUB_CLIENT_SECRET (npx wrangler secret put NOMBRE)
 }

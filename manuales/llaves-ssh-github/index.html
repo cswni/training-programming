@@ -55,10 +55,9 @@ code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.9
 details{max-width:760px;border-bottom:1px solid var(--line)}
 summary{padding:14px 0;font-weight:700;cursor:pointer}
 details>*:not(summary){margin-bottom:14px}
-main>form{margin-bottom:52px}
+#cuenta-github{margin-bottom:52px}#cuenta-github>*+*{margin-top:14px}#cuenta-github small{display:block}#aviso:empty{display:none}
 .go{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:light-dark(#0c2b23,#ffc629);color:light-dark(#fff,#0c2b23);font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
 .go:hover{filter:brightness(1.15)}.go:disabled{opacity:.6;cursor:wait}
-.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:8px}.row input{flex:1 1 220px;margin:0}
 #quiz{background:var(--tint);border-radius:14px;padding:clamp(20px,4vw,44px);margin-bottom:52px}
 #preguntas>*+.go,#resultado>*+*{margin-top:14px}#resultado{margin-top:26px}
 fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0}
@@ -116,12 +115,12 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 </ol>
 </nav>
 <main id="contenido">
-<form id="alumno" class="mail">
-<label for="nombre">Tu nombre o apodo</label>
-<div class="row"><input id="nombre" autocomplete="nickname" maxlength="40" required aria-describedby="nombre-nota"><button class="go">Guardar mi avance</button></div>
-<small id="nombre-nota">Se guardan tu nombre, los pasos que marcas y tus respuestas del quiz. El resultado del quiz se publica en el canal de Slack del curso, donde lo ven los demás.</small>
-<p id="nombre-aviso" role="status"></p>
-</form>
+<div id="cuenta-github" class="mail">
+<p id="saludo"><strong>Entra con GitHub para guardar tu avance y hacer el quiz.</strong> ¿Aún no tienes cuenta? <a href="https://github.com/signup" target="_blank" rel="noopener">Créala gratis</a>.</p>
+<button id="entrar" type="button" class="go">Entrar con GitHub</button>
+<p id="aviso" role="status"></p>
+<small>Solo leemos tu perfil público. Se guardan tu usuario, los pasos que marcas y tus respuestas. El resultado del quiz se publica en el canal de Slack del curso, donde lo ven los demás.</small>
+</div>
 <section id="paso-1">
 <h2>1. Prepara la terminal</h2>
 <p>Abre la terminal con <strong>Ctrl + Alt + T</strong>. Instala Git, SSH y <code>xclip</code>, que sirve para copiar texto al portapapeles:</p>
@@ -266,7 +265,7 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
     box.type = 'checkbox';
     box.id = `listo-${step.id}`;
     box.checked = saved.includes(step.id);
-    box.addEventListener('change', () => { save(doneIds()); render(); syncProgress(); });
+    box.addEventListener('change', () => { save(doneIds()); render(); writeStore(PENDING_KEY, true); syncProgress(); });
     label.append(box, 'Paso listo');
     step.append(label);
   }
@@ -326,9 +325,12 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
   const REQUEST_TIMEOUT_MS = 15000;
   const API = 'https://manuales-aprender.cswni.workers.dev';
   const MANUAL = 'llaves-ssh-github';
-  const STUDENT_KEY = 'alumno'; // compartido por todos los manuales
+  const SESSION_KEY = 'sesion'; // compartida por todos los manuales
+  const LOGIN_KEY = 'entrada';
+  const PENDING_KEY = `pendiente-${MANUAL}`; // hay pasos marcados sin enviar
+  const OWNER_KEY = `de-${MANUAL}`; // de quién es el avance guardado en esta computadora
+  const DRAFT_KEY = `borrador-${MANUAL}`;
   const BEST_KEY = `quiz-${MANUAL}`;
-  const NAME = /^[\p{L}\p{M}][\p{L}\p{M}\p{N}' -]{1,39}$/u; // igual que en servicio/worker.js
 
   // Los ids deben coincidir con servicio/quizzes.js, que tiene la clave de respuestas.
   const QUESTIONS = [{
@@ -407,65 +409,158 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
   const readStore = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
   const writeStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sin almacenamiento */ } };
 
-  const post = async (path, data) => {
+  // Llama al servicio. Una sesión caducada se cierra aquí para que la página ofrezca entrar de nuevo.
+  const request = async (method, path, data) => {
+    const token = session?.token;
     const response = await fetch(API + path, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data),
+      method,
+      headers: { ...(data && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
+      body: data && JSON.stringify(data),
       signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
     }).catch(() => { throw new Error('No hay conexión con el servicio. Revisa tu internet e inténtalo de nuevo.'); });
     const body = await response.json().catch(() => ({}));
+    if (response.status === 401 && token && session?.token === token) setSession(null);
     if (!response.ok) throw new Error(body.error || 'Algo falló al guardar. Inténtalo de nuevo.');
     return body;
   };
 
-  const storedStudent = readStore(STUDENT_KEY);
-  let student = typeof storedStudent?.id === 'string' && NAME.test(storedStudent.nombre) ? storedStudent : null;
-  const payload = extra => ({ alumno: student.id, nombre: student.nombre, manual: MANUAL, pasos: doneIds(), ...extra });
-  byId('nombre').value = student?.nombre ?? '';
+  const storedSession = readStore(SESSION_KEY);
+  let session = typeof storedSession?.token === 'string' && typeof storedSession.usuario === 'string' ? storedSession : null;
+  const notify = text => { byId('aviso').textContent = text; };
+  const work = extra => ({ manual: MANUAL, pasos: doneIds(), ...extra });
 
-  // Los envíos van en fila para que un avance viejo no reemplace a uno nuevo.
+  const renderSession = () => {
+    byId('saludo').replaceChildren(...(session
+      ? ['Conectado como ', element('strong', { textContent: session.usuario }), '.']
+      : signedOutGreeting));
+    byId('entrar').textContent = session ? 'Salir' : 'Entrar con GitHub';
+    submit.textContent = session ? 'Enviar mis respuestas' : 'Entrar con GitHub para enviar';
+  };
+  const setSession = value => {
+    session = value;
+    writeStore(SESSION_KEY, value);
+    renderSession();
+  };
+
   // La espera junta varios pasos marcados seguidos en una sola solicitud.
   let queue = Promise.resolve();
   let syncTimer;
+  let isRestored = false; // hasta leer lo guardado no se envía nada, para no pisarlo
   const syncProgress = () => {
     clearTimeout(syncTimer);
-    if (student) syncTimer = setTimeout(sendProgress, SYNC_DELAY_MS);
+    if (session) syncTimer = setTimeout(sendProgress, SYNC_DELAY_MS);
+  };
+  const pushProgress = async () => {
+    if (!session || !readStore(PENDING_KEY)) return;
+    if (!isRestored) await pullProgress();
+    writeStore(PENDING_KEY, false);
+    try {
+      await request('POST', '/progreso', work());
+    } catch (error) {
+      writeStore(PENDING_KEY, true);
+      throw error;
+    }
+    notify('Avance guardado.');
   };
   const sendProgress = () => {
-    queue = queue.then(() => post('/progreso', payload())).then(
-      () => { byId('nombre-aviso').textContent = `Avance guardado, ${student.nombre}.`; },
-      error => { byId('nombre-aviso').textContent = error.message; },
-    );
+    queue = queue.then(pushProgress).catch(error => notify(error.message));
+    return queue;
   };
 
-  const startOver = () => {
+  const toHex = bytes => [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const startLogin = async target => {
+    const verificador = toHex(crypto.getRandomValues(new Uint8Array(32)));
+    const reto = toHex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verificador)));
+    try {
+      sessionStorage.setItem(LOGIN_KEY, JSON.stringify({ verificador, target }));
+    } catch {
+      notify('Tu navegador bloquea el almacenamiento, que hace falta para entrar.');
+      return;
+    }
+    location.assign(`${API}/entrar?${new URLSearchParams({ manual: MANUAL, reto })}`);
+  };
+
+  // Al volver de GitHub, la dirección trae un código de un solo uso. Se quita enseguida del historial.
+  const finishLogin = async () => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const codigo = params.get('codigo');
+    const outcome = params.get('entrada');
+    if (!codigo && !outcome) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    let pending = null;
+    try {
+      pending = JSON.parse(sessionStorage.getItem(LOGIN_KEY));
+      sessionStorage.removeItem(LOGIN_KEY);
+    } catch { /* sin almacenamiento */ }
+    if (outcome) {
+      notify(outcome === 'cancelada' ? 'No entraste. Puedes leer el manual e intentarlo cuando quieras.' : 'GitHub no respondió como esperábamos. Inténtalo de nuevo.');
+      return;
+    }
+    if (!pending) {
+      notify('No se pudo completar la entrada. Vuelve a pulsar Entrar con GitHub.');
+      return;
+    }
+    try {
+      const { sesion, usuario } = await request('POST', '/sesion', { codigo, verificador: pending.verificador });
+      setSession({ token: sesion, usuario });
+      if (pending.target === 'quiz') submit.scrollIntoView({ block: 'center' });
+    } catch (error) {
+      notify(error.message);
+    }
+  };
+
+  const clearLocal = () => {
     for (const box of document.querySelectorAll('.done input')) box.checked = false;
     save([]);
     render();
-    writeStore(BEST_KEY, null);
+    for (const key of [BEST_KEY, DRAFT_KEY, PENDING_KEY, OWNER_KEY]) writeStore(key, null);
     quizForm.reset();
     result.replaceChildren();
     for (const mark of quizForm.querySelectorAll('.mark')) mark.replaceChildren();
   };
 
-  const saveStudent = () => {
-    const nombre = byId('nombre').value.trim();
-    if (!NAME.test(nombre)) {
-      byId('nombre-aviso').textContent = 'Escribe un nombre de 2 a 40 letras, sin símbolos.';
-      byId('nombre').focus();
-      return false;
+  // Lo guardado en la cuenta manda. Si aquí hay pasos sin enviar, se suman.
+  const pullProgress = async () => {
+    const { token } = session;
+    const { usuario, pasos, mejor } = await request('GET', `/progreso?manual=${MANUAL}`);
+    if (session?.token !== token) throw new Error('La sesión cambió. Vuelve a intentarlo.');
+    const owner = readStore(OWNER_KEY);
+    if (owner && owner !== usuario) clearLocal();
+    writeStore(OWNER_KEY, usuario);
+    const isPending = readStore(PENDING_KEY);
+    for (const step of steps) {
+      const box = byId(`listo-${step.id}`);
+      box.checked = pasos.includes(step.id) || (isPending === true && box.checked);
     }
-    const hasNewName = student && student.nombre.toLowerCase() !== nombre.toLowerCase();
-    const isSomeoneElse = hasNewName
-      && confirm(`Esta computadora tiene el avance de ${student.nombre}. ¿Eres otra persona?\n\nAceptar: empezar de cero como ${nombre}.\nCancelar: soy la misma persona y solo cambio mi nombre.`);
-    if (isSomeoneElse) startOver();
-    student = { id: isSomeoneElse || !student ? crypto.randomUUID() : student.id, nombre };
-    writeStore(STUDENT_KEY, student);
-    return true;
+    save(doneIds());
+    render();
+    setSession({ token, usuario });
+    if (Number.isInteger(mejor)) showBest(mejor);
+    isRestored = true;
   };
-  byId('alumno').addEventListener('submit', event => {
-    event.preventDefault();
-    if (saveStudent()) sendProgress();
-  });
+  const restoreProgress = () => {
+    if (!session) return;
+    queue = queue.then(pullProgress).then(() => notify('Tu avance está al día.')).then(pushProgress)
+      .catch(error => notify(error.message));
+  };
+
+  // Deja la computadora limpia para la siguiente persona.
+  const signOut = async () => {
+    clearTimeout(syncTimer);
+    await queue;
+    let message = 'Saliste. Tu avance sigue guardado en tu cuenta.';
+    try {
+      await pushProgress();
+      await request('POST', '/salir', {});
+    } catch (error) {
+      if (session && !confirm(`${error.message}\n\nSi sales ahora, puede perderse lo último que marcaste. ¿Salir de todos modos?`)) return;
+      message = 'Saliste.';
+    }
+    clearLocal();
+    isRestored = false;
+    setSession(null);
+    notify(message);
+  };
 
   const shuffle = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
   const quizForm = byId('preguntas');
@@ -485,10 +580,19 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
   const submit = element('button', { className: 'go', textContent: 'Enviar mis respuestas' });
   const result = element('div', { id: 'resultado', tabIndex: -1 });
   result.setAttribute('role', 'status');
-  quizForm.append(element('p', { textContent: 'Al enviar, tu nombre y tu resultado se publican en el canal de Slack del curso.' }), submit, result);
+  quizForm.append(element('p', { textContent: 'Al enviar, tu usuario de GitHub y tu resultado se publican en el canal de Slack del curso.' }), submit, result);
 
-  const best = readStore(BEST_KEY);
-  if (Number.isInteger(best)) result.append(element('p', { textContent: `Tu mejor resultado hasta ahora: ${best} de ${QUESTIONS.length}.` }));
+  const showBest = best => {
+    writeStore(BEST_KEY, best);
+    if (!result.querySelector('.score')) result.replaceChildren(element('p', { textContent: `Tu mejor resultado hasta ahora: ${best} de ${QUESTIONS.length}.` }));
+  };
+  const storedBest = readStore(BEST_KEY);
+  if (Number.isInteger(storedBest)) showBest(storedBest);
+
+  // El borrador conserva las respuestas mientras la persona entra con GitHub.
+  const answers = () => Object.fromEntries(new FormData(quizForm));
+  const draft = readStore(DRAFT_KEY) ?? {};
+  for (const input of quizForm.querySelectorAll('input')) input.checked = draft[input.name] === input.value;
 
   const showMarks = wrongIds => {
     for (const { id, review: [anchor, label] } of QUESTIONS) {
@@ -499,7 +603,7 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
     }
   };
   const clearMark = event => { event.target.closest('fieldset')?.querySelector('.mark').replaceChildren(); };
-  quizForm.addEventListener('change', clearMark);
+  quizForm.addEventListener('change', event => { clearMark(event); writeStore(DRAFT_KEY, answers()); });
 
   const showResult = data => {
     showMarks(data.fallos);
@@ -514,21 +618,35 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
 
   quizForm.addEventListener('submit', async event => {
     event.preventDefault();
-    if (!saveStudent()) return;
+    if (!session) {
+      startLogin('quiz');
+      return;
+    }
     submit.disabled = true;
     submit.textContent = 'Enviando…';
     try {
-      const data = await post('/resultados', payload({ respuestas: Object.fromEntries(new FormData(quizForm)) }));
+      clearTimeout(syncTimer);
+      await queue;
+      if (!isRestored) await pullProgress();
+      const data = await request('POST', '/resultados', work({ respuestas: answers() }));
       writeStore(BEST_KEY, data.mejor);
+      writeStore(PENDING_KEY, false);
       showResult(data);
     } catch (error) {
       result.replaceChildren(element('p', { className: 'note', textContent: error.message }));
       result.focus();
     } finally {
       submit.disabled = false;
-      submit.textContent = 'Enviar mis respuestas';
+      renderSession();
     }
   });
+
+  const signedOutGreeting = [...byId('saludo').childNodes];
+  byId('entrar').addEventListener('click', () => (session ? signOut() : startLogin('inicio')));
+  renderSession();
+  // Si alguien entra o sale en otra pestaña, esta se pone al día.
+  addEventListener('storage', event => { if (event.key === SESSION_KEY) location.reload(); });
+  finishLogin().then(restoreProgress);
 }
 </script>
 </body>
