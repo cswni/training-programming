@@ -1,0 +1,42 @@
+name: Avisar en Slack de un manual nuevo
+
+on:
+  push:
+    branches: [main]
+    paths: ['manuales/*/index.html']
+  workflow_dispatch:
+    inputs:
+      manual:
+        description: Carpeta del manual que quieres anunciar
+        required: true
+        default: llaves-ssh-github
+
+permissions:
+  contents: read
+
+jobs:
+  avisar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+      SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Avisar de los manuales nuevos
+        env:
+          MANUAL: ${{ inputs.manual }}
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ -n "$MANUAL" ]]; then
+            bash .github/scripts/avisar-manual.sh "$MANUAL"
+            exit
+          fi
+          # Solo archivos agregados: corregir un manual no genera aviso.
+          files=$(git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- 'manuales/*/index.html')
+          for file in $files; do
+            bash .github/scripts/avisar-manual.sh "$(basename "$(dirname "$file")")"
+          done
