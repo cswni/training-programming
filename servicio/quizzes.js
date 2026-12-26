@@ -18,6 +18,12 @@ async function load(env) {
   }
 }
 
+// El orden de las claves es el del curso.
+export async function listManuals(env) {
+  if (!cache.quizzes || Date.now() - cache.at > FRESH_MS) await load(env);
+  return Object.keys(cache.quizzes);
+}
+
 export async function findQuiz(env, manual) {
   if (typeof manual !== 'string') return null;
   const isKnown = () => cache.quizzes !== null && Object.hasOwn(cache.quizzes, manual);

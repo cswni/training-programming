@@ -1,6 +1,8 @@
 [
   {
     "titulo": "Bases",
+    "mundo": "Valle de la Terminal",
+    "articulo": "el",
     "descripcion": "Las herramientas que usarás todos los días.",
     "color": "llave",
     "manuales": [
@@ -10,10 +12,42 @@
       "editor-vscode",
       "leer-errores",
       "gitignore-y-secretos"
+    ],
+    "escena": "valle",
+    "reliquia": {
+      "nombre": "Llave maestra",
+      "dibujo": "r-llave"
+    },
+    "camino": [
+      "8 56 24 27",
+      "22 76 74 38",
+      "37 57 26 49",
+      "52 78 74 60",
+      "66 57 26 71",
+      "80 78 74 82",
+      "93 62 30 94"
+    ],
+    "cosas": [
+      "pino 3 42 62 -",
+      "arbol 14 41 92 90 25 60",
+      "monolito 53 45 230 50 23 118",
+      "casa 78 44 150 -",
+      "llave 92 46 74 92 47 46",
+      "arbol 30 44 84 6 45 58",
+      "arbol 95 97 118 4 66 62",
+      "piedra 14 70 70 -",
+      "flores 30 95 74 52 36 46",
+      "flores 60 92 74 50 57 46",
+      "arbol 4 98 128 96 72 60",
+      "piedra 45 67 60 54 82 44",
+      "pino 67 41 56 -",
+      "flores 73 65 60 88 97 48"
     ]
   },
   {
     "titulo": "Programar con Python",
+    "mundo": "Selva Pitón",
+    "articulo": "la",
     "descripcion": "Un proyecto que crece: de un saludo a una lista de tareas que recuerda.",
     "color": "coral",
     "manuales": [
@@ -21,10 +55,38 @@
       "decisiones-y-bucles",
       "listas-y-funciones",
       "guardar-en-archivos"
+    ],
+    "escena": "selva",
+    "reliquia": {
+      "nombre": "Escama de pitón",
+      "dibujo": "r-escama"
+    },
+    "camino": [
+      "86 60 74 34",
+      "64 78 26 49",
+      "42 58 72 64",
+      "22 77 28 79",
+      "6 58 70 94"
+    ],
+    "cosas": [
+      "palmera 96 48 130 95 25 74",
+      "templo 72 44 200 22 29 88",
+      "palmera 52 46 118 -",
+      "piton 27 45 300 29 37 128",
+      "palmera 4 45 88 5 63 62",
+      "helecho 97 98 150 95 53 70",
+      "helecho 52 98 130 6 65 66",
+      "hongo 75 66 52 90 74 38",
+      "helecho 33 92 110 94 86 70",
+      "hongo 32 72 44 50 57 32",
+      "palmera 10 99 150 5 98 80",
+      "helecho 78 97 110 -"
     ]
   },
   {
     "titulo": "Trabajar en equipo",
+    "mundo": "Archipiélago de las Ramas",
+    "articulo": "el",
     "descripcion": "Propón cambios, resuelve choques y explica tu proyecto.",
     "color": "menta",
     "manuales": [
@@ -32,10 +94,36 @@
       "resolver-conflictos",
       "deshacer-cambios",
       "issues-y-readme"
+    ],
+    "escena": "islas",
+    "reliquia": {
+      "nombre": "Brújula de equipo",
+      "dibujo": "r-brujula"
+    },
+    "camino": [
+      "13 60 26 34",
+      "36 78 74 49",
+      "60 58 28 64",
+      "80 76 72 79",
+      "94 57 30 94"
+    ],
+    "cosas": [
+      "faro 44 48 96 88 29 58",
+      "barco 58 48 110 55 29 60",
+      "olas 5 82 110 8 46 60",
+      "ballena 57 95 150 48 58 90",
+      "olas 24 96 120 88 60 60",
+      "olas 72 50 100 6 76 60",
+      "barco 74 44 60 -",
+      "olas 90 95 110 92 91 60",
+      "olas 45 62 90 50 73 60",
+      "barco 12 96 104 94 71 56"
     ]
   },
   {
     "titulo": "Tu propia web",
+    "mundo": "Ciudad de las Nubes",
+    "articulo": "la",
     "descripcion": "Crea una página, publícala y cierra el curso con un proyecto tuyo.",
     "color": "cielo",
     "manuales": [
@@ -43,6 +131,31 @@
       "publicar-en-pages",
       "javascript-basico",
       "proyecto-final"
+    ],
+    "escena": "nubes",
+    "reliquia": {
+      "nombre": "Cohete propio",
+      "dibujo": "r-cohete"
+    },
+    "camino": [
+      "87 60 74 34",
+      "65 78 26 49",
+      "43 58 72 64",
+      "23 78 28 79",
+      "7 62 70 94"
+    ],
+    "cosas": [
+      "torre2 96 48 92 -",
+      "torre 75 47 116 32 29 62",
+      "torre2 62 45 84 12 28 50",
+      "globo 53 36 70 92 25 40",
+      "torre 45 46 100 -",
+      "torre2 24 46 70 -",
+      "nube 95 96 170 6 62 90",
+      "nube 48 98 190 94 53 90",
+      "globo 34 74 58 50 57 36",
+      "nube 10 97 150 96 87 90",
+      "nube 74 64 90 52 74 60"
     ]
   }
 ]

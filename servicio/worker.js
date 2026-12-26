@@ -1,7 +1,7 @@
 // Guarda el avance de los alumnos en D1 y envía los resultados del quiz a Slack.
 import { createSession, endSession, finishLogin, requireUser, startLogin } from './auth.js';
 import { HttpError } from './http.js';
-import { findQuiz } from './quizzes.js';
+import { findQuiz, listManuals } from './quizzes.js';
 
 const PASS_RATIO = 0.8;
 const MAX_BODY_CHARS = 4000;
@@ -27,10 +27,27 @@ async function requireQuiz(env, manual) {
   return quiz;
 }
 
+// Un nivel se abre al aprobar el anterior. Los que el alumno ya empezó siguen abiertos aunque cambie el orden del curso.
+async function readOpenManuals(env, alumno) {
+  const [manuals, { results: rows }] = await Promise.all([
+    listManuals(env),
+    env.DB.prepare(
+      `SELECT manual, MAX(aciertos * 1.0 / total) AS nota FROM intentos WHERE alumno = ?1 GROUP BY manual
+       UNION ALL SELECT manual, 0 AS nota FROM progresos WHERE alumno = ?1`,
+    ).bind(alumno).all(),
+  ]);
+  const started = new Set(rows.map(({ manual }) => manual));
+  const passed = new Set(rows.filter(({ nota }) => nota >= PASS_RATIO).map(({ manual }) => manual));
+  return manuals.filter((manual, index) => index === 0 || started.has(manual) || passed.has(manuals[index - 1]));
+}
+
 async function readStudent(request, env) {
   const user = await requireUser(request, env);
   const body = await readBody(request);
   const quiz = await requireQuiz(env, body.manual);
+  if (!(await readOpenManuals(env, user.alumno)).includes(body.manual)) {
+    throw new HttpError(403, 'Este nivel está cerrado. Aprueba antes el quiz del nivel anterior.');
+  }
   const valid = Array.from({ length: quiz.pasos }, (_, i) => `paso-${i + 1}`);
   const pasos = Array.isArray(body.pasos) ? valid.filter(id => body.pasos.includes(id)) : [];
   return { ...user, manual: body.manual, pasos, quiz, respuestas: body.respuestas };
@@ -109,7 +126,8 @@ async function getProgress(request, env) {
     `SELECT (SELECT pasos FROM progresos WHERE alumno = ?1 AND manual = ?2) AS pasos,
      (SELECT MAX(aciertos) FROM intentos WHERE alumno = ?1 AND manual = ?2) AS mejor`,
   ).bind(alumno, manual).first();
-  return { usuario: nombre, pasos: JSON.parse(row.pasos ?? '[]'), mejor: row.mejor };
+  const abierto = (await readOpenManuals(env, alumno)).includes(manual);
+  return { usuario: nombre, pasos: JSON.parse(row.pasos ?? '[]'), mejor: row.mejor, abierto };
 }
 
 // Los datos del perfil y un renglón por manual, para la portada.
@@ -127,9 +145,9 @@ async function getSummary(request, env) {
   const progress = env.DB.prepare(
     'SELECT manual, json_array_length(pasos) AS pasos, actualizado FROM progresos WHERE alumno = ?',
   ).bind(alumno).all();
-  const [{ results: manuales }, { results: avances }] = await Promise.all([attempts, progress]);
+  const [{ results: manuales }, { results: avances }, abiertos] = await Promise.all([attempts, progress, readOpenManuals(env, alumno)]);
   const foto = `https://avatars.githubusercontent.com/u/${alumno.replace('github:', '')}?s=192`;
-  return { usuario: nombre, foto, manuales, avances };
+  return { usuario: nombre, foto, manuales, avances, abiertos };
 }
 
 async function postProgress(request, env) {

@@ -3,6 +3,7 @@
 // node herramientas/construir.mjs --comprobar   falla si algo generado no está al día
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { escapeHtml, inline, render } from './marcado.mjs';
+import { createMap } from './mapa.mjs';
 import { readManual, renderSection } from './manual.mjs';
 
 const ROOT = new URL('../', import.meta.url);
@@ -42,20 +43,30 @@ function reviewLink(manual, review) {
     : { enlace: `../${slug}/#${anchor}`, texto: `${target.corto}: ${name}` };
 }
 
+const stageOf = slug => stages.find(({ manuales }) => manuales.includes(slug));
 const minimum = ({ preguntas }) => Math.ceil(preguntas.length * PASS_RATIO);
 
 function footer(slug) {
   const at = order.indexOf(slug);
   const link = (target, label) => target && `<a href="../${target}/">${label}: ${escapeHtml(manuals.get(target).corto)}</a>`;
-  return [link(order[at - 1], 'Anterior'), link(order[at + 1], 'Siguiente'), '<a href="../../#manuales">Todos los manuales</a>'].filter(Boolean).join(' · ');
+  return [link(order[at - 1], 'Anterior'), link(order[at + 1], 'Siguiente'), '<a href="../../#manuales">Mapa del curso</a>'].filter(Boolean).join(' · ');
 }
 
 function manualPage(manual) {
+  const at = order.indexOf(manual.slug);
+  const stage = stageOf(manual.slug);
+  const neighbor = slug => slug && { slug, nivel: order.indexOf(slug) + 1, titulo: manuals.get(slug).titulo };
+  const next = neighbor(order[at + 1]);
   const data = {
-    slug: manual.slug, minimo: minimum(manual), aprobado: manual.aprobado,
+    slug: manual.slug, anterior: neighbor(order[at - 1]), siguiente: next && { ...next, mundo: stageOf(next.slug) === stage ? undefined : `${stageOf(next.slug).articulo} ${stageOf(next.slug).mundo}` },
+    minimo: minimum(manual), aprobado: manual.aprobado,
     preguntas: manual.preguntas.map(({ id, leer, codigo, pregunta, opciones, review }) => ({ id, leer, codigo, pregunta, opciones, releer: reviewLink(manual, review) })),
   };
   const values = {
+    NIVEL: at + 1,
+    MUNDO: escapeHtml(stage.mundo),
+    ESCENA: stage.escena,
+    NUMERO_MUNDO: stages.indexOf(stage) + 1,
     CORTO: escapeHtml(manual.corto),
     TITULO: escapeHtml(manual.titulo),
     DESCRIPCION: attribute(manual.descripcion),
@@ -107,17 +118,18 @@ ${rows.join('\n')}
 const readmeList = () => stages.map(({ titulo, manuales }) => `### ${titulo}\n\n${manuales
   .map(slug => `${order.indexOf(slug) + 1}. [${manuals.get(slug).titulo}](${SITE}/manuales/${slug}/)`).join('\n')}`).join('\n\n');
 
-function between(path, content) {
-  const [start, end] = ['<!-- manuales: generado -->', '<!-- /manuales -->'];
-  const text = read(path);
-  if (!text.includes(start) || !text.includes(end)) throw new Error(`${path}: faltan las marcas`);
+function between(text, name, content) {
+  const [start, end] = [`<!-- ${name}: generado -->`, `<!-- /${name} -->`];
+  if (!text.includes(start) || !text.includes(end)) throw new Error(`Faltan las marcas de «${name}»`);
   return `${text.slice(0, text.indexOf(start) + start.length)}\n${content}\n${text.slice(text.indexOf(end))}`;
 }
 
+const map = createMap(read('contenido/mundos.svg'))(stages, slug => ({ slug, number: order.indexOf(slug) + 1, name: manuals.get(slug).corto }));
+
 const outputs = {
   ...Object.fromEntries([...manuals.values()].map(manual => [`manuales/${manual.slug}/index.html`, manualPage(manual)])),
-  'index.html': between('index.html', stages.map(homeStage).join('\n')),
-  'README.md': between('README.md', `\n${readmeList()}\n`),
+  'index.html': between(between(read('index.html'), 'manuales', stages.map(homeStage).join('\n')), 'mapa', map),
+  'README.md': between(read('README.md'), 'manuales', `\n${readmeList()}\n`),
   'quizzes.json': `${JSON.stringify(quizKeys())}\n`,
 };
 

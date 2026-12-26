@@ -9,10 +9,13 @@ import worker from './worker.js';
 const ORIGIN = 'https://ejemplo.test';
 const SITE = `${ORIGIN}/curso`;
 const MANUAL = 'llaves-ssh-github';
-const QUIZZES = JSON.parse(readFileSync(new URL('../quizzes.json', import.meta.url), 'utf8'));
+const COURSE = JSON.parse(readFileSync(new URL('../quizzes.json', import.meta.url), 'utf8'));
+const QUIZZES = { [MANUAL]: COURSE[MANUAL], ...COURSE }; // aquí MANUAL es el primer nivel, siempre abierto
+const [, SECOND, THIRD] = Object.keys(QUIZZES);
 const VERIFIER = 'a'.repeat(64);
 const sha = text => createHash('sha256').update(text).digest('hex');
-const right = Object.fromEntries(Object.entries(QUIZZES[MANUAL].preguntas).map(([id, q]) => [id, q.correcta]));
+const rightFor = manual => Object.fromEntries(Object.entries(QUIZZES[manual].preguntas).map(([id, q]) => [id, q.correcta]));
+const right = rightFor(MANUAL);
 
 // Imita la parte de D1 que usa el servicio sobre SQLite real.
 const fakeD1 = db => {
@@ -159,12 +162,12 @@ test('indica qué releer sin revelar la respuesta correcta', async () => {
 
 test('recupera el avance y el mejor resultado desde otra computadora', async () => {
   const path = `/progreso?manual=${MANUAL}`;
-  assert.deepEqual((await call(path, null, { method: 'GET', session: await login() })).body, { usuario: 'ana-dev', pasos: [], mejor: null });
+  assert.deepEqual((await call(path, null, { method: 'GET', session: await login() })).body, { usuario: 'ana-dev', pasos: [], mejor: null, abierto: true });
   const session = await login();
   await call('/resultados', work({ respuestas: right }), { session });
   await call('/resultados', work({ respuestas: { ...right, listado: 'a' }, pasos: ['paso-3', 'paso-99', '<x>'] }), { session });
   assert.match(sent[1], /intento 2/);
-  assert.deepEqual((await call(path, null, { method: 'GET', session: await login() })).body, { usuario: 'ana-dev', pasos: ['paso-3'], mejor: 10 });
+  assert.deepEqual((await call(path, null, { method: 'GET', session: await login() })).body, { usuario: 'ana-dev', pasos: ['paso-3'], mejor: 10, abierto: true });
   assert.equal(count('progresos'), 1);
   assert.equal((await call(path, null, { method: 'GET' })).status, 401);
 });
@@ -225,7 +228,7 @@ test('un error de la base de datos no filtra detalles', async () => {
 test('resume el mejor puntaje, los intentos y la última vez de cada manual', async () => {
   const session = await login();
   const summary = async () => (await call('/resumen', null, { method: 'GET', session })).body;
-  assert.deepEqual(await summary(), { usuario: 'ana-dev', foto: 'https://avatars.githubusercontent.com/u/42?s=192', manuales: [], avances: [] });
+  assert.deepEqual(await summary(), { usuario: 'ana-dev', foto: 'https://avatars.githubusercontent.com/u/42?s=192', manuales: [], avances: [], abiertos: [MANUAL] });
   await call('/resultados', work({ respuestas: right }), { session });
   await call('/resultados', work({ respuestas: { ...right, listado: 'a' } }), { session });
   db.prepare("INSERT INTO intentos (alumno, manual, nombre, aciertos, total, respuestas, creado) VALUES ('github:1', ?, 'otro', 1, 10, '{}', '2030-01-01')").run(MANUAL);
@@ -236,6 +239,30 @@ test('resume el mejor puntaje, los intentos y la última vez de cada manual', as
   assert.deepEqual([row.manual, row.mejor, row.total, row.intentos], [MANUAL, 10, 10, 2]);
   assert.equal(row.ultimo, db.prepare("SELECT MAX(creado) c FROM intentos WHERE alumno = 'github:42'").get().c);
   assert.equal((await call('/resumen', null, { method: 'GET' })).status, 401);
+});
+
+test('un nivel se abre solo al aprobar el anterior', async () => {
+  const session = await login();
+  const opened = async () => (await call('/resumen', null, { method: 'GET', session })).body.abiertos;
+  const isOpen = async manual => (await call(`/progreso?manual=${manual}`, null, { method: 'GET', session })).body.abierto;
+  const send = (manual, respuestas) => call('/resultados', { manual, pasos: [], respuestas }, { session });
+  assert.equal((await send(SECOND, rightFor(SECOND))).status, 403);
+  assert.equal((await call('/progreso', { manual: SECOND, pasos: ['paso-1'] }, { session })).status, 403);
+  assert.equal(await isOpen(SECOND), false);
+  await send(MANUAL, { ...right, listado: 'a', huella: 'a', exito: 'b' });
+  assert.deepEqual(await opened(), [MANUAL]);
+  await send(MANUAL, right);
+  assert.deepEqual(await opened(), [MANUAL, SECOND]);
+  assert.equal(await isOpen(SECOND), true);
+  assert.equal((await send(SECOND, rightFor(SECOND))).status, 200);
+  assert.deepEqual(await opened(), [MANUAL, SECOND, THIRD]);
+});
+
+test('lo que un alumno ya empezó sigue abierto', async () => {
+  const session = await login();
+  db.prepare("INSERT INTO progresos (alumno, manual, nombre, pasos, actualizado) VALUES ('github:42', ?, 'ana-dev', '[]', '2026-01-01')").run(THIRD);
+  assert.deepEqual((await call('/resumen', null, { method: 'GET', session })).body.abiertos, [MANUAL, THIRD]);
+  assert.equal((await call('/progreso', { manual: THIRD, pasos: ['paso-1'] }, { session })).status, 200);
 });
 
 test('avisa si no puede leer los quizzes y sigue con los que ya tenía', async () => {

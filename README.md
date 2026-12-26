@@ -46,7 +46,7 @@ Cada manual publicado es un *artifact*: una sola página HTML con sus estilos, d
 
 1. Escribe `contenido/nombre-del-manual.md`. Copia la estructura de otro: cabecera, introducción, repaso, pasos, errores y quiz.
 2. Dibuja `contenido/nombre-del-manual.svg` (400 x 300). Puedes usar las piezas de `contenido/piezas.svg`.
-3. Agrégalo a `contenido/orden.json`, en el lugar que le toca en el curso.
+3. Agrégalo a `contenido/orden.json`, en el lugar que le toca en el curso, y suma un punto a `camino` en ese mundo.
 4. Genera las páginas y mira el resultado en http://localhost:8000:
 
 ```bash
@@ -59,6 +59,15 @@ python3 -m http.server 8000
 
 El generador se detiene si una pregunta no tiene exactamente una respuesta correcta, si un enlace de «volver a leer» no existe o si un manual repasa otro posterior.
 
+### El mapa
+
+`contenido/orden.json` define cada mundo: su nombre, su reliquia, el `camino` y los dibujos (`cosas`) que lo adornan. Los dibujos están en `contenido/mundos.svg`.
+
+- `camino`: un punto por nivel y otro para la salida, en porcentajes: `x y` en computadora y `x y` en móvil.
+- `cosas`: `nombre x y ancho` en computadora y `x y ancho` en móvil. Un guion lo oculta en móvil.
+
+El juego está en `juego/`: `portada.js` (sesión y perfil), `mapa.js` (niveles y explorador), `nivel.js` (ficha del nivel) y `sonido.js`.
+
 ### Aviso en Slack
 
 El workflow `avisar-slack.yml` publica el enlace de los manuales nuevos cuando sus páginas ya están en línea. Si hay varios en el mismo push, envía un solo mensaje. Corregir un manual existente no genera aviso. Necesita el secreto `SLACK_WEBHOOK_URL` del repositorio, con un *incoming webhook* del canal.
@@ -67,7 +76,7 @@ Para anunciar un manual a mano: **Actions → Avisar en Slack de un manual nuevo
 
 ## Progresos y quiz
 
-Cada manual termina con un quiz de lectura. La portada tiene un perfil con la cuenta de GitHub del alumno, los quizzes aprobados, los pasos listos y el manual que sigue; en la lista aparecen su mejor puntaje, sus intentos y la última vez que hizo cada quiz. El servicio de `servicio/` (un Worker de Cloudflare con una base de datos D1) corrige las respuestas, guarda los progresos y envía el resultado a Slack. Los alumnos entran con su cuenta de GitHub; el servicio solo lee su perfil público. Las claves son secretos del Worker: nunca aparecen en la página.
+Cada manual termina con un quiz de lectura. La portada es un mapa de cuatro mundos: cada nivel se abre al aprobar el quiz del anterior, y el servicio lo comprueba. Cada nivel da tres estrellas y cada mundo, una reliquia. También hay un perfil con la cuenta de GitHub del alumno, los quizzes aprobados, los pasos listos y el manual que sigue; en la lista aparecen su mejor puntaje, sus intentos y la última vez que hizo cada quiz. El servicio de `servicio/` (un Worker de Cloudflare con una base de datos D1) corrige las respuestas, guarda los progresos y envía el resultado a Slack. Los alumnos entran con su cuenta de GitHub; el servicio solo lee su perfil público. Las claves son secretos del Worker: nunca aparecen en la página.
 
 - `progresos`: pasos marcados por cada alumno en cada manual.
 - `intentos`: cada envío del quiz, con sus respuestas y aciertos.

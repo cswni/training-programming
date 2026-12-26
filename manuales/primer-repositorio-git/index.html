@@ -23,7 +23,16 @@ p,ul,ol{margin:0;max-width:66ch}li+li{margin-top:6px}a{color:inherit;text-underl
 :focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .in{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
 .skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:10px;z-index:9}
-.top{background:var(--field);padding-bottom:36px}
+.top{position:relative;isolation:isolate;overflow:clip;background:var(--cielo);padding-bottom:150px}
+.valle{--cielo:light-dark(#c3e9f3,#12263f);--lejos:light-dark(#8fcfa6,#1d4a43);--suelo:light-dark(#6cc08b,#1f5a45)}.selva{--cielo:light-dark(#ffdcae,#2a1c38);--lejos:light-dark(#5aa877,#1c4238);--suelo:light-dark(#2f7d55,#163c30)}
+.islas{--cielo:light-dark(#d3f1f0,#0e2440);--lejos:light-dark(#8fd0d6,#17405c);--suelo:light-dark(#3fa7b8,#12506a)}.nubes{--cielo:light-dark(#abcbf6,#1a1a44);--lejos:light-dark(#c9dcfa,#2a2a63);--suelo:light-dark(#dbe8fd,#34357a)}
+.paisaje{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:130px}
+[hidden]{display:none!important}
+.logros{list-style:none;padding:0;margin:14px 0 22px;font-size:16px}.logros li{display:flex;gap:9px;align-items:center;margin:0;padding-block:3px}.logros svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:1.800;stroke-linejoin:round}.logros .ok svg{fill:#ffc629;stroke:light-dark(#8f6500,#ffc629)}
+.cerrado :is(.toc,main>section,.fuentes){display:none!important}.cerrado .body{grid-template-columns:minmax(0,1fr)}
+#puerta{background:var(--tint);border-radius:14px;padding:clamp(22px,4vw,44px);margin-bottom:28px}#puerta>*+*{margin-top:14px}#puerta svg{width:52px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.enlace{display:inline-block;text-decoration:none}
 header .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:12px}
 header a{padding-block:10px}.brand{font-weight:700;font-size:20px;text-decoration:none}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-top:20px}
@@ -78,8 +87,9 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
-<div class="top">
-<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#manuales">Todos los manuales</a></div></header>
+<div class="top valle">
+<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#mundo-1">Valle de la Terminal, nivel 3</a></div></header>
+<svg class="paisaje" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C120 20 240 10 360 60s240 40 360-14 240-46 360 4 240 40 360-10v110H0z" fill="var(--lejos)"/><path d="M0 116c200-30 380-24 560-6s420 14 880-10v60H0z" fill="var(--suelo)"/></svg>
 <div class="in hero">
 <div>
 <h1>Crea tu primer repositorio Git y súbelo a GitHub</h1>
@@ -103,6 +113,11 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 <nav class="toc" aria-label="Pasos del manual">
 <label for="avance"><strong id="cuenta">0 de 7 pasos listos</strong></label>
 <progress id="avance" max="7" value="0"></progress>
+<ul class="logros" aria-label="Estrellas de este nivel">
+<li id="logro-pasos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Todos los pasos listos<span class="oculto"></span></span></li>
+<li id="logro-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Quiz aprobado<span class="oculto"></span></span></li>
+<li id="logro-perfecto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Quiz sin errores<span class="oculto"></span></span></li>
+</ul>
 <ol>
 <li><a href="#repaso">Repaso</a></li>
 <li><a href="#paso-1">1. Dile a Git quién eres</a></li>
@@ -118,6 +133,11 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 </ol>
 </nav>
 <main id="contenido">
+<div id="puerta" hidden>
+<svg viewBox="0 0 80 100" aria-hidden="true"><path d="M20 48V32a20 20 0 0 1 40 0v16" fill="none" stroke="currentColor" stroke-width="10"/><rect x="8" y="44" width="64" height="50" rx="9" fill="#ffc629"/><circle cx="40" cy="64" r="7" fill="#0c2b23"/><path d="M37 66h6l3 16H34z" fill="#0c2b23"/></svg>
+<h2>Este nivel está cerrado</h2><p id="puerta-texto"></p>
+<p><a id="puerta-enlace" class="go enlace" href="../../#manuales">Ver el mapa</a></p>
+</div>
 <div id="cuenta-github" class="mail">
 <p id="saludo"><strong>Entra con GitHub para guardar tu avance y hacer el quiz.</strong> ¿Aún no tienes cuenta? <a href="https://github.com/signup" target="_blank" rel="noopener">Créala gratis</a>.</p>
 <button id="entrar" type="button" class="go">Entrar con GitHub</button>
@@ -273,15 +293,25 @@ git push</code></pre></div>
 <p>No hay límite de tiempo y puedes volver al manual cuando quieras. Se aprueba con ocho aciertos. Si fallas, te diremos qué parte releer.</p>
 <form id="preguntas"></form>
 </section>
-<p>Fuentes: <a href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener">el libro oficial de Git, en español</a>, y la <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener">documentación de GitHub</a>, consultada en diciembre de 2026.</p>
+<p class="fuentes">Fuentes: <a href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener">el libro oficial de Git, en español</a>, y la <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener">documentación de GitHub</a>, consultada en diciembre de 2026.</p>
 </main>
 </div>
 <div id="aviso-copia" class="skip" role="status"></div>
-<footer><div class="in"><a href="../llaves-ssh-github/">Anterior: Llaves SSH en GitHub</a> · <a href="../editor-vscode/">Siguiente: Editor VS Code</a> · <a href="../../#manuales">Todos los manuales</a></div></footer>
+<footer><div class="in"><a href="../llaves-ssh-github/">Anterior: Llaves SSH en GitHub</a> · <a href="../editor-vscode/">Siguiente: Editor VS Code</a> · <a href="../../#manuales">Mapa del curso</a></div></footer>
 <script>
 {
-  const { slug: MANUAL, minimo: MINIMO, aprobado: APROBADO, preguntas: QUESTIONS } = {
+  const { slug: MANUAL, anterior: PREVIOUS, siguiente: NEXT, minimo: MINIMO, aprobado: APROBADO, preguntas: QUESTIONS } = {
   "slug": "primer-repositorio-git",
+  "anterior": {
+    "slug": "llaves-ssh-github",
+    "nivel": 2,
+    "titulo": "Crea y configura tus llaves SSH en GitHub"
+  },
+  "siguiente": {
+    "slug": "editor-vscode",
+    "nivel": 4,
+    "titulo": "Instala y usa el editor VS Code"
+  },
   "minimo": 8,
   "aprobado": "Aprobaste. Leíste con atención y ya puedes guardar tus proyectos con Git.",
   "preguntas": [
@@ -455,10 +485,20 @@ git push</code></pre></div>
     step.append(label);
   }
 
+  const showStar = (name, isDone) => {
+    const star = document.getElementById(`logro-${name}`);
+    star.classList.toggle('ok', isDone);
+    star.querySelector('.oculto').textContent = isDone ? ': conseguida' : ': pendiente';
+  };
+  const showQuizStars = best => {
+    showStar('quiz', best >= MINIMO);
+    showStar('perfecto', best === QUESTIONS.length);
+  };
   const doneIds = () => steps.filter(s => s.querySelector('.done input').checked).map(s => s.id);
   const render = () => {
     const ids = doneIds();
     document.getElementById('avance').value = ids.length;
+    showStar('pasos', ids.length === steps.length);
     document.getElementById('cuenta').textContent = `${ids.length} de ${steps.length} pasos listos`;
     for (const step of steps) document.querySelector(`.toc a[href="#${step.id}"]`).classList.toggle('ok', ids.includes(step.id));
   };
@@ -575,6 +615,7 @@ git push</code></pre></div>
   const pushProgress = async () => {
     if (!session || !readStore(PENDING_KEY)) return;
     if (!isRestored) await pullProgress();
+    if (isClosed()) return; // el servicio no guarda pasos de un nivel cerrado; quedan aquí hasta que se abra
     writeStore(PENDING_KEY, false);
     try {
       await request('POST', '/progreso', work());
@@ -638,17 +679,30 @@ git push</code></pre></div>
     for (const key of [BEST_KEY, DRAFT_KEY, PENDING_KEY, OWNER_KEY]) writeStore(key, null);
     quizForm.reset();
     result.replaceChildren();
+    showQuizStars(0);
     for (const mark of quizForm.querySelectorAll('.mark')) mark.replaceChildren();
+  };
+
+  // Un nivel cerrado no muestra su contenido. Si el servicio no responde, el manual se puede leer igual.
+  const isClosed = () => document.body.classList.contains('cerrado');
+  const showDoor = isOpen => {
+    document.body.classList.toggle('cerrado', !isOpen);
+    byId('puerta').hidden = isOpen;
+    if (isOpen) return;
+    byId('puerta-texto').textContent = session
+      ? `Para abrirlo, aprueba el quiz del nivel ${PREVIOUS.nivel}: ${PREVIOUS.titulo}.`
+      : 'Entra con GitHub para comprobar si ya lo abriste, o vuelve al mapa y empieza por el primer nivel.';
   };
 
   // Lo guardado en la cuenta manda. Si aquí hay pasos sin enviar, se suman.
   const pullProgress = async () => {
     const { token } = session;
-    const { usuario, pasos, mejor } = await request('GET', `/progreso?manual=${MANUAL}`);
+    const { usuario, pasos, mejor, abierto } = await request('GET', `/progreso?manual=${MANUAL}`);
     if (session?.token !== token) throw new Error('La sesión cambió. Vuelve a intentarlo.');
     const owner = readStore(OWNER_KEY);
     if (owner && owner !== usuario) clearLocal();
     writeStore(OWNER_KEY, usuario);
+    showDoor(abierto !== false);
     const isPending = readStore(PENDING_KEY);
     for (const step of steps) {
       const box = byId(`listo-${step.id}`);
@@ -663,7 +717,10 @@ git push</code></pre></div>
   const restoreProgress = () => {
     if (!session) return;
     queue = queue.then(pullProgress).then(() => notify('Tu avance está al día.')).then(pushProgress)
-      .catch(error => notify(error.message));
+      .catch(error => {
+        notify(error.message);
+        if (!session) showDoor(!PREVIOUS); // la sesión caducó
+      });
   };
 
   // Deja la computadora limpia para la siguiente persona.
@@ -672,6 +729,7 @@ git push</code></pre></div>
     await queue;
     let message = 'Saliste. Tu avance sigue guardado en tu cuenta.';
     try {
+      if (isClosed() && readStore(PENDING_KEY)) throw new Error('Marcaste pasos en este nivel, pero está cerrado y no se pueden guardar.');
       await pushProgress();
       await request('POST', '/salir', {});
     } catch (error) {
@@ -681,6 +739,7 @@ git push</code></pre></div>
     clearLocal();
     isRestored = false;
     setSession(null);
+    showDoor(!PREVIOUS);
     notify(message);
   };
 
@@ -706,9 +765,11 @@ git push</code></pre></div>
 
   const showBest = best => {
     writeStore(BEST_KEY, best);
+    showQuizStars(best);
     if (!result.querySelector('.score')) result.replaceChildren(element('p', { textContent: `Tu mejor resultado hasta ahora: ${best} de ${QUESTIONS.length}.` }));
   };
   const storedBest = readStore(BEST_KEY);
+  showQuizStars(storedBest ?? 0);
   if (Number.isInteger(storedBest)) showBest(storedBest);
 
   // El borrador conserva las respuestas mientras la persona entra con GitHub.
@@ -727,14 +788,23 @@ git push</code></pre></div>
   const clearMark = event => { event.target.closest('fieldset')?.querySelector('.mark').replaceChildren(); };
   quizForm.addEventListener('change', event => { clearMark(event); writeStore(DRAFT_KEY, answers()); });
 
+  const nextText = () => {
+    if (!NEXT) return 'Superaste el último nivel del curso. Vuelve al mapa a ver despegar tu cohete.';
+    return NEXT.mundo
+      ? `Superaste este mundo. En el mapa se despeja la niebla y se abre ${NEXT.mundo}.`
+      : `Superaste el nivel. Ya está abierto el nivel ${NEXT.nivel}: ${NEXT.titulo}.`;
+  };
   const showResult = data => {
     showMarks(data.fallos);
+    showQuizStars(data.mejor);
     result.replaceChildren(
       element('p', { className: 'score', textContent: `${data.aciertos} de ${data.total}` }),
       element('p', { textContent: data.aprobado
         ? APROBADO
         : `Aún no llegas a ${MINIMO}. Relee las partes señaladas arriba, cambia esas respuestas y envía de nuevo.` }),
-      element('p', { textContent: `${data.enviado ? 'Tu resultado se guardó y se envió a Slack.' : 'Tu resultado se guardó, pero no se pudo enviar a Slack.'} Mejor resultado: ${data.mejor} de ${data.total}.` }));
+      element('p', { textContent: `${data.enviado ? 'Tu resultado se guardó y se envió a Slack.' : 'Tu resultado se guardó, pero no se pudo enviar a Slack.'} Mejor resultado: ${data.mejor} de ${data.total}.` }),
+      ...(data.aprobado ? [element('p', {}, element('strong', { textContent: nextText() })),
+        element('a', { className: 'go enlace', href: '../../#manuales', textContent: 'Volver al mapa' })] : []));
     result.focus();
   };
 
@@ -770,7 +840,10 @@ git push</code></pre></div>
   addEventListener('storage', event => { if (event.key === SESSION_KEY) location.reload(); });
   // «Atrás» puede traer la página tal como estaba, con la cuenta de quien ya salió.
   addEventListener('pageshow', event => { if (event.persisted && readStore(SESSION_KEY)?.token !== session?.token) location.reload(); });
-  finishLogin().then(restoreProgress);
+  finishLogin().then(() => {
+    if (!session) showDoor(!PREVIOUS);
+    restoreProgress();
+  });
 }
 </script>
 </body>
