@@ -25,7 +25,8 @@ const redirect = location => new Response(null, {
   status: 302,
   headers: { Location: location, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' },
 });
-const manualUrl = (env, manual, fragment) => `${env.SITE_URL}/manuales/${manual}/#${fragment}`;
+// Sin manual, la entrada empezó en la portada y vuelve a ella.
+const returnUrl = (env, manual, fragment) => `${env.SITE_URL}/${manual ? `manuales/${manual}/` : ''}#${fragment}`;
 
 const saveLogin = (db, row) => db.prepare(
   'INSERT INTO entradas (id, reto, manual, github_id, usuario, expira) VALUES (?, ?, ?, ?, ?, ?)',
@@ -33,12 +34,12 @@ const saveLogin = (db, row) => db.prepare(
 
 export async function startLogin(request, env) {
   const { searchParams } = new URL(request.url);
-  const manual = searchParams.get('manual');
+  const manual = searchParams.get('manual') ?? '';
   const reto = searchParams.get('reto');
-  if (!isToken(reto) || !await findQuiz(env, manual)) throw new HttpError(400, 'El enlace para entrar no es válido.');
+  if (!isToken(reto) || (manual && !await findQuiz(env, manual))) throw new HttpError(400, 'El enlace para entrar no es válido.');
   if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
     console.error('Faltan GITHUB_CLIENT_ID o GITHUB_CLIENT_SECRET');
-    return redirect(manualUrl(env, manual, 'entrada=error'));
+    return redirect(returnUrl(env, manual, 'entrada=error'));
   }
   const state = randomToken();
   const now = new Date().toISOString();
@@ -87,17 +88,17 @@ export async function finishLogin(request, env) {
   if (!login) return redirect(`${env.SITE_URL}/`);
 
   const code = searchParams.get('code');
-  if (!code) return redirect(manualUrl(env, login.manual, 'entrada=cancelada'));
+  if (!code) return redirect(returnUrl(env, login.manual, 'entrada=cancelada'));
   try {
     const user = await fetchGithubUser(code, env);
     const ticket = randomToken();
     await saveLogin(env.DB, {
       id: await sha256(ticket), reto: login.reto, manual: login.manual, githubId: user.id, usuario: user.login,
     }).run();
-    return redirect(manualUrl(env, login.manual, `codigo=${ticket}`));
+    return redirect(returnUrl(env, login.manual, `codigo=${ticket}`));
   } catch (error) {
     console.error(`No se pudo entrar con GitHub: ${error.message}`);
-    return redirect(manualUrl(env, login.manual, 'entrada=error'));
+    return redirect(returnUrl(env, login.manual, 'entrada=error'));
   }
 }
 

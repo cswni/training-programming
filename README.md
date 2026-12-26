@@ -67,7 +67,7 @@ Para anunciar un manual a mano: **Actions → Avisar en Slack de un manual nuevo
 
 ## Progresos y quiz
 
-Cada manual termina con un quiz de lectura. La portada muestra a cada alumno su mejor puntaje, sus intentos y la última vez que hizo cada quiz. El servicio de `servicio/` (un Worker de Cloudflare con una base de datos D1) corrige las respuestas, guarda los progresos y envía el resultado a Slack. Los alumnos entran con su cuenta de GitHub; el servicio solo lee su perfil público. Las claves son secretos del Worker: nunca aparecen en la página.
+Cada manual termina con un quiz de lectura. La portada tiene un perfil con la cuenta de GitHub del alumno, los quizzes aprobados, los pasos listos y el manual que sigue; en la lista aparecen su mejor puntaje, sus intentos y la última vez que hizo cada quiz. El servicio de `servicio/` (un Worker de Cloudflare con una base de datos D1) corrige las respuestas, guarda los progresos y envía el resultado a Slack. Los alumnos entran con su cuenta de GitHub; el servicio solo lee su perfil público. Las claves son secretos del Worker: nunca aparecen en la página.
 
 - `progresos`: pasos marcados por cada alumno en cada manual.
 - `intentos`: cada envío del quiz, con sus respuestas y aciertos.

@@ -115,6 +115,14 @@ test('vuelve al manual si la persona cancela o GitHub falla', async () => {
   assert.match((await begin()).href, /#entrada=error$/);
 });
 
+test('permite entrar desde la portada y vuelve a ella', async () => {
+  const start = async () => new URL((await open(`/entrar?reto=${sha(VERIFIER)}`)).headers.get('Location')).searchParams.get('state');
+  const location = await callback(await start());
+  assert.match(location, new RegExp(`^${SITE}/#codigo=[0-9a-f]{64}$`));
+  assert.equal((await call('/sesion', { codigo: location.split('=')[1], verificador: VERIFIER })).body.usuario, 'ana-dev');
+  assert.equal(await callback(await start(), 'error=access_denied'), `${SITE}/#entrada=cancelada`);
+});
+
 test('rechaza enlaces de entrada no válidos', async () => {
   assert.equal((await open(`/entrar?manual=${MANUAL}&reto=corto`)).status, 400);
   assert.equal((await open(`/entrar?manual=//malo.test&reto=${sha(VERIFIER)}`)).status, 400);
@@ -217,11 +225,13 @@ test('un error de la base de datos no filtra detalles', async () => {
 test('resume el mejor puntaje, los intentos y la última vez de cada manual', async () => {
   const session = await login();
   const summary = async () => (await call('/resumen', null, { method: 'GET', session })).body;
-  assert.deepEqual(await summary(), { usuario: 'ana-dev', manuales: [] });
+  assert.deepEqual(await summary(), { usuario: 'ana-dev', foto: 'https://avatars.githubusercontent.com/u/42?s=192', manuales: [], avances: [] });
   await call('/resultados', work({ respuestas: right }), { session });
   await call('/resultados', work({ respuestas: { ...right, listado: 'a' } }), { session });
   db.prepare("INSERT INTO intentos (alumno, manual, nombre, aciertos, total, respuestas, creado) VALUES ('github:1', ?, 'otro', 1, 10, '{}', '2030-01-01')").run(MANUAL);
-  const { manuales: [row, ...others] } = await summary();
+  db.prepare("INSERT INTO progresos (alumno, manual, nombre, pasos, actualizado) VALUES ('github:1', 'otro', 'otro', '[]', '2030-01-01')").run();
+  const { manuales: [row, ...others], avances } = await summary();
+  assert.deepEqual(avances.map(({ manual, pasos }) => [manual, pasos]), [[MANUAL, 2]]);
   assert.equal(others.length, 0);
   assert.deepEqual([row.manual, row.mejor, row.total, row.intentos], [MANUAL, 10, 10, 2]);
   assert.equal(row.ultimo, db.prepare("SELECT MAX(creado) c FROM intentos WHERE alumno = 'github:42'").get().c);

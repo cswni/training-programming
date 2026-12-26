@@ -112,10 +112,10 @@ async function getProgress(request, env) {
   return { usuario: nombre, pasos: JSON.parse(row.pasos ?? '[]'), mejor: row.mejor };
 }
 
-// Un renglón por manual, para la portada.
+// Los datos del perfil y un renglón por manual, para la portada.
 async function getSummary(request, env) {
   const { alumno, nombre } = await requireUser(request, env);
-  const { results } = await env.DB.prepare(
+  const attempts = env.DB.prepare(
     `SELECT manual, aciertos AS mejor, total, intentos, ultimo FROM (
        SELECT manual, aciertos, total,
        ROW_NUMBER() OVER (PARTITION BY manual ORDER BY aciertos * 1.0 / total DESC) AS puesto,
@@ -124,7 +124,12 @@ async function getSummary(request, env) {
        FROM intentos WHERE alumno = ?
      ) WHERE puesto = 1`,
   ).bind(alumno).all();
-  return { usuario: nombre, manuales: results };
+  const progress = env.DB.prepare(
+    'SELECT manual, json_array_length(pasos) AS pasos, actualizado FROM progresos WHERE alumno = ?',
+  ).bind(alumno).all();
+  const [{ results: manuales }, { results: avances }] = await Promise.all([attempts, progress]);
+  const foto = `https://avatars.githubusercontent.com/u/${alumno.replace('github:', '')}?s=192`;
+  return { usuario: nombre, foto, manuales, avances };
 }
 
 async function postProgress(request, env) {

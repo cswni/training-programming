@@ -94,7 +94,7 @@ ${svg}
 <div><h3>${escapeHtml(manual.titulo)}</h3>
 <p>${escapeHtml(manual.tarjeta)}</p>
 <p><strong>Necesitas:</strong> ${escapeHtml(manual.necesita)}.</p></div>
-<p class="nota" data-manual="${slug}" hidden></p></a></li>`;
+<p class="nota" data-manual="${slug}" data-pasos="${manual.pasos}" hidden></p></a></li>`;
   });
   return `<section class="etapa ${color}"><div class="in">
 <div class="sobre"><h2>${escapeHtml(titulo)}</h2><p>${escapeHtml(descripcion)}</p></div>

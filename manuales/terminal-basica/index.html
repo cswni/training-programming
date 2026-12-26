@@ -663,6 +663,8 @@ rmdir viejos</code></pre></div>
   renderSession();
   // Si alguien entra o sale en otra pestaña, esta se pone al día.
   addEventListener('storage', event => { if (event.key === SESSION_KEY) location.reload(); });
+  // «Atrás» puede traer la página tal como estaba, con la cuenta de quien ya salió.
+  addEventListener('pageshow', event => { if (event.persisted && readStore(SESSION_KEY)?.token !== session?.token) location.reload(); });
   finishLogin().then(restoreProgress);
 }
 </script>
