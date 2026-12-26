@@ -258,6 +258,17 @@ test('un nivel se abre solo al aprobar el anterior', async () => {
   assert.deepEqual(await opened(), [MANUAL, SECOND, THIRD]);
 });
 
+test('quien administra el curso tiene todo abierto, aunque otra persona use su nombre no', async () => {
+  const opened = async session => (await call('/resumen', null, { method: 'GET', session })).body.abiertos;
+  githubUser = { id: 14812743, login: 'cswni' };
+  const admin = await login();
+  assert.deepEqual(await opened(admin), Object.keys(QUIZZES));
+  assert.equal((await call(`/progreso?manual=${THIRD}`, null, { method: 'GET', session: admin })).body.abierto, true);
+  assert.equal((await call('/resultados', { manual: THIRD, pasos: [], respuestas: rightFor(THIRD) }, { session: admin })).status, 200);
+  githubUser = { id: 99, login: 'cswni' };
+  assert.deepEqual(await opened(await login()), [MANUAL]);
+});
+
 test('lo que un alumno ya empezó sigue abierto', async () => {
   const session = await login();
   db.prepare("INSERT INTO progresos (alumno, manual, nombre, pasos, actualizado) VALUES ('github:42', ?, 'ana-dev', '[]', '2026-01-01')").run(THIRD);

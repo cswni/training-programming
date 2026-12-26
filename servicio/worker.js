@@ -4,6 +4,8 @@ import { HttpError } from './http.js';
 import { findQuiz, listManuals } from './quizzes.js';
 
 const PASS_RATIO = 0.8;
+// Quienes administran el curso ven todos los niveles abiertos. Va el número de cuenta, que no cambia ni se reutiliza.
+const ADMINS = ['github:14812743']; // cswni
 const MAX_BODY_CHARS = 4000;
 const MAX_ATTEMPTS_PER_DAY = 10; // por alumno y manual
 const MAX_NOTICES_PER_DAY = 100; // en total: después se guarda el resultado sin avisar a Slack
@@ -29,6 +31,7 @@ async function requireQuiz(env, manual) {
 
 // Un nivel se abre al aprobar el anterior. Los que el alumno ya empezó siguen abiertos aunque cambie el orden del curso.
 async function readOpenManuals(env, alumno) {
+  if (ADMINS.includes(alumno)) return listManuals(env);
   const [manuals, { results: rows }] = await Promise.all([
     listManuals(env),
     env.DB.prepare(

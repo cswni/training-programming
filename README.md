@@ -30,35 +30,36 @@ Manuales paso a paso, en español, para aprender a programar haciendo tareas rea
 ### Programar con Python
 
 14. [Escribe tu primer programa en Python](https://cswni.github.io/training-programming/manuales/primer-programa-python/)
-15. [Distingue los estilos de nombres: camel, Pascal, snake y kebab](https://cswni.github.io/training-programming/manuales/estilos-de-nombres/)
-16. [Haz que tu programa decida y repita](https://cswni.github.io/training-programming/manuales/decisiones-y-bucles/)
-17. [Organiza tu código con listas y funciones](https://cswni.github.io/training-programming/manuales/listas-y-funciones/)
-18. [Pon buenos nombres a tus variables y archivos](https://cswni.github.io/training-programming/manuales/buenos-nombres/)
-19. [Guarda los datos de tu programa en un archivo](https://cswni.github.io/training-programming/manuales/guardar-en-archivos/)
-20. [Entiende las bases de datos y haz tus primeras consultas](https://cswni.github.io/training-programming/manuales/bases-de-datos/)
+15. [Conoce los tipos de datos y no los confundas](https://cswni.github.io/training-programming/manuales/tipos-de-datos/)
+16. [Distingue los estilos de nombres: camel, Pascal, snake y kebab](https://cswni.github.io/training-programming/manuales/estilos-de-nombres/)
+17. [Haz que tu programa decida y repita](https://cswni.github.io/training-programming/manuales/decisiones-y-bucles/)
+18. [Organiza tu código con listas y funciones](https://cswni.github.io/training-programming/manuales/listas-y-funciones/)
+19. [Pon buenos nombres a tus variables y archivos](https://cswni.github.io/training-programming/manuales/buenos-nombres/)
+20. [Guarda los datos de tu programa en un archivo](https://cswni.github.io/training-programming/manuales/guardar-en-archivos/)
+21. [Entiende las bases de datos y haz tus primeras consultas](https://cswni.github.io/training-programming/manuales/bases-de-datos/)
 
 ### Trabajar en equipo
 
-21. [Propón cambios con ramas y pull requests](https://cswni.github.io/training-programming/manuales/ramas-y-pull-requests/)
-22. [Resuelve conflictos en Git con calma](https://cswni.github.io/training-programming/manuales/resolver-conflictos/)
-23. [Deshaz cambios en Git sin perder tu trabajo](https://cswni.github.io/training-programming/manuales/deshacer-cambios/)
-24. [Organiza tu proyecto con issues y un buen README](https://cswni.github.io/training-programming/manuales/issues-y-readme/)
+22. [Propón cambios con ramas y pull requests](https://cswni.github.io/training-programming/manuales/ramas-y-pull-requests/)
+23. [Resuelve conflictos en Git con calma](https://cswni.github.io/training-programming/manuales/resolver-conflictos/)
+24. [Deshaz cambios en Git sin perder tu trabajo](https://cswni.github.io/training-programming/manuales/deshacer-cambios/)
+25. [Organiza tu proyecto con issues y un buen README](https://cswni.github.io/training-programming/manuales/issues-y-readme/)
 
 ### Inteligencia artificial
 
-25. [Entiende qué es la IA y cómo escribe un LLM](https://cswni.github.io/training-programming/manuales/que-es-un-llm/)
-26. [Comprende los tokens y la ventana de contexto](https://cswni.github.io/training-programming/manuales/tokens-y-contexto/)
-27. [Escribe buenos prompts y pide lo que de verdad quieres](https://cswni.github.io/training-programming/manuales/prompts/)
-28. [Dale memoria a la IA con embeddings y RAG](https://cswni.github.io/training-programming/manuales/embeddings-y-rag/)
-29. [Conoce los agentes de IA y sus herramientas](https://cswni.github.io/training-programming/manuales/agentes/)
-30. [Conecta la IA con todo gracias a MCP](https://cswni.github.io/training-programming/manuales/mcp/)
+26. [Entiende qué es la IA y cómo escribe un LLM](https://cswni.github.io/training-programming/manuales/que-es-un-llm/)
+27. [Comprende los tokens y la ventana de contexto](https://cswni.github.io/training-programming/manuales/tokens-y-contexto/)
+28. [Escribe buenos prompts y pide lo que de verdad quieres](https://cswni.github.io/training-programming/manuales/prompts/)
+29. [Dale memoria a la IA con embeddings y RAG](https://cswni.github.io/training-programming/manuales/embeddings-y-rag/)
+30. [Conoce los agentes de IA y sus herramientas](https://cswni.github.io/training-programming/manuales/agentes/)
+31. [Conecta la IA con todo gracias a MCP](https://cswni.github.io/training-programming/manuales/mcp/)
 
 ### Tu propia web
 
-31. [Crea tu primera página web con HTML y CSS](https://cswni.github.io/training-programming/manuales/pagina-html-css/)
-32. [Publica tu página en internet con GitHub Pages](https://cswni.github.io/training-programming/manuales/publicar-en-pages/)
-33. [Haz tu página interactiva con JavaScript](https://cswni.github.io/training-programming/manuales/javascript-basico/)
-34. [Construye y publica tu propio proyecto](https://cswni.github.io/training-programming/manuales/proyecto-final/)
+32. [Crea tu primera página web con HTML y CSS](https://cswni.github.io/training-programming/manuales/pagina-html-css/)
+33. [Publica tu página en internet con GitHub Pages](https://cswni.github.io/training-programming/manuales/publicar-en-pages/)
+34. [Haz tu página interactiva con JavaScript](https://cswni.github.io/training-programming/manuales/javascript-basico/)
+35. [Construye y publica tu propio proyecto](https://cswni.github.io/training-programming/manuales/proyecto-final/)
 
 <!-- /manuales -->
 
@@ -120,7 +121,7 @@ Para anunciar un manual a mano: **Actions → Avisar en Slack de un manual nuevo
 
 ## Progresos y quiz
 
-Cada manual termina con un quiz de lectura. La portada es un mapa de seis mundos: cada nivel se abre al aprobar el quiz del anterior, y el servicio lo comprueba. Cada nivel da tres estrellas y cada mundo, una reliquia. También hay un perfil con la cuenta de GitHub del alumno, los quizzes aprobados, los pasos listos y el manual que sigue; en la lista aparecen su mejor puntaje, sus intentos y la última vez que hizo cada quiz. El servicio de `servicio/` (un Worker de Cloudflare con una base de datos D1) corrige las respuestas, guarda los progresos y envía el resultado a Slack. Los alumnos entran con su cuenta de GitHub; el servicio solo lee su perfil público. Las claves son secretos del Worker: nunca aparecen en la página.
+Cada manual termina con un quiz de lectura. La portada es un mapa de seis mundos: cada nivel se abre al aprobar el quiz del anterior, y el servicio lo comprueba. Las cuentas de `ADMINS`, en `servicio/worker.js`, ven todo abierto. Cada nivel da tres estrellas y cada mundo, una reliquia. También hay un perfil con la cuenta de GitHub del alumno, los quizzes aprobados, los pasos listos y el manual que sigue; en la lista aparecen su mejor puntaje, sus intentos y la última vez que hizo cada quiz. El servicio de `servicio/` (un Worker de Cloudflare con una base de datos D1) corrige las respuestas, guarda los progresos y envía el resultado a Slack. Los alumnos entran con su cuenta de GitHub; el servicio solo lee su perfil público. Las claves son secretos del Worker: nunca aparecen en la página.
 
 - `progresos`: pasos marcados por cada alumno en cada manual.
 - `intentos`: cada envío del quiz, con sus respuestas y aciertos.
