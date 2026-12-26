@@ -7,7 +7,7 @@
 // Así un enlace copiado o ajeno no sirve para entrar: falta el verificador, que nunca sale del navegador.
 // El token de GitHub se usa una vez para leer el perfil público y no se guarda.
 import { HttpError } from './http.js';
-import { QUIZZES } from './quizzes.js';
+import { findQuiz } from './quizzes.js';
 
 const LOGIN_MS = 10 * 60 * 1000;
 const SESSION_MS = 90 * 24 * 60 * 60 * 1000;
@@ -35,7 +35,7 @@ export async function startLogin(request, env) {
   const { searchParams } = new URL(request.url);
   const manual = searchParams.get('manual');
   const reto = searchParams.get('reto');
-  if (!manual || !Object.hasOwn(QUIZZES, manual) || !isToken(reto)) throw new HttpError(400, 'El enlace para entrar no es válido.');
+  if (!isToken(reto) || !await findQuiz(env, manual)) throw new HttpError(400, 'El enlace para entrar no es válido.');
   if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
     console.error('Faltan GITHUB_CLIENT_ID o GITHUB_CLIENT_SECRET');
     return redirect(manualUrl(env, manual, 'entrada=error'));

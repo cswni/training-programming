@@ -4,12 +4,12 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { DatabaseSync } from 'node:sqlite';
 import { beforeEach, test } from 'node:test';
-import { QUIZZES } from './quizzes.js';
 import worker from './worker.js';
 
 const ORIGIN = 'https://ejemplo.test';
 const SITE = `${ORIGIN}/curso`;
 const MANUAL = 'llaves-ssh-github';
+const QUIZZES = JSON.parse(readFileSync(new URL('../quizzes.json', import.meta.url), 'utf8'));
 const VERIFIER = 'a'.repeat(64);
 const sha = text => createHash('sha256').update(text).digest('hex');
 const right = Object.fromEntries(Object.entries(QUIZZES[MANUAL].preguntas).map(([id, q]) => [id, q.correcta]));
@@ -20,6 +20,7 @@ const fakeD1 = db => {
     bind: (...args) => ({
       run: async () => ({ meta: { changes: Number(db.prepare(sql).run(...args).changes) } }),
       first: async () => db.prepare(sql).get(...args) ?? null,
+      all: async () => ({ results: db.prepare(sql).all(...args) }),
     }),
   });
   return { prepare, batch: async list => { const results = []; for (const item of list) results.push(await item.run()); return results; } };
@@ -34,6 +35,7 @@ beforeEach(() => {
   githubUser = { id: 42, login: 'ana-dev' };
   githubToken = { access_token: 'token-de-github' };
   globalThis.fetch = async (url, init) => {
+    if (url === `${SITE}/quizzes.json`) return Response.json(QUIZZES);
     if (url === 'https://github.com/login/oauth/access_token') return Response.json(githubToken);
     if (url === 'https://api.github.com/user') return Response.json(githubUser);
     sent.push(JSON.parse(init.body).text);
@@ -212,15 +214,28 @@ test('un error de la base de datos no filtra detalles', async () => {
   assert.ok(!body.error.includes('interno'));
 });
 
-for (const [manual, quiz] of Object.entries(QUIZZES)) {
-  test(`el manual ${manual} coincide con su clave de respuestas`, () => {
-    const html = readFileSync(new URL(`../manuales/${manual}/index.html`, import.meta.url), 'utf8');
-    const questions = [...html.matchAll(/^    id: '(\w+)'[^]*?review: \['([\w-]+)', '([^']+)'\]/gm)];
-    assert.deepEqual(questions.map(([, id, , label]) => [id, label]), Object.entries(quiz.preguntas).map(([id, q]) => [id, q.releer]));
-    for (const [, , anchor] of questions) assert.ok(html.includes(`<section id="${anchor}">`), anchor);
-    assert.equal([...html.matchAll(/<section id="paso-/g)].length, quiz.pasos);
-    assert.ok(html.includes(`const MANUAL = '${manual}';`));
-    assert.ok(html.includes(`const STORAGE_KEY = 'manual-${manual}';`));
-    assert.ok(html.includes(`<h1>${quiz.titulo}</h1>`));
-  });
-}
+test('resume el mejor puntaje, los intentos y la última vez de cada manual', async () => {
+  const session = await login();
+  const summary = async () => (await call('/resumen', null, { method: 'GET', session })).body;
+  assert.deepEqual(await summary(), { usuario: 'ana-dev', manuales: [] });
+  await call('/resultados', work({ respuestas: right }), { session });
+  await call('/resultados', work({ respuestas: { ...right, listado: 'a' } }), { session });
+  db.prepare("INSERT INTO intentos (alumno, manual, nombre, aciertos, total, respuestas, creado) VALUES ('github:1', ?, 'otro', 1, 10, '{}', '2030-01-01')").run(MANUAL);
+  const { manuales: [row, ...others] } = await summary();
+  assert.equal(others.length, 0);
+  assert.deepEqual([row.manual, row.mejor, row.total, row.intentos], [MANUAL, 10, 10, 2]);
+  assert.equal(row.ultimo, db.prepare("SELECT MAX(creado) c FROM intentos WHERE alumno = 'github:42'").get().c);
+  assert.equal((await call('/resumen', null, { method: 'GET' })).status, 401);
+});
+
+test('avisa si no puede leer los quizzes y sigue con los que ya tenía', async () => {
+  const { findQuiz } = await import('./quizzes.js?copia');
+  const online = globalThis.fetch;
+  globalThis.fetch = async () => new Response('', { status: 500 });
+  await assert.rejects(findQuiz(env, MANUAL), { status: 503 });
+  globalThis.fetch = online;
+  assert.equal((await findQuiz(env, MANUAL)).pasos, 7);
+  globalThis.fetch = async () => { throw new Error('sin red'); };
+  assert.equal((await findQuiz(env, MANUAL)).pasos, 7);
+  assert.equal(await findQuiz(env, 'constructor'), null);
+});

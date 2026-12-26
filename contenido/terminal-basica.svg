@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Una terminal junto a una carpeta">
+<use href="#ventana" x="40" y="30" width="270" height="216"/><g font-family="ui-monospace,DejaVu Sans Mono,Consolas,monospace" font-size="21" fill="#e6f5ec"><text x="60" y="108"><tspan fill="#ffc629">$</tspan> pwd</text><text x="60" y="140" fill="#93dfb4">/home/ana</text><text x="60" y="172"><tspan fill="#ffc629">$</tspan> ls</text></g><use href="#carpeta" x="215" y="150" width="155" height="124"/>
+</svg>

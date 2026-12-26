@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Una página sube a la nube y la ven varias personas">
+<use href="#nube" x="76" y="14" width="248" height="174"/><use href="#navegador" x="144" y="74" width="112" height="90"/><path d="M160 126h54M160 142h76" stroke="#e8472b" stroke-width="8"/><g fill="none" stroke="#e8472b" stroke-width="9" stroke-dasharray="4 15" stroke-linecap="round"><path d="M130 194l-50 34M200 200v28M270 194l50 34"/></g><g><path d="M46 288a28 28 0 0 1 56 0zM172 288a28 28 0 0 1 56 0zM298 288a28 28 0 0 1 56 0z" fill="#ffc629"/><g fill="#f4f8f5"><circle cx="74" cy="248" r="15"/><circle cx="200" cy="248" r="15"/><circle cx="326" cy="248" r="15"/></g></g>
+</svg>

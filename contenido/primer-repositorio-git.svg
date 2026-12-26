@@ -1,0 +1,11 @@
+<svg viewBox="0 0 600 400" role="img" aria-label="Los archivos de tu carpeta se guardan como fotos llamadas commits, y las fotos se copian a GitHub">
+<ellipse cx="100" cy="312" rx="96" ry="11" fill="#0c2b23" opacity=".25"/><ellipse cx="300" cy="312" rx="86" ry="11" fill="#0c2b23" opacity=".25"/>
+<path d="M12 128a12 12 0 0 1 12-12h50l18 20h84a12 12 0 0 1 12 12v150a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12z" fill="#d99a00"/>
+<path d="M44 124h104v80H44z" fill="#f4f8f5"/><path d="M56 142h66M56 158h78M56 174h52" stroke="#9dbcac" stroke-width="6"/>
+<path d="M12 186h176a12 12 0 0 1 12 14l-12 98a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12z" fill="#ffc629"/><path d="M12 288h177l-1 10a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12z" fill="#eab01a"/>
+<g transform="rotate(-9 300 210)"><path d="M232 110h136v170H232z" fill="#b4cfc1"/></g>
+<g transform="rotate(5 300 210)"><path d="M232 118h136v176H232z" fill="#0c2b23" opacity=".22"/><path d="M228 112h136v176H228z" fill="#fff"/><path d="M240 124h112v110H240z" fill="#1b5a47"/><circle cx="322" cy="152" r="14" fill="#ffc629"/><path d="M240 234v-34l36-34 34 34 18-16 24 24v26z" fill="#93dfb4"/><path d="M240 234v-34l36-34 14 14-28 54z" fill="#4fb585"/><path d="M246 256h72M246 270h46" stroke="#9dbcac" stroke-width="6"/></g>
+<path d="M462 262a40 40 0 0 1-4-80 56 56 0 0 1 106-14 48 48 0 0 1-6 94z" fill="#fff"/><path d="M462 262a40 40 0 0 1-32-18c40 8 130 8 164-30a48 48 0 0 1-36 48z" fill="#c5dbd0"/>
+<path d="M512 306v-88m-24 24l24-25 24 25" fill="none" stroke="#e8472b" stroke-width="13"/>
+<g font-family="Atkinson Hyperlegible,system-ui,sans-serif" font-size="24" text-anchor="middle" fill="var(--ink)"><text x="100" y="350" font-weight="700">tu carpeta</text><text x="100" y="377">git add</text><text x="300" y="350" font-weight="700">una foto</text><text x="300" y="377">git commit</text><text x="510" y="350" font-weight="700">GitHub</text><text x="510" y="377">git push</text></g>
+</svg>

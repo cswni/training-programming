@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="La misma página, primero sin estilos y después con colores">
+<use href="#navegador" x="24" y="36" width="220" height="176"/><g stroke="#9dbcac" stroke-width="8"><path d="M44 100h84" stroke="#0c2b23" stroke-width="12"/><path d="M44 126h150M44 146h130M44 166h140"/></g><use href="#navegador" x="146" y="92" width="230" height="184"/><path d="M146 131h230v62H146z" fill="#e8472b"/><path d="M166 164h104" stroke="#fff" stroke-width="14"/><path d="M166 210h84v44h-84z" fill="#ffc629"/><path d="M266 218h90M266 236h66" stroke="#9dbcac" stroke-width="9"/>
+</svg>

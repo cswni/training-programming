@@ -6,35 +6,68 @@ Manuales paso a paso, en español, para aprender a programar haciendo tareas rea
 
 ## Manuales
 
-| Manual | Sistema |
-| --- | --- |
-| [Crea y configura tus llaves SSH en GitHub](https://cswni.github.io/training-programming/manuales/llaves-ssh-github/) | Linux Mint |
-| [Crea tu primer repositorio Git y súbelo a GitHub](https://cswni.github.io/training-programming/manuales/primer-repositorio-git/) | Linux Mint |
+<!-- manuales: generado -->
+
+### Bases
+
+1. [Aprende a usar la terminal de Linux](https://cswni.github.io/training-programming/manuales/terminal-basica/)
+2. [Crea y configura tus llaves SSH en GitHub](https://cswni.github.io/training-programming/manuales/llaves-ssh-github/)
+3. [Crea tu primer repositorio Git y súbelo a GitHub](https://cswni.github.io/training-programming/manuales/primer-repositorio-git/)
+4. [Instala y usa el editor VS Code](https://cswni.github.io/training-programming/manuales/editor-vscode/)
+5. [Aprende a leer mensajes de error](https://cswni.github.io/training-programming/manuales/leer-errores/)
+6. [Protege tus secretos con .gitignore](https://cswni.github.io/training-programming/manuales/gitignore-y-secretos/)
+
+### Programar con Python
+
+7. [Escribe tu primer programa en Python](https://cswni.github.io/training-programming/manuales/primer-programa-python/)
+8. [Haz que tu programa decida y repita](https://cswni.github.io/training-programming/manuales/decisiones-y-bucles/)
+9. [Organiza tu código con listas y funciones](https://cswni.github.io/training-programming/manuales/listas-y-funciones/)
+10. [Guarda los datos de tu programa en un archivo](https://cswni.github.io/training-programming/manuales/guardar-en-archivos/)
+
+### Trabajar en equipo
+
+11. [Propón cambios con ramas y pull requests](https://cswni.github.io/training-programming/manuales/ramas-y-pull-requests/)
+12. [Resuelve conflictos en Git con calma](https://cswni.github.io/training-programming/manuales/resolver-conflictos/)
+13. [Deshaz cambios en Git sin perder tu trabajo](https://cswni.github.io/training-programming/manuales/deshacer-cambios/)
+14. [Organiza tu proyecto con issues y un buen README](https://cswni.github.io/training-programming/manuales/issues-y-readme/)
+
+### Tu propia web
+
+15. [Crea tu primera página web con HTML y CSS](https://cswni.github.io/training-programming/manuales/pagina-html-css/)
+16. [Publica tu página en internet con GitHub Pages](https://cswni.github.io/training-programming/manuales/publicar-en-pages/)
+17. [Haz tu página interactiva con JavaScript](https://cswni.github.io/training-programming/manuales/javascript-basico/)
+18. [Construye y publica tu propio proyecto](https://cswni.github.io/training-programming/manuales/proyecto-final/)
+
+<!-- /manuales -->
 
 ## Agregar un manual
 
-Cada manual es un *artifact*: una sola página HTML con sus estilos, dibujos y código dentro, sin compilación.
+Cada manual publicado es un *artifact*: una sola página HTML con sus estilos, dibujos y código dentro. Se genera a partir de un texto sencillo; no edites a mano `manuales/`, `quizzes.json` ni las listas de la portada y de este archivo.
 
-1. Copia `manuales/llaves-ssh-github/` a `manuales/nombre-del-manual/` y edita su `index.html`. Cambia también `STORAGE_KEY`, `MANUAL` y las preguntas del quiz.
-   Agrega la clave de respuestas a `servicio/quizzes.js` con los mismos ids y vuelve a publicar el servicio.
-2. Agrega el manual a la sección «Manuales» de `index.html` y a la tabla de arriba.
-3. Haz push a `main`. GitHub Pages publica los cambios solo y, si el manual es nuevo, se avisa en Slack.
-
-Para verlo antes de publicar:
+1. Escribe `contenido/nombre-del-manual.md`. Copia la estructura de otro: cabecera, introducción, repaso, pasos, errores y quiz.
+2. Dibuja `contenido/nombre-del-manual.svg` (400 x 300). Puedes usar las piezas de `contenido/piezas.svg`.
+3. Agrégalo a `contenido/orden.json`, en el lugar que le toca en el curso.
+4. Genera las páginas y mira el resultado en http://localhost:8000:
 
 ```bash
+node herramientas/construir.mjs
+node --test servicio/worker.test.mjs
 python3 -m http.server 8000
 ```
 
+5. Haz push a `main`. GitHub Pages publica el sitio, el quiz queda activo y, si el manual es nuevo, se avisa en Slack.
+
+El generador se detiene si una pregunta no tiene exactamente una respuesta correcta, si un enlace de «volver a leer» no existe o si un manual repasa otro posterior.
+
 ### Aviso en Slack
 
-El workflow `avisar-slack.yml` publica el enlace de cada manual nuevo cuando su página ya está en línea. Corregir un manual existente no genera aviso. Necesita el secreto `SLACK_WEBHOOK_URL` del repositorio, con un *incoming webhook* del canal.
+El workflow `avisar-slack.yml` publica el enlace de los manuales nuevos cuando sus páginas ya están en línea. Si hay varios en el mismo push, envía un solo mensaje. Corregir un manual existente no genera aviso. Necesita el secreto `SLACK_WEBHOOK_URL` del repositorio, con un *incoming webhook* del canal.
 
 Para anunciar un manual a mano: **Actions → Avisar en Slack de un manual nuevo → Run workflow**.
 
 ## Progresos y quiz
 
-Cada manual termina con un quiz de lectura. El servicio de `servicio/` (un Worker de Cloudflare con una base de datos D1) corrige las respuestas, guarda los progresos y envía el resultado a Slack. Los alumnos entran con su cuenta de GitHub; el servicio solo lee su perfil público. Las claves son secretos del Worker: nunca aparecen en la página.
+Cada manual termina con un quiz de lectura. La portada muestra a cada alumno su mejor puntaje, sus intentos y la última vez que hizo cada quiz. El servicio de `servicio/` (un Worker de Cloudflare con una base de datos D1) corrige las respuestas, guarda los progresos y envía el resultado a Slack. Los alumnos entran con su cuenta de GitHub; el servicio solo lee su perfil público. Las claves son secretos del Worker: nunca aparecen en la página.
 
 - `progresos`: pasos marcados por cada alumno en cada manual.
 - `intentos`: cada envío del quiz, con sus respuestas y aciertos.

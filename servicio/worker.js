@@ -1,7 +1,7 @@
 // Guarda el avance de los alumnos en D1 y envía los resultados del quiz a Slack.
 import { createSession, endSession, finishLogin, requireUser, startLogin } from './auth.js';
 import { HttpError } from './http.js';
-import { QUIZZES } from './quizzes.js';
+import { findQuiz } from './quizzes.js';
 
 const PASS_RATIO = 0.8;
 const MAX_BODY_CHARS = 4000;
@@ -21,15 +21,16 @@ async function readBody(request) {
   return body;
 }
 
-function findQuiz(manual) {
-  if (typeof manual !== 'string' || !Object.hasOwn(QUIZZES, manual)) throw new HttpError(404, 'Ese manual no existe.');
-  return QUIZZES[manual];
+async function requireQuiz(env, manual) {
+  const quiz = await findQuiz(env, manual);
+  if (!quiz) throw new HttpError(404, 'Ese manual no existe.');
+  return quiz;
 }
 
 async function readStudent(request, env) {
   const user = await requireUser(request, env);
   const body = await readBody(request);
-  const quiz = findQuiz(body.manual);
+  const quiz = await requireQuiz(env, body.manual);
   const valid = Array.from({ length: quiz.pasos }, (_, i) => `paso-${i + 1}`);
   const pasos = Array.isArray(body.pasos) ? valid.filter(id => body.pasos.includes(id)) : [];
   return { ...user, manual: body.manual, pasos, quiz, respuestas: body.respuestas };
@@ -103,12 +104,27 @@ async function notifySlack(env, text) {
 async function getProgress(request, env) {
   const { alumno, nombre } = await requireUser(request, env);
   const manual = new URL(request.url).searchParams.get('manual');
-  findQuiz(manual);
+  await requireQuiz(env, manual);
   const row = await env.DB.prepare(
     `SELECT (SELECT pasos FROM progresos WHERE alumno = ?1 AND manual = ?2) AS pasos,
      (SELECT MAX(aciertos) FROM intentos WHERE alumno = ?1 AND manual = ?2) AS mejor`,
   ).bind(alumno, manual).first();
   return { usuario: nombre, pasos: JSON.parse(row.pasos ?? '[]'), mejor: row.mejor };
+}
+
+// Un renglón por manual, para la portada.
+async function getSummary(request, env) {
+  const { alumno, nombre } = await requireUser(request, env);
+  const { results } = await env.DB.prepare(
+    `SELECT manual, aciertos AS mejor, total, intentos, ultimo FROM (
+       SELECT manual, aciertos, total,
+       ROW_NUMBER() OVER (PARTITION BY manual ORDER BY aciertos * 1.0 / total DESC) AS puesto,
+       COUNT(*) OVER (PARTITION BY manual) AS intentos,
+       MAX(creado) OVER (PARTITION BY manual) AS ultimo
+       FROM intentos WHERE alumno = ?
+     ) WHERE puesto = 1`,
+  ).bind(alumno).all();
+  return { usuario: nombre, manuales: results };
 }
 
 async function postProgress(request, env) {
@@ -140,6 +156,7 @@ const API = {
   'POST /sesion': async (request, env) => createSession(await readBody(request), env),
   'POST /salir': endSession,
   'GET /progreso': getProgress,
+  'GET /resumen': getSummary,
   'POST /progreso': postProgress,
   'POST /resultados': postResult,
 };
@@ -165,7 +182,10 @@ export default {
       const { pathname } = new URL(request.url);
       if (request.method === 'GET' && Object.hasOwn(PAGES, pathname)) {
         await checkRate(request, env, pathname);
-        return await PAGES[pathname](request, env);
+        return await PAGES[pathname](request, env).catch(error => {
+          if (error.status !== 503) throw error;
+          return Response.redirect(`${env.SITE_URL}/`, 302);
+        });
       }
       if (request.headers.get('Origin') !== env.ALLOWED_ORIGIN) throw new HttpError(403, 'Origen no permitido.');
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers });

@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript básico</title>
+<meta name="description" content="Cómo agregar botones, una lista de tareas y memoria a una página web con JavaScript, comparándolo con Python, paso a paso.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2b23'/%3E%3Cpath d='M8 10l6 6-6 6M17 22h8' fill='none' stroke='%23ffc629' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1d18);--ink:light-dark(#0c2b23,#e6f5ec);--soft:light-dark(#40594f,#a9c4b7);
+--field:light-dark(#93dfb4,#14483a);--line:light-dark(#0c2b2326,#e6f5ec2b);--tint:light-dark(#e9f7ef,#12332a);
+--warn:light-dark(#ffe9a8,#4a3a08);--key:#ffc629;--dark:#0c2b23;--focus:light-dark(#b3261e,#ffc629)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.8vw,54px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px}
+p,ul,ol{margin:0;max-width:66ch}li+li{margin-top:6px}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:10px;z-index:9}
+.top{background:var(--field);padding-bottom:36px}
+header .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:12px}
+header a{padding-block:10px}.brand{font-weight:700;font-size:20px;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-top:20px}
+.hero p{font-size:19px;margin-top:18px}
+.hero svg{display:block;width:100%;height:auto}
+.body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:48px 72px}
+.toc{position:sticky;top:24px;align-self:start}
+.toc ol{list-style:none;padding:0;margin-top:10px}
+.toc li+li{margin:0}.toc a{display:block;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{text-decoration:underline}.toc a.ok::after{content:" ✓";font-weight:700}
+progress{width:100%;height:10px;accent-color:light-dark(#1c7a4f,#ffc629)}
+main>section{padding-bottom:52px}main>section>*+*{margin-top:16px}
+.cmd{position:relative;max-width:760px;background:var(--dark);color:#e6f5ec;border-radius:8px;display:flex;align-items:stretch}
+pre{margin:0;overflow-x:auto;font:16px/1.55 ui-monospace,"DejaVu Sans Mono",Consolas,monospace}
+.cmd pre{flex:1;padding:16px}
+.cmd button{flex:none;min-width:88px;min-height:44px;border:0;border-left:1px solid #e6f5ec33;background:none;color:var(--key);font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;border-radius:0 8px 8px 0}
+.cmd button:hover{background:#ffffff14}
+.out{max-width:760px;border:1px solid var(--line);border-radius:8px;padding:12px 16px 14px}
+.out b{display:block;font-size:15px;color:var(--soft)}.out pre{font-size:15px}
+code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}
+:is(p,li,summary) code{background:var(--tint);padding:1px 5px;border-radius:4px}
+.note{background:var(--warn);padding:16px 18px;border-radius:8px;max-width:760px}
+.mail{background:var(--tint);padding:18px;border-radius:8px;max-width:760px}
+.mail label{font-weight:700;display:block}
+.mail input{display:block;width:100%;max-width:420px;min-height:46px;margin-block:8px;padding:8px 12px;font:16px "Atkinson Hyperlegible",system-ui,sans-serif;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
+.mail small{font-size:15px;color:var(--soft)}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:light-dark(#1c7a4f,#ffc629)}
+details{max-width:760px;border-bottom:1px solid var(--line)}
+summary{padding:14px 0;font-weight:700;cursor:pointer}
+details>*:not(summary){margin-bottom:14px}
+#cuenta-github{margin-bottom:52px}#cuenta-github>*+*{margin-top:14px}#cuenta-github small{display:block}#aviso:empty{display:none}
+.go{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:light-dark(#0c2b23,#ffc629);color:light-dark(#fff,#0c2b23);font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.go:hover{filter:brightness(1.15)}.go:disabled{opacity:.6;cursor:wait}
+#repaso{background:var(--tint);border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:52px}
+#quiz{background:var(--tint);border-radius:14px;padding:clamp(20px,4vw,44px);margin-bottom:52px}
+#preguntas>*+.go,#resultado>*+*{margin-top:14px}#resultado{margin-top:26px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:14px;font:700 21px/1.2 "Familjen Grotesk",system-ui,sans-serif}
+legend~*{clear:both}
+.read{font-size:19px;line-height:1.65;max-width:62ch;margin-bottom:12px}
+fieldset pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);color:#e6f5ec;border-radius:8px;padding:14px 16px;margin-bottom:14px;max-width:760px}
+.ask{font-weight:700;margin-bottom:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:8px;cursor:pointer;max-width:66ch}
+.opt:hover,.opt:has(:checked){background:var(--bg)}.opt input{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:light-dark(#1c7a4f,#ffc629)}
+.mark{margin-top:8px;font-weight:700}.mark:not(:empty){background:var(--bg);padding:12px 14px;border-radius:8px;max-width:760px}
+.score{font:700 clamp(32px,4vw,46px)/1.1 "Familjen Grotesk",system-ui,sans-serif}
+footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
+@media(max-width:860px){.hero,.body{grid-template-columns:minmax(0,1fr)}.toc{position:static}.body{padding-top:32px}}
+@media(max-width:480px){.cmd{display:block}.cmd button{width:100%;border-left:0;border-top:1px solid #e6f5ec33;border-radius:0 0 8px 8px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="top">
+<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#manuales">Todos los manuales</a></div></header>
+<div class="in hero">
+<div>
+<h1>Haz tu página interactiva con JavaScript</h1>
+<p>Al terminar, tu página tendrá una lista de tareas que funciona y recuerda lo que anotas.</p>
+<p>La idea: HTML es el contenido, CSS el aspecto y <strong>JavaScript</strong> el <strong>comportamiento</strong>. Es un lenguaje de programación, como Python, pero funciona dentro del navegador. Las ideas son las mismas; cambia la escritura.</p>
+</div>
+<svg viewBox="0 0 400 300" role="img" aria-label="Un cursor pulsa un botón y aparece una lista de tareas"><symbol id="navegador" viewBox="0 0 100 80"><rect width="100" height="80" rx="7" fill="#fff"/><path d="M0 7a7 7 0 0 1 7-7h86a7 7 0 0 1 7 7v10H0z" fill="#b4cfc1"/><rect x="20" y="4" width="72" height="9" rx="4.500" fill="#fff"/><circle cx="9" cy="8.500" r="3" fill="#e8472b"/></symbol>
+<use href="#navegador" x="36" y="26" width="310" height="248"/><rect x="58" y="98" width="150" height="36" rx="5" fill="#e6f5ec" stroke="#9dbcac" stroke-width="4"/><rect x="220" y="98" width="104" height="36" rx="6" fill="#e8472b"/><text x="272" y="123" font-family="system-ui,sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#fff">Agregar</text><g fill="#ffc629"><circle cx="70" cy="168" r="9"/><circle cx="70" cy="200" r="9"/><circle cx="70" cy="232" r="9"/></g><path d="M92 168h130M92 200h96M92 232h116" stroke="#9dbcac" stroke-width="10"/><path d="M284 122l0 74 18-16 13 29 16-7-13-28 24-2z" fill="#0c2b23" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
+</svg>
+</div></div>
+<div class="in body">
+<nav class="toc" aria-label="Pasos del manual">
+<label for="avance"><strong id="cuenta">0 de 6 pasos listos</strong></label>
+<progress id="avance" max="6" value="0"></progress>
+<ol>
+<li><a href="#repaso">Repaso</a></li>
+<li><a href="#paso-1">1. Python y JavaScript</a></li>
+<li><a href="#paso-2">2. Prepara el HTML</a></li>
+<li><a href="#paso-3">3. Muestra las tareas</a></li>
+<li><a href="#paso-4">4. Responde al usuario</a></li>
+<li><a href="#paso-5">5. Completa y recuerda</a></li>
+<li><a href="#paso-6">6. Publícalo</a></li>
+<li><a href="#errores">Si algo falla</a></li>
+<li><a href="#cuidados">Buenas costumbres</a></li>
+<li><a href="#quiz">Quiz de lectura</a></li>
+</ol>
+</nav>
+<main id="contenido">
+<div id="cuenta-github" class="mail">
+<p id="saludo"><strong>Entra con GitHub para guardar tu avance y hacer el quiz.</strong> ¿Aún no tienes cuenta? <a href="https://github.com/signup" target="_blank" rel="noopener">Créala gratis</a>.</p>
+<button id="entrar" type="button" class="go">Entrar con GitHub</button>
+<p id="aviso" role="status"></p>
+<small>Solo leemos tu perfil público. Se guardan tu usuario, los pasos que marcas y tus respuestas. El resultado del quiz se publica en el canal de Slack del curso, donde lo ven los demás.</small>
+</div>
+<section id="repaso">
+<h2>Repaso</h2>
+<ul>
+<li>Una variable guarda un dato, una lista guarda muchos y una función guarda instrucciones. Está en <a href="../listas-y-funciones/">Listas y funciones</a>.</li>
+<li>Tu programa en Python guardaba las tareas con JSON. Hoy harás lo mismo. Está en <a href="../guardar-en-archivos/#paso-3">Guardar en archivos</a>.</li>
+<li>Los cambios se hacen en una rama. Está en <a href="../ramas-y-pull-requests/#paso-2">Ramas y pull requests</a>.</li>
+</ul>
+<div class="cmd"><pre><code>cd ~/mi-pagina
+git switch main
+git pull
+git switch -c lista-de-tareas
+code .</code></pre></div>
+</section>
+<section id="paso-1">
+<h2>1. Compara los dos lenguajes</h2>
+<p>Tú ya sabes leer esto:</p>
+<div class="out"><b>En Python</b><pre>nombre = "Ana"
+if nombre == "Ana":
+    print("Hola")</pre></div>
+<div class="out"><b>Lo mismo en JavaScript</b><pre>const nombre = "Ana";
+if (nombre === "Ana") {
+  console.log("Hola");
+}</pre></div>
+<ul>
+<li><code>const</code> crea una variable que no cambiará. Si va a cambiar, se usa <code>let</code>.</li>
+<li>La condición va entre paréntesis y se compara con <strong>tres</strong> signos igual.</li>
+<li>Las <strong>llaves</strong> marcan el bloque. En Python lo marcaba el espacio del principio.</li>
+<li><code>console.log</code> equivale a <code>print</code>, pero escribe en la <strong>consola</strong> del navegador.</li>
+</ul>
+<p>Pruébalo: abre tu página, pulsa <strong>F12</strong>, elige <strong>Consola</strong>, escribe <code>console.log("Hola")</code> y pulsa Enter.</p>
+</section>
+<section id="paso-2">
+<h2>2. Prepara el HTML</h2>
+<p>En <code>index.html</code>, agrega esto antes de <code>&lt;/body&gt;</code>:</p>
+<div class="cmd"><pre><code>  &lt;h2&gt;Mis tareas&lt;/h2&gt;
+  &lt;form id="formulario"&gt;
+    &lt;label for="nueva"&gt;Nueva tarea&lt;/label&gt;
+    &lt;input id="nueva" required&gt;
+    &lt;button&gt;Agregar&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;ul id="lista"&gt;&lt;/ul&gt;
+  &lt;script src="tareas.js"&gt;&lt;/script&gt;</code></pre></div>
+<p>Un <code>id</code> es un nombre único. JavaScript lo usará para encontrar cada elemento. La lista está vacía: la llenará el programa.</p>
+</section>
+<section id="paso-3">
+<h2>3. Muestra las tareas</h2>
+<p>Crea <code>tareas.js</code>:</p>
+<div class="cmd"><pre><code>const formulario = document.getElementById("formulario");
+const nueva = document.getElementById("nueva");
+const lista = document.getElementById("lista");
+let tareas = ["Leer", "Practicar"];
+
+function mostrar() {
+  lista.innerHTML = "";
+  for (const tarea of tareas) {
+    const elemento = document.createElement("li");
+    elemento.textContent = tarea;
+    lista.append(elemento);
+  }
+}
+
+mostrar();</code></pre></div>
+<p>Guarda y recarga la página. Deberías ver las dos tareas.</p>
+<ul>
+<li><code>document.getElementById</code> busca un elemento por su <code>id</code>.</li>
+<li><code>mostrar</code> vacía la lista y la vuelve a llenar. Es la misma función que escribiste en Python.</li>
+<li><code>createElement</code> crea una etiqueta nueva y <code>append</code> la coloca.</li>
+</ul>
+<p class="note"><strong>Usa <code>textContent</code> para mostrar lo que escribe una persona.</strong> Lo trata siempre como texto. Con <code>innerHTML</code>, alguien podría escribir código y tu página lo ejecutaría.</p>
+</section>
+<section id="paso-4">
+<h2>4. Responde al usuario</h2>
+<p>Agrega esto al final de <code>tareas.js</code>:</p>
+<div class="cmd"><pre><code>formulario.addEventListener("submit", (evento) =&gt; {
+  evento.preventDefault();
+  tareas.push(nueva.value);
+  nueva.value = "";
+  mostrar();
+});</code></pre></div>
+<ul>
+<li><code>addEventListener</code> significa «cuando ocurra esto, haz aquello». Aquí, cuando se envíe el formulario.</li>
+<li><code>(evento) =&gt; { ... }</code> es una función sin nombre, escrita en el mismo lugar donde se usa.</li>
+<li><code>preventDefault</code> evita que la página se recargue, que es lo que hace un formulario normalmente.</li>
+<li><code>push</code> agrega al final, como <code>append</code> en Python.</li>
+<li><code>.value</code> siempre entrega <strong>texto</strong>, igual que <code>input</code> en Python. Para calcular, conviértelo: <code>Number(campo.value)</code>.</li>
+</ul>
+<p>En Python, el programa preguntaba y esperaba. Aquí la persona decide cuándo actuar y tu código responde. Eso se llama <strong>evento</strong>.</p>
+</section>
+<section id="paso-5">
+<h2>5. Completa y recuerda</h2>
+<p>El navegador tiene un pequeño almacén llamado <code>localStorage</code>. Solo guarda texto, así que convertirás la lista en JSON, como hiciste en Python. Reemplaza todo <code>tareas.js</code> por la versión completa:</p>
+<div class="cmd"><pre><code>// tareas.js
+const formulario = document.getElementById("formulario");
+const nueva = document.getElementById("nueva");
+const lista = document.getElementById("lista");
+let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+
+function guardar() {
+  localStorage.setItem("tareas", JSON.stringify(tareas));
+}
+
+function completar(posicion) {
+  tareas.splice(posicion, 1);
+  guardar();
+  mostrar();
+}
+
+function mostrar() {
+  lista.innerHTML = "";
+  for (const [posicion, tarea] of tareas.entries()) {
+    const elemento = document.createElement("li");
+    const boton = document.createElement("button");
+    elemento.textContent = tarea + " ";
+    boton.textContent = "Completar";
+    boton.addEventListener("click", () =&gt; completar(posicion));
+    elemento.append(boton);
+    lista.append(elemento);
+  }
+}
+
+formulario.addEventListener("submit", (evento) =&gt; {
+  evento.preventDefault();
+  tareas.push(nueva.value);
+  nueva.value = "";
+  guardar();
+  mostrar();
+});
+
+mostrar();</code></pre></div>
+<ul>
+<li><code>JSON.stringify</code> convierte la lista en texto y <code>JSON.parse</code> hace lo contrario.</li>
+<li><code>|| []</code> significa «y si no hay nada guardado, usa una lista vacía». Resuelve el mismo problema que <code>ARCHIVO.exists()</code> en Python.</li>
+<li><code>splice(posicion, 1)</code> quita un elemento.</li>
+</ul>
+<p>Agrega tareas, recarga la página y comprueba que siguen ahí. Las guarda <strong>tu navegador</strong>: otra persona que visite la página verá su propia lista.</p>
+</section>
+<section id="paso-6">
+<h2>6. Publica con un pull request</h2>
+<div class="cmd"><pre><code>git status
+git add index.html tareas.js
+git commit -m "Agrega una lista de tareas interactiva"
+git push -u origin lista-de-tareas</code></pre></div>
+<p>Abre el pull request, revisa <strong>Files changed</strong>, únelo y espera a que Pages publique. Después actualiza tu computadora:</p>
+<div class="cmd"><pre><code>git switch main
+git pull</code></pre></div>
+</section>
+<section id="errores">
+<h2>Si algo falla</h2>
+<details><summary>No pasa nada al pulsar el botón</summary>
+<p>Abre la consola con <strong>F12</strong> y lee el mensaje en rojo. A la derecha indica el archivo y la línea.</p></details>
+<details><summary>formulario is null, o Cannot read properties of null</summary>
+<p>JavaScript no encontró un elemento. El <code>id</code> no coincide, o la línea <code>&lt;script&gt;</code> está antes que el formulario. Debe ir al final, antes de <code>&lt;/body&gt;</code>.</p></details>
+<details><summary>La página se recarga y la tarea desaparece</summary>
+<p>Falta <code>evento.preventDefault()</code>.</p></details>
+<details><summary>nueva is not defined, o tareas is not defined</summary>
+<p>Hay un nombre mal escrito o falta la línea que crea la variable. Es el equivalente de <code>NameError</code> en Python.</p></details>
+</section>
+<section id="cuidados">
+<h2>Buenas costumbres</h2>
+<ul>
+<li>Ten la consola abierta mientras programas.</li>
+<li>Usa <code>const</code> y cambia a <code>let</code> solo cuando lo necesites.</li>
+<li>No guardes contraseñas en <code>localStorage</code>: cualquier código de la página puede leerlo.</li>
+</ul>
+</section>
+<section id="quiz">
+<h2>Quiz de lectura</h2>
+<p>Son ocho situaciones cortas. <strong>Lee cada una completa antes de elegir</strong>: a veces la respuesta depende de una sola palabra o de una línea de la terminal.</p>
+<p>No hay límite de tiempo y puedes volver al manual cuando quieras. Se aprueba con siete aciertos. Si fallas, te diremos qué parte releer.</p>
+<form id="preguntas"></form>
+</section>
+<p>Fuente: <a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Guide" target="_blank" rel="noopener">JavaScript, en MDN en español</a>, consultado en diciembre de 2026.</p>
+</main>
+</div>
+<div id="aviso-copia" class="skip" role="status"></div>
+<footer><div class="in"><a href="../publicar-en-pages/">Anterior: Publicar en Pages</a> · <a href="../proyecto-final/">Siguiente: Proyecto final</a> · <a href="../../#manuales">Todos los manuales</a></div></footer>
+<script>
+{
+  const { slug: MANUAL, minimo: MINIMO, aprobado: APROBADO, preguntas: QUESTIONS } = {
+  "slug": "javascript-basico",
+  "minimo": 7,
+  "aprobado": "Aprobaste. Leíste con atención y ya programas en dos lenguajes.",
+  "preguntas": [
+    {
+      "id": "comparar",
+      "leer": "Lee estas dos versiones del mismo programa:",
+      "codigo": "Python:      if edad >= 18:\nJavaScript:  if (edad >= 18) {",
+      "pregunta": "En JavaScript, ¿qué marca dónde termina el bloque?",
+      "opciones": {
+        "a": "El espacio al principio de cada línea.",
+        "b": "La llave que cierra: }",
+        "c": "El punto y coma."
+      },
+      "releer": {
+        "enlace": "#paso-1",
+        "texto": "Paso 1"
+      }
+    },
+    {
+      "id": "constante",
+      "leer": "Rosa escribe esto y la consola muestra «invalid assignment to const 'puntos'»:",
+      "codigo": "const puntos = 0;\npuntos = puntos + 1;",
+      "pregunta": "¿Qué debe cambiar?",
+      "opciones": {
+        "a": "Usar let, porque el valor de puntos cambia.",
+        "b": "Escribir puntos entre comillas.",
+        "c": "Usar tres signos igual."
+      },
+      "releer": {
+        "enlace": "#paso-1",
+        "texto": "Paso 1"
+      }
+    },
+    {
+      "id": "evento",
+      "leer": "Lee este código:",
+      "codigo": "boton.addEventListener(\"click\", () => {\n  console.log(\"Gracias\");\n});",
+      "pregunta": "¿Cuándo aparece «Gracias»?",
+      "opciones": {
+        "a": "En cuanto se abre la página.",
+        "b": "Una sola vez, al cerrar la página.",
+        "c": "Cada vez que alguien pulsa el botón."
+      },
+      "releer": {
+        "enlace": "#paso-4",
+        "texto": "Paso 4"
+      }
+    },
+    {
+      "id": "recarga",
+      "leer": "Luis agrega una tarea. La ve un instante y la página se recarga sola.",
+      "pregunta": "¿Qué línea falta?",
+      "opciones": {
+        "a": "nueva.value = \"\"",
+        "b": "evento.preventDefault()",
+        "c": "console.log(tareas)"
+      },
+      "releer": {
+        "enlace": "#paso-4",
+        "texto": "Paso 4"
+      }
+    },
+    {
+      "id": "propio",
+      "leer": "Marta anota tareas en su página publicada. Le envía la dirección a Pedro.",
+      "pregunta": "¿Qué tareas verá Pedro?",
+      "opciones": {
+        "a": "Las suyas, si tiene. Las de Marta están en el navegador de Marta.",
+        "b": "Las de Marta, porque la página es la misma.",
+        "c": "Las de todos los visitantes."
+      },
+      "releer": {
+        "enlace": "#paso-5",
+        "texto": "Paso 5"
+      }
+    },
+    {
+      "id": "seguro",
+      "leer": "Una página muestra comentarios de cualquier visitante.",
+      "pregunta": "¿Por qué conviene usar textContent y no innerHTML?",
+      "opciones": {
+        "a": "Porque es más corto.",
+        "b": "Porque los comentarios se guardan solos.",
+        "c": "Porque muestra el comentario como texto y no lo ejecuta como código."
+      },
+      "releer": {
+        "enlace": "#paso-3",
+        "texto": "Paso 3"
+      }
+    },
+    {
+      "id": "repasoposicion",
+      "leer": "Un repaso. JavaScript también cuenta desde cero:",
+      "codigo": "const dias = [\"lunes\", \"martes\", \"miércoles\"];\nconsole.log(dias[2]);",
+      "pregunta": "¿Qué muestra?",
+      "opciones": {
+        "a": "martes",
+        "b": "miércoles",
+        "c": "Un error, porque solo hay tres."
+      },
+      "releer": {
+        "enlace": "../listas-y-funciones/#paso-1",
+        "texto": "Listas y funciones: Paso 1"
+      }
+    },
+    {
+      "id": "repasojson",
+      "leer": "Un repaso. En Python escribiste «si el archivo no existe, devuelve una lista vacía». Ahora lees esto en JavaScript:",
+      "codigo": "let tareas = JSON.parse(localStorage.getItem(\"tareas\")) || [];",
+      "pregunta": "¿Qué parte de esta línea hace lo mismo?",
+      "opciones": {
+        "a": "|| []",
+        "b": "JSON.parse",
+        "c": "localStorage"
+      },
+      "releer": {
+        "enlace": "../guardar-en-archivos/#paso-4",
+        "texto": "Guardar en archivos: Paso 4"
+      }
+    }
+  ]
+};
+  const STORAGE_KEY = `manual-${MANUAL}`;
+  const COPIED_MS = 1800;
+  const steps = [...document.querySelectorAll('section[id^="paso-"]')];
+
+  // El almacenamiento puede estar bloqueado; el manual funciona igual, sin recordar el avance.
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } };
+  const save = ids => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); } catch { /* sin almacenamiento */ } };
+
+  const stored = load();
+  const saved = Array.isArray(stored) ? stored : [];
+  for (const step of steps) {
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    label.className = 'done';
+    box.type = 'checkbox';
+    box.id = `listo-${step.id}`;
+    box.checked = saved.includes(step.id);
+    box.addEventListener('change', () => { save(doneIds()); render(); writeStore(PENDING_KEY, true); syncProgress(); });
+    label.append(box, 'Paso listo');
+    step.append(label);
+  }
+
+  const doneIds = () => steps.filter(s => s.querySelector('.done input').checked).map(s => s.id);
+  const render = () => {
+    const ids = doneIds();
+    document.getElementById('avance').value = ids.length;
+    document.getElementById('cuenta').textContent = `${ids.length} de ${steps.length} pasos listos`;
+    for (const step of steps) document.querySelector(`.toc a[href="#${step.id}"]`).classList.toggle('ok', ids.includes(step.id));
+  };
+  render();
+
+  const notice = document.getElementById('aviso-copia');
+  const copy = async (code, button) => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copiado';
+      notice.textContent = 'Comando copiado';
+    } catch {
+      getSelection().selectAllChildren(code);
+      button.textContent = 'Ctrl + C';
+      notice.textContent = 'Comando seleccionado. Pulsa Ctrl + C para copiarlo';
+    }
+    setTimeout(() => { button.textContent = 'Copiar'; notice.textContent = ''; }, COPIED_MS);
+  };
+  for (const [index, block] of document.querySelectorAll('.cmd').entries()) {
+    const button = document.createElement('button');
+    const code = block.querySelector('code');
+    code.id = `comando-${index + 1}`;
+    button.type = 'button';
+    button.textContent = 'Copiar';
+    button.setAttribute('aria-describedby', code.id);
+    button.addEventListener('click', () => copy(code, button));
+    block.append(button);
+  }
+
+  // Solo en los manuales que piden el correo.
+  if (document.getElementById('correo')) {
+    // Solo caracteres seguros: el texto termina dentro de un comando de terminal.
+    const SAFE_EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
+    const emailInput = document.getElementById('correo');
+    const emailNotice = document.getElementById('correo-aviso');
+    const showEmail = () => {
+      const email = emailInput.value.trim();
+      const isSafe = SAFE_EMAIL.test(email);
+      document.getElementById('mail').textContent = isSafe ? email : 'tu_correo@ejemplo.com';
+      emailNotice.textContent = '';
+      return isSafe || !email;
+    };
+    emailInput.addEventListener('input', showEmail);
+    emailInput.addEventListener('change', () => {
+      if (!showEmail()) emailNotice.textContent = 'Revisa el correo: no se puede usar así en el comando.';
+    });
+    showEmail(); // El navegador puede restaurar el campo al recargar.
+  }
+
+  // --- Avance y quiz ---------------------------------------------------------
+  const SYNC_DELAY_MS = 1500;
+  const REQUEST_TIMEOUT_MS = 15000;
+  const API = 'https://manuales-aprender.cswni.workers.dev';
+  const SESSION_KEY = 'sesion'; // compartida por todos los manuales
+  const LOGIN_KEY = 'entrada';
+  const PENDING_KEY = `pendiente-${MANUAL}`; // hay pasos marcados sin enviar
+  const OWNER_KEY = `de-${MANUAL}`; // de quién es el avance guardado en esta computadora
+  const DRAFT_KEY = `borrador-${MANUAL}`;
+  const BEST_KEY = `quiz-${MANUAL}`;
+
+
+  const byId = id => document.getElementById(id);
+  const element = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const readStore = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const writeStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sin almacenamiento */ } };
+
+  // Llama al servicio. Una sesión caducada se cierra aquí para que la página ofrezca entrar de nuevo.
+  const request = async (method, path, data) => {
+    const token = session?.token;
+    const response = await fetch(API + path, {
+      method,
+      headers: { ...(data && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
+      body: data && JSON.stringify(data),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    }).catch(() => { throw new Error('No hay conexión con el servicio. Revisa tu internet e inténtalo de nuevo.'); });
+    const body = await response.json().catch(() => ({}));
+    if (response.status === 401 && token && session?.token === token) setSession(null);
+    if (!response.ok) throw new Error(body.error || 'Algo falló al guardar. Inténtalo de nuevo.');
+    return body;
+  };
+
+  const storedSession = readStore(SESSION_KEY);
+  let session = typeof storedSession?.token === 'string' && typeof storedSession.usuario === 'string' ? storedSession : null;
+  const notify = text => { byId('aviso').textContent = text; };
+  const work = extra => ({ manual: MANUAL, pasos: doneIds(), ...extra });
+
+  const renderSession = () => {
+    byId('saludo').replaceChildren(...(session
+      ? ['Conectado como ', element('strong', { textContent: session.usuario }), '.']
+      : signedOutGreeting));
+    const [usuario] = /^[\w-]+$/.exec(session?.usuario ?? '') ?? ['USUARIO'];
+    for (const span of document.querySelectorAll('.usuario')) span.textContent = usuario;
+    byId('entrar').textContent = session ? 'Salir' : 'Entrar con GitHub';
+    submit.textContent = session ? 'Enviar mis respuestas' : 'Entrar con GitHub para enviar';
+  };
+  const setSession = value => {
+    session = value;
+    writeStore(SESSION_KEY, value);
+    renderSession();
+  };
+
+  // La espera junta varios pasos marcados seguidos en una sola solicitud.
+  let queue = Promise.resolve();
+  let syncTimer;
+  let isRestored = false; // hasta leer lo guardado no se envía nada, para no pisarlo
+  const syncProgress = () => {
+    clearTimeout(syncTimer);
+    if (session) syncTimer = setTimeout(sendProgress, SYNC_DELAY_MS);
+  };
+  const pushProgress = async () => {
+    if (!session || !readStore(PENDING_KEY)) return;
+    if (!isRestored) await pullProgress();
+    writeStore(PENDING_KEY, false);
+    try {
+      await request('POST', '/progreso', work());
+    } catch (error) {
+      writeStore(PENDING_KEY, true);
+      throw error;
+    }
+    notify('Avance guardado.');
+  };
+  const sendProgress = () => {
+    queue = queue.then(pushProgress).catch(error => notify(error.message));
+    return queue;
+  };
+
+  const toHex = bytes => [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const startLogin = async target => {
+    const verificador = toHex(crypto.getRandomValues(new Uint8Array(32)));
+    const reto = toHex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verificador)));
+    try {
+      sessionStorage.setItem(LOGIN_KEY, JSON.stringify({ verificador, target }));
+    } catch {
+      notify('Tu navegador bloquea el almacenamiento, que hace falta para entrar.');
+      return;
+    }
+    location.assign(`${API}/entrar?${new URLSearchParams({ manual: MANUAL, reto })}`);
+  };
+
+  // Al volver de GitHub, la dirección trae un código de un solo uso. Se quita enseguida del historial.
+  const finishLogin = async () => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const codigo = params.get('codigo');
+    const outcome = params.get('entrada');
+    if (!codigo && !outcome) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    let pending = null;
+    try {
+      pending = JSON.parse(sessionStorage.getItem(LOGIN_KEY));
+      sessionStorage.removeItem(LOGIN_KEY);
+    } catch { /* sin almacenamiento */ }
+    if (outcome) {
+      notify(outcome === 'cancelada' ? 'No entraste. Puedes leer el manual e intentarlo cuando quieras.' : 'GitHub no respondió como esperábamos. Inténtalo de nuevo.');
+      return;
+    }
+    if (!pending) {
+      notify('No se pudo completar la entrada. Vuelve a pulsar Entrar con GitHub.');
+      return;
+    }
+    try {
+      const { sesion, usuario } = await request('POST', '/sesion', { codigo, verificador: pending.verificador });
+      setSession({ token: sesion, usuario });
+      if (pending.target === 'quiz') submit.scrollIntoView({ block: 'center' });
+    } catch (error) {
+      notify(error.message);
+    }
+  };
+
+  const clearLocal = () => {
+    for (const box of document.querySelectorAll('.done input')) box.checked = false;
+    save([]);
+    render();
+    for (const key of [BEST_KEY, DRAFT_KEY, PENDING_KEY, OWNER_KEY]) writeStore(key, null);
+    quizForm.reset();
+    result.replaceChildren();
+    for (const mark of quizForm.querySelectorAll('.mark')) mark.replaceChildren();
+  };
+
+  // Lo guardado en la cuenta manda. Si aquí hay pasos sin enviar, se suman.
+  const pullProgress = async () => {
+    const { token } = session;
+    const { usuario, pasos, mejor } = await request('GET', `/progreso?manual=${MANUAL}`);
+    if (session?.token !== token) throw new Error('La sesión cambió. Vuelve a intentarlo.');
+    const owner = readStore(OWNER_KEY);
+    if (owner && owner !== usuario) clearLocal();
+    writeStore(OWNER_KEY, usuario);
+    const isPending = readStore(PENDING_KEY);
+    for (const step of steps) {
+      const box = byId(`listo-${step.id}`);
+      box.checked = pasos.includes(step.id) || (isPending === true && box.checked);
+    }
+    save(doneIds());
+    render();
+    setSession({ token, usuario });
+    if (Number.isInteger(mejor)) showBest(mejor);
+    isRestored = true;
+  };
+  const restoreProgress = () => {
+    if (!session) return;
+    queue = queue.then(pullProgress).then(() => notify('Tu avance está al día.')).then(pushProgress)
+      .catch(error => notify(error.message));
+  };
+
+  // Deja la computadora limpia para la siguiente persona.
+  const signOut = async () => {
+    clearTimeout(syncTimer);
+    await queue;
+    let message = 'Saliste. Tu avance sigue guardado en tu cuenta.';
+    try {
+      await pushProgress();
+      await request('POST', '/salir', {});
+    } catch (error) {
+      if (session && !confirm(`${error.message}\n\nSi sales ahora, puede perderse lo último que marcaste. ¿Salir de todos modos?`)) return;
+      message = 'Saliste.';
+    }
+    clearLocal();
+    isRestored = false;
+    setSession(null);
+    notify(message);
+  };
+
+  const shuffle = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+  const quizForm = byId('preguntas');
+  for (const [index, question] of QUESTIONS.entries()) {
+    const options = shuffle(Object.entries(question.opciones)).map(([value, text]) => element('label', { className: 'opt' },
+      element('input', { type: 'radio', name: question.id, value, required: true }), element('span', { textContent: text })));
+    const fieldset = element('fieldset', { id: `pregunta-${question.id}` },
+      element('legend', { textContent: `Situación ${index + 1}` }),
+      element('p', { className: 'read', textContent: question.leer }),
+      ...(question.codigo ? [element('pre', { textContent: question.codigo, tabIndex: 0 })] : []),
+      element('p', { className: 'ask', textContent: question.pregunta }),
+      ...options,
+      element('div', { className: 'mark', id: `correccion-${question.id}` }));
+    fieldset.setAttribute('aria-describedby', `correccion-${question.id}`);
+    quizForm.append(fieldset);
+  }
+  const submit = element('button', { className: 'go', textContent: 'Enviar mis respuestas' });
+  const result = element('div', { id: 'resultado', tabIndex: -1 });
+  result.setAttribute('role', 'status');
+  quizForm.append(element('p', { textContent: 'Al enviar, tu usuario de GitHub y tu resultado se publican en el canal de Slack del curso.' }), submit, result);
+
+  const showBest = best => {
+    writeStore(BEST_KEY, best);
+    if (!result.querySelector('.score')) result.replaceChildren(element('p', { textContent: `Tu mejor resultado hasta ahora: ${best} de ${QUESTIONS.length}.` }));
+  };
+  const storedBest = readStore(BEST_KEY);
+  if (Number.isInteger(storedBest)) showBest(storedBest);
+
+  // El borrador conserva las respuestas mientras la persona entra con GitHub.
+  const answers = () => Object.fromEntries(new FormData(quizForm));
+  const draft = readStore(DRAFT_KEY) ?? {};
+  for (const input of quizForm.querySelectorAll('input')) input.checked = draft[input.name] === input.value;
+
+  const showMarks = wrongIds => {
+    for (const { id, releer } of QUESTIONS) {
+      const mark = quizForm.querySelector(`#pregunta-${id} .mark`);
+      mark.replaceChildren(...(wrongIds.includes(id)
+        ? ['Todavía no. Vuelve a leer: ', element('a', { href: releer.enlace, textContent: releer.texto })]
+        : ['Correcto ✓']));
+    }
+  };
+  const clearMark = event => { event.target.closest('fieldset')?.querySelector('.mark').replaceChildren(); };
+  quizForm.addEventListener('change', event => { clearMark(event); writeStore(DRAFT_KEY, answers()); });
+
+  const showResult = data => {
+    showMarks(data.fallos);
+    result.replaceChildren(
+      element('p', { className: 'score', textContent: `${data.aciertos} de ${data.total}` }),
+      element('p', { textContent: data.aprobado
+        ? APROBADO
+        : `Aún no llegas a ${MINIMO}. Relee las partes señaladas arriba, cambia esas respuestas y envía de nuevo.` }),
+      element('p', { textContent: `${data.enviado ? 'Tu resultado se guardó y se envió a Slack.' : 'Tu resultado se guardó, pero no se pudo enviar a Slack.'} Mejor resultado: ${data.mejor} de ${data.total}.` }));
+    result.focus();
+  };
+
+  quizForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!session) {
+      startLogin('quiz');
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    try {
+      clearTimeout(syncTimer);
+      await queue;
+      if (!isRestored) await pullProgress();
+      const data = await request('POST', '/resultados', work({ respuestas: answers() }));
+      writeStore(BEST_KEY, data.mejor);
+      writeStore(PENDING_KEY, false);
+      showResult(data);
+    } catch (error) {
+      result.replaceChildren(element('p', { className: 'note', textContent: error.message }));
+      result.focus();
+    } finally {
+      submit.disabled = false;
+      renderSession();
+    }
+  });
+
+  const signedOutGreeting = [...byId('saludo').childNodes];
+  byId('entrar').addEventListener('click', () => (session ? signOut() : startLogin('inicio')));
+  renderSession();
+  // Si alguien entra o sale en otra pestaña, esta se pone al día.
+  addEventListener('storage', event => { if (event.key === SESSION_KEY) location.reload(); });
+  finishLogin().then(restoreProgress);
+}
+</script>
+</body>
+</html>

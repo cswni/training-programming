@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Una lupa sobre la línea importante de un mensaje de error">
+<use href="#ventana" x="30" y="34" width="300" height="240"/><path d="M54 112h190M54 140h230M54 200h160M54 228h110" stroke="#4d8a72" stroke-width="10"/><path d="M54 170h170" stroke="#ff9b80" stroke-width="14"/><use href="#lupa" x="190" y="112" width="170" height="170"/>
+</svg>

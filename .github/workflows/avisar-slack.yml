@@ -36,7 +36,10 @@ jobs:
             exit
           fi
           # Solo archivos agregados: corregir un manual no genera aviso.
-          files=$(git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- 'manuales/*/index.html')
-          for file in $files; do
-            bash .github/scripts/avisar-manual.sh "$(basename "$(dirname "$file")")"
-          done
+          # El orden es el del curso, no el alfabético.
+          added=$(git diff --name-only --diff-filter=A "$BEFORE" "$GITHUB_SHA" -- 'manuales/*/index.html' | cut -d/ -f2)
+          slugs=$(jq -r '.[].manuales[]' contenido/orden.json | grep -Fx "$added" || true)
+          if [[ -n "$added" && -n "$slugs" ]]; then
+            # shellcheck disable=SC2086
+            bash .github/scripts/avisar-manual.sh $slugs
+          fi

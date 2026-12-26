@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Una lista de tareas con dos hechas y piezas que encajan">
+<use href="#hoja" x="50" y="24" width="202" height="252"/><g fill="none" stroke="#0c2b23" stroke-width="7"><path d="M78 96h26v26H78zM78 144h26v26H78zM78 192h26v26H78z"/></g><path d="M82 106l9 10 20-26M82 154l9 10 20-26" fill="none" stroke="#e8472b" stroke-width="9"/><path d="M126 110h90M126 158h70M126 206h82" stroke="#9dbcac" stroke-width="10"/><path d="M246 150h40a18 18 0 1 1 34 0h40v104h-40a18 18 0 1 0-34 0h-40v-34a18 18 0 1 0 0-34z" fill="#ffc629"/><path d="M246 236h40a18 18 0 0 1 34 0h40v18h-40a18 18 0 1 0-34 0h-40z" fill="#d99a00"/>
+</svg>

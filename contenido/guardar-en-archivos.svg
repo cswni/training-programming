@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Una lista que pasa del programa a un archivo">
+<use href="#ventana" x="24" y="40" width="200" height="160"/><path d="M46 96h110M46 122h80M46 148h96" stroke="#93dfb4" stroke-width="10"/><path d="M206 178h50m-22-24l25 24-25 24" fill="none" stroke="#e8472b" stroke-width="15"/><use href="#hoja" x="262" y="90" width="122" height="152"/><text x="323" y="178" font-family="ui-monospace,DejaVu Sans Mono,Consolas,monospace" font-size="40" font-weight="700" text-anchor="middle" fill="#0c2b23">{ }</text><path d="M290 208h66" stroke="#9dbcac" stroke-width="9"/>
+</svg>

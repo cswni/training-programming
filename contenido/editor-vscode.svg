@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Un editor de código con la lista de archivos y varias líneas de colores">
+<rect x="30" y="34" width="340" height="232" rx="12" fill="#061812"/><path d="M30 46a12 12 0 0 1 12-12h72v232H42a12 12 0 0 1-12-12z" fill="#1b5a47"/><path d="M46 66h50M46 90h38M46 114h46" stroke="#93dfb4" stroke-width="9"/><g stroke-width="11"><path d="M136 66h70M136 150h96" stroke="#ffc629"/><path d="M218 66h92M160 94h120M160 122h72" stroke="#e6f5ec"/><path d="M246 122h66" stroke="#ff9b80"/></g><path d="M114 186h256v68a12 12 0 0 1-12 12H114z" fill="#0c2b23"/><path d="M134 208l14 12-14 12M160 234h54" fill="none" stroke="#ffc629" stroke-width="8"/>
+</svg>

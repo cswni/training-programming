@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Una carpeta, una foto y una página unidas por un camino hasta una bandera">
+<path d="M36 262c70 0 60-54 126-54s70-66 130-66" fill="none" stroke="#f4f8f5" stroke-width="15" stroke-dasharray="2 25" stroke-linecap="round"/><use href="#carpeta" x="28" y="158" width="98" height="78"/><use href="#foto" x="146" y="84" width="76" height="95"/><use href="#navegador" x="196" y="196" width="104" height="83"/><path d="M208 238h50M208 254h74" stroke="#e8472b" stroke-width="7"/><path d="M306 250V34" stroke="#d9ebe1" stroke-width="11" stroke-linecap="round"/><path d="M311 38h72l-20 30 20 30h-72z" fill="#e8472b"/><path d="M311 84h62l10 14h-72z" fill="#b83019"/>
+</svg>

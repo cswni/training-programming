@@ -58,6 +58,7 @@ details>*:not(summary){margin-bottom:14px}
 #cuenta-github{margin-bottom:52px}#cuenta-github>*+*{margin-top:14px}#cuenta-github small{display:block}#aviso:empty{display:none}
 .go{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:light-dark(#0c2b23,#ffc629);color:light-dark(#fff,#0c2b23);font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
 .go:hover{filter:brightness(1.15)}.go:disabled{opacity:.6;cursor:wait}
+#repaso{background:var(--tint);border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:52px}
 #quiz{background:var(--tint);border-radius:14px;padding:clamp(20px,4vw,44px);margin-bottom:52px}
 #preguntas>*+.go,#resultado>*+*{margin-top:14px}#resultado{margin-top:26px}
 fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0}
@@ -102,6 +103,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 <label for="avance"><strong id="cuenta">0 de 7 pasos listos</strong></label>
 <progress id="avance" max="7" value="0"></progress>
 <ol>
+<li><a href="#repaso">Repaso</a></li>
 <li><a href="#paso-1">1. Prepara la terminal</a></li>
 <li><a href="#paso-2">2. Busca llaves existentes</a></li>
 <li><a href="#paso-3">3. Crea tu llave</a></li>
@@ -121,6 +123,15 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 <p id="aviso" role="status"></p>
 <small>Solo leemos tu perfil público. Se guardan tu usuario, los pasos que marcas y tus respuestas. El resultado del quiz se publica en el canal de Slack del curso, donde lo ven los demás.</small>
 </div>
+<section id="repaso">
+<h2>Repaso</h2>
+<p>Este manual usa órdenes de <a href="../terminal-basica/">Terminal básica</a>. Comprueba que las recuerdas:</p>
+<ul>
+<li><code>ls -a</code> muestra también los archivos ocultos, como la carpeta <code>.ssh</code>.</li>
+<li><code>cat</code> muestra el contenido de un archivo.</li>
+<li>El signo <code>~</code> es tu carpeta personal, así que <code>~/.ssh</code> es la carpeta <code>.ssh</code> que está dentro de ella.</li>
+</ul>
+</section>
 <section id="paso-1">
 <h2>1. Prepara la terminal</h2>
 <p>Abre la terminal con <strong>Ctrl + Alt + T</strong>. Instala Git, SSH y <code>xclip</code>, que sirve para copiar texto al portapapeles:</p>
@@ -245,10 +256,162 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
 </main>
 </div>
 <div id="aviso-copia" class="skip" role="status"></div>
-<footer><div class="in"><a href="../primer-repositorio-git/">Siguiente manual: tu primer repositorio Git</a> · <a href="../../#manuales">Todos los manuales</a></div></footer>
+<footer><div class="in"><a href="../terminal-basica/">Anterior: Terminal básica</a> · <a href="../primer-repositorio-git/">Siguiente: Tu primer repositorio Git</a> · <a href="../../#manuales">Todos los manuales</a></div></footer>
 <script>
 {
-  const STORAGE_KEY = 'manual-llaves-ssh-github';
+  const { slug: MANUAL, minimo: MINIMO, aprobado: APROBADO, preguntas: QUESTIONS } = {
+  "slug": "llaves-ssh-github",
+  "minimo": 8,
+  "aprobado": "Aprobaste. Leíste con atención y ya puedes usar tu llave con confianza.",
+  "preguntas": [
+    {
+      "id": "companero",
+      "leer": "Ana quiere ayudar a Luis a conectar su computadora con GitHub. Le escribe: «Mándame tu archivo id_ecdsa por correo y yo lo agrego a tu cuenta».",
+      "pregunta": "¿Qué debería hacer Luis?",
+      "opciones": {
+        "a": "Enviarlo, porque Ana lo agregará a la cuenta de Luis y no a la suya.",
+        "b": "No enviarlo: ese es el archivo privado. A GitHub solo se le da el que termina en .pub.",
+        "c": "Enviarlo por chat en vez de por correo, porque es más seguro."
+      },
+      "releer": {
+        "enlace": "#cuidados",
+        "texto": "Cuida tu llave"
+      }
+    },
+    {
+      "id": "listado",
+      "leer": "Marta sigue el paso 2 y la terminal le muestra esto:",
+      "codigo": "$ ls -al ~/.ssh\n-rw------- 1 marta marta  120 config\n-rw-r--r-- 1 marta marta  978 known_hosts",
+      "pregunta": "¿Qué le toca hacer ahora?",
+      "opciones": {
+        "a": "Saltar al paso 4, porque la carpeta ya tiene dos archivos.",
+        "b": "Agregar known_hosts a GitHub.",
+        "c": "Crear su llave con el paso 3."
+      },
+      "releer": {
+        "enlace": "#paso-2",
+        "texto": "Paso 2"
+      }
+    },
+    {
+      "id": "sobrescribir",
+      "leer": "Pedro ya usa una llave para entrar al servidor de su trabajo. Hoy ejecuta ssh-keygen, pulsa Enter en la primera pregunta y lee:",
+      "codigo": "/home/pedro/.ssh/id_ecdsa already exists.\nOverwrite (y/n)?",
+      "pregunta": "¿Qué debe responder para no perder su acceso al servidor?",
+      "opciones": {
+        "a": "n",
+        "b": "y",
+        "c": "Cualquiera de las dos: la llave del trabajo está en el servidor."
+      },
+      "releer": {
+        "enlace": "#paso-3",
+        "texto": "Paso 3"
+      }
+    },
+    {
+      "id": "invisible",
+      "leer": "Al crear su llave, Rosa escribe la frase de contraseña. En la pantalla no aparece nada: ni letras, ni puntos, ni asteriscos.",
+      "pregunta": "¿Qué está pasando?",
+      "opciones": {
+        "a": "El teclado dejó de responder y debe cerrar la terminal.",
+        "b": "Es normal: la terminal oculta lo que escribe. Debe terminar y pulsar Enter.",
+        "c": "La frase quedó vacía y la llave no tendrá protección."
+      },
+      "releer": {
+        "enlace": "#paso-3",
+        "texto": "Paso 3"
+      }
+    },
+    {
+      "id": "config",
+      "leer": "En el archivo de configuración, Diego lee estas líneas:",
+      "codigo": "Host github.com\n    IdentityFile ~/.ssh/id_ecdsa\n    AddKeysToAgent yes",
+      "pregunta": "¿Para qué sirve la última línea?",
+      "opciones": {
+        "a": "Para recordar la llave durante la sesión y no pedirle la frase cada vez.",
+        "b": "Para agregar la llave a su cuenta de GitHub automáticamente.",
+        "c": "Para crear una llave nueva cada vez que se conecta."
+      },
+      "releer": {
+        "enlace": "#paso-4",
+        "texto": "Paso 4"
+      }
+    },
+    {
+      "id": "portapapeles",
+      "leer": "Elena copió su llave y la pegó en el formulario de GitHub. Antes de guardar, se fija en cómo empieza el texto:",
+      "codigo": "-----BEGIN OPENSSH PRIVATE KEY-----",
+      "pregunta": "¿Qué debe hacer?",
+      "opciones": {
+        "a": "Guardarla: todas las llaves de SSH empiezan así.",
+        "b": "Borrar solo esa primera línea y guardar el resto.",
+        "c": "No guardarla y copiar el archivo que termina en .pub."
+      },
+      "releer": {
+        "enlace": "#paso-5",
+        "texto": "Paso 5"
+      }
+    },
+    {
+      "id": "huella",
+      "leer": "Es la primera vez que Tomás se conecta a GitHub. SSH le muestra la huella del servidor. Él la busca en la lista oficial de GitHub y no la encuentra.",
+      "pregunta": "SSH le pregunta si quiere continuar. ¿Qué responde?",
+      "opciones": {
+        "a": "yes, porque la primera vez siempre aparece esa pregunta.",
+        "b": "no, porque podría no estar hablando con GitHub.",
+        "c": "yes, y después compara la huella otra vez."
+      },
+      "releer": {
+        "enlace": "#paso-6",
+        "texto": "Paso 6"
+      }
+    },
+    {
+      "id": "exito",
+      "leer": "Sofía prueba su conexión y recibe este mensaje:",
+      "codigo": "Hi sofia! You've successfully authenticated, but GitHub does not provide shell access.",
+      "pregunta": "¿Qué significa?",
+      "opciones": {
+        "a": "Todo funciona. GitHub la reconoció; solo aclara que no ofrece una terminal.",
+        "b": "GitHub rechazó su llave y debe crear otra.",
+        "c": "Le falta pagar para tener acceso completo."
+      },
+      "releer": {
+        "enlace": "#paso-6",
+        "texto": "Paso 6"
+      }
+    },
+    {
+      "id": "direccion",
+      "leer": "Hace un mes, Julio descargó un proyecto con una dirección que empieza por https://. Ya configuró su llave SSH, pero en ese proyecto GitHub le sigue pidiendo usuario y contraseña.",
+      "pregunta": "¿Qué debe hacer?",
+      "opciones": {
+        "a": "Crear otra llave solo para ese proyecto.",
+        "b": "Repetir ssh-add hasta que deje de pedirla.",
+        "c": "Cambiar la dirección del proyecto por la que empieza por git@github.com:"
+      },
+      "releer": {
+        "enlace": "#paso-7",
+        "texto": "Paso 7"
+      }
+    },
+    {
+      "id": "perdida",
+      "leer": "A Carmen le robaron la computadora. Tenía ahí la llave que usa con GitHub, y también tiene otra computadora con una llave diferente.",
+      "pregunta": "¿Qué es lo más importante que debe hacer en GitHub?",
+      "opciones": {
+        "a": "Borrar la llave de la computadora robada. La otra puede seguir usándola.",
+        "b": "Borrar todos sus repositorios.",
+        "c": "Nada: sin la computadora, la llave deja de funcionar."
+      },
+      "releer": {
+        "enlace": "#cuidados",
+        "texto": "Cuida tu llave"
+      }
+    }
+  ]
+};
+  const STORAGE_KEY = `manual-${MANUAL}`;
   const COPIED_MS = 1800;
   const steps = [...document.querySelectorAll('section[id^="paso-"]')];
 
@@ -303,28 +466,30 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
     block.append(button);
   }
 
-  // Solo caracteres seguros: el texto termina dentro de un comando de terminal.
-  const SAFE_EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
-  const emailInput = document.getElementById('correo');
-  const emailNotice = document.getElementById('correo-aviso');
-  const showEmail = () => {
-    const email = emailInput.value.trim();
-    const isSafe = SAFE_EMAIL.test(email);
-    document.getElementById('mail').textContent = isSafe ? email : 'tu_correo@ejemplo.com';
-    emailNotice.textContent = '';
-    return isSafe || !email;
-  };
-  emailInput.addEventListener('input', showEmail);
-  emailInput.addEventListener('change', () => {
-    if (!showEmail()) emailNotice.textContent = 'Revisa el correo: no se puede usar así en el comando.';
-  });
-  showEmail(); // El navegador puede restaurar el campo al recargar.
+  // Solo en los manuales que piden el correo.
+  if (document.getElementById('correo')) {
+    // Solo caracteres seguros: el texto termina dentro de un comando de terminal.
+    const SAFE_EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
+    const emailInput = document.getElementById('correo');
+    const emailNotice = document.getElementById('correo-aviso');
+    const showEmail = () => {
+      const email = emailInput.value.trim();
+      const isSafe = SAFE_EMAIL.test(email);
+      document.getElementById('mail').textContent = isSafe ? email : 'tu_correo@ejemplo.com';
+      emailNotice.textContent = '';
+      return isSafe || !email;
+    };
+    emailInput.addEventListener('input', showEmail);
+    emailInput.addEventListener('change', () => {
+      if (!showEmail()) emailNotice.textContent = 'Revisa el correo: no se puede usar así en el comando.';
+    });
+    showEmail(); // El navegador puede restaurar el campo al recargar.
+  }
 
   // --- Avance y quiz ---------------------------------------------------------
   const SYNC_DELAY_MS = 1500;
   const REQUEST_TIMEOUT_MS = 15000;
   const API = 'https://manuales-aprender.cswni.workers.dev';
-  const MANUAL = 'llaves-ssh-github';
   const SESSION_KEY = 'sesion'; // compartida por todos los manuales
   const LOGIN_KEY = 'entrada';
   const PENDING_KEY = `pendiente-${MANUAL}`; // hay pasos marcados sin enviar
@@ -332,73 +497,6 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
   const DRAFT_KEY = `borrador-${MANUAL}`;
   const BEST_KEY = `quiz-${MANUAL}`;
 
-  // Los ids deben coincidir con servicio/quizzes.js, que tiene la clave de respuestas.
-  const QUESTIONS = [{
-    id: 'companero',
-    read: 'Ana quiere ayudar a Luis a conectar su computadora con GitHub. Le escribe: «Mándame tu archivo id_ecdsa por correo y yo lo agrego a tu cuenta».',
-    ask: '¿Qué debería hacer Luis?',
-    options: { a: 'Enviarlo, porque Ana lo agregará a la cuenta de Luis y no a la suya.', b: 'No enviarlo: ese es el archivo privado. A GitHub solo se le da el que termina en .pub.', c: 'Enviarlo por chat en vez de por correo, porque es más seguro.' },
-    review: ['cuidados', 'Cuida tu llave'],
-  }, {
-    id: 'listado',
-    read: 'Marta sigue el paso 2 y la terminal le muestra esto:',
-    code: '$ ls -al ~/.ssh\n-rw------- 1 marta marta  120 config\n-rw-r--r-- 1 marta marta  978 known_hosts',
-    ask: '¿Qué le toca hacer ahora?',
-    options: { a: 'Saltar al paso 4, porque la carpeta ya tiene dos archivos.', b: 'Agregar known_hosts a GitHub.', c: 'Crear su llave con el paso 3.' },
-    review: ['paso-2', 'Paso 2'],
-  }, {
-    id: 'sobrescribir',
-    read: 'Pedro ya usa una llave para entrar al servidor de su trabajo. Hoy ejecuta ssh-keygen, pulsa Enter en la primera pregunta y lee:',
-    code: '/home/pedro/.ssh/id_ecdsa already exists.\nOverwrite (y/n)?',
-    ask: '¿Qué debe responder para no perder su acceso al servidor?',
-    options: { a: 'n', b: 'y', c: 'Cualquiera de las dos: la llave del trabajo está en el servidor.' },
-    review: ['paso-3', 'Paso 3'],
-  }, {
-    id: 'invisible',
-    read: 'Al crear su llave, Rosa escribe la frase de contraseña. En la pantalla no aparece nada: ni letras, ni puntos, ni asteriscos.',
-    ask: '¿Qué está pasando?',
-    options: { a: 'El teclado dejó de responder y debe cerrar la terminal.', b: 'Es normal: la terminal oculta lo que escribe. Debe terminar y pulsar Enter.', c: 'La frase quedó vacía y la llave no tendrá protección.' },
-    review: ['paso-3', 'Paso 3'],
-  }, {
-    id: 'config',
-    read: 'En el archivo de configuración, Diego lee estas líneas:',
-    code: 'Host github.com\n    IdentityFile ~/.ssh/id_ecdsa\n    AddKeysToAgent yes',
-    ask: '¿Para qué sirve la última línea?',
-    options: { a: 'Para recordar la llave durante la sesión y no pedirle la frase cada vez.', b: 'Para agregar la llave a su cuenta de GitHub automáticamente.', c: 'Para crear una llave nueva cada vez que se conecta.' },
-    review: ['paso-4', 'Paso 4'],
-  }, {
-    id: 'portapapeles',
-    read: 'Elena copió su llave y la pegó en el formulario de GitHub. Antes de guardar, se fija en cómo empieza el texto:',
-    code: '-----BEGIN OPENSSH PRIVATE KEY-----',
-    ask: '¿Qué debe hacer?',
-    options: { a: 'Guardarla: todas las llaves de SSH empiezan así.', b: 'Borrar solo esa primera línea y guardar el resto.', c: 'No guardarla y copiar el archivo que termina en .pub.' },
-    review: ['paso-5', 'Paso 5'],
-  }, {
-    id: 'huella',
-    read: 'Es la primera vez que Tomás se conecta a GitHub. SSH le muestra la huella del servidor. Él la busca en la lista oficial de GitHub y no la encuentra.',
-    ask: 'SSH le pregunta si quiere continuar. ¿Qué responde?',
-    options: { a: 'yes, porque la primera vez siempre aparece esa pregunta.', b: 'no, porque podría no estar hablando con GitHub.', c: 'yes, y después compara la huella otra vez.' },
-    review: ['paso-6', 'Paso 6'],
-  }, {
-    id: 'exito',
-    read: 'Sofía prueba su conexión y recibe este mensaje:',
-    code: "Hi sofia! You've successfully authenticated, but GitHub does not provide shell access.",
-    ask: '¿Qué significa?',
-    options: { a: 'Todo funciona. GitHub la reconoció; solo aclara que no ofrece una terminal.', b: 'GitHub rechazó su llave y debe crear otra.', c: 'Le falta pagar para tener acceso completo.' },
-    review: ['paso-6', 'Paso 6'],
-  }, {
-    id: 'direccion',
-    read: 'Hace un mes, Julio descargó un proyecto con una dirección que empieza por https://. Ya configuró su llave SSH, pero en ese proyecto GitHub le sigue pidiendo usuario y contraseña.',
-    ask: '¿Qué debe hacer?',
-    options: { a: 'Crear otra llave solo para ese proyecto.', b: 'Repetir ssh-add hasta que deje de pedirla.', c: 'Cambiar la dirección del proyecto por la que empieza por git@github.com:' },
-    review: ['paso-7', 'Paso 7'],
-  }, {
-    id: 'perdida',
-    read: 'A Carmen le robaron la computadora. Tenía ahí la llave que usa con GitHub, y también tiene otra computadora con una llave diferente.',
-    ask: '¿Qué es lo más importante que debe hacer en GitHub?',
-    options: { a: 'Borrar la llave de la computadora robada. La otra puede seguir usándola.', b: 'Borrar todos sus repositorios.', c: 'Nada: sin la computadora, la llave deja de funcionar.' },
-    review: ['cuidados', 'Cuida tu llave'],
-  }];
 
   const byId = id => document.getElementById(id);
   const element = (tag, props = {}, ...children) => {
@@ -433,6 +531,8 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
     byId('saludo').replaceChildren(...(session
       ? ['Conectado como ', element('strong', { textContent: session.usuario }), '.']
       : signedOutGreeting));
+    const [usuario] = /^[\w-]+$/.exec(session?.usuario ?? '') ?? ['USUARIO'];
+    for (const span of document.querySelectorAll('.usuario')) span.textContent = usuario;
     byId('entrar').textContent = session ? 'Salir' : 'Entrar con GitHub';
     submit.textContent = session ? 'Enviar mis respuestas' : 'Entrar con GitHub para enviar';
   };
@@ -565,13 +665,13 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
   const shuffle = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
   const quizForm = byId('preguntas');
   for (const [index, question] of QUESTIONS.entries()) {
-    const options = shuffle(Object.entries(question.options)).map(([value, text]) => element('label', { className: 'opt' },
+    const options = shuffle(Object.entries(question.opciones)).map(([value, text]) => element('label', { className: 'opt' },
       element('input', { type: 'radio', name: question.id, value, required: true }), element('span', { textContent: text })));
     const fieldset = element('fieldset', { id: `pregunta-${question.id}` },
       element('legend', { textContent: `Situación ${index + 1}` }),
-      element('p', { className: 'read', textContent: question.read }),
-      ...(question.code ? [element('pre', { textContent: question.code, tabIndex: 0 })] : []),
-      element('p', { className: 'ask', textContent: question.ask }),
+      element('p', { className: 'read', textContent: question.leer }),
+      ...(question.codigo ? [element('pre', { textContent: question.codigo, tabIndex: 0 })] : []),
+      element('p', { className: 'ask', textContent: question.pregunta }),
       ...options,
       element('div', { className: 'mark', id: `correccion-${question.id}` }));
     fieldset.setAttribute('aria-describedby', `correccion-${question.id}`);
@@ -595,10 +695,10 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
   for (const input of quizForm.querySelectorAll('input')) input.checked = draft[input.name] === input.value;
 
   const showMarks = wrongIds => {
-    for (const { id, review: [anchor, label] } of QUESTIONS) {
+    for (const { id, releer } of QUESTIONS) {
       const mark = quizForm.querySelector(`#pregunta-${id} .mark`);
       mark.replaceChildren(...(wrongIds.includes(id)
-        ? ['Todavía no. Vuelve a leer: ', element('a', { href: `#${anchor}`, textContent: label })]
+        ? ['Todavía no. Vuelve a leer: ', element('a', { href: releer.enlace, textContent: releer.texto })]
         : ['Correcto ✓']));
     }
   };
@@ -610,8 +710,8 @@ chmod 600 ~/.ssh/id_ecdsa</code></pre></div></details>
     result.replaceChildren(
       element('p', { className: 'score', textContent: `${data.aciertos} de ${data.total}` }),
       element('p', { textContent: data.aprobado
-        ? 'Aprobaste. Leíste con atención y ya puedes usar tu llave con confianza.'
-        : 'Aún no llegas a ocho. Relee las partes señaladas arriba, cambia esas respuestas y envía de nuevo.' }),
+        ? APROBADO
+        : `Aún no llegas a ${MINIMO}. Relee las partes señaladas arriba, cambia esas respuestas y envía de nuevo.` }),
       element('p', { textContent: `${data.enviado ? 'Tu resultado se guardó y se envió a Slack.' : 'Tu resultado se guardó, pero no se pudo enviar a Slack.'} Mejor resultado: ${data.mejor} de ${data.total}.` }));
     result.focus();
   };

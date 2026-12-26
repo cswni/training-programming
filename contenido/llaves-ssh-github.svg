@@ -1,0 +1,11 @@
+<svg viewBox="0 0 600 400" role="img" aria-label="La llave privada id_ecdsa se queda en tu computadora; el candado público id_ecdsa.pub se entrega a GitHub">
+<ellipse cx="160" cy="336" rx="140" ry="12" fill="#0c2b23" opacity=".25"/><ellipse cx="470" cy="336" rx="110" ry="12" fill="#0c2b23" opacity=".25"/>
+<path d="M130 250h60l10 84h-80z" fill="#9dbcac"/><path d="M96 324h128v12H96z" fill="#d9ebe1"/>
+<rect x="10" y="40" width="300" height="222" rx="14" fill="#0c2b23"/><rect x="24" y="54" width="272" height="194" rx="5" fill="#1b5a47"/>
+<g transform="rotate(-14 160 150)"><path d="M120 141h150v18H120z" fill="#ffc629"/><path d="M120 151h150v8H120z" fill="#d99a00"/><path d="M212 157h17v30h-17zM241 157h17v22h-17z" fill="#ffc629"/><circle cx="92" cy="150" r="42" fill="#ffc629"/><path d="M92 192a42 42 0 0 0 38-60 48 48 0 0 1-71 44 42 42 0 0 0 33 16z" fill="#d99a00"/><circle cx="80" cy="150" r="16" fill="#1b5a47"/></g>
+<path d="M326 206h38m-13-13l14 13-14 13" fill="none" stroke="#e8472b" stroke-width="8"/>
+<path d="M418 166v-46a52 52 0 0 1 104 0v46" fill="none" stroke="#d9ebe1" stroke-width="22"/>
+<rect x="380" y="160" width="180" height="174" rx="16" fill="#e8472b"/><path d="M524 160h20a16 16 0 0 1 16 16v142a16 16 0 0 1-16 16H396a16 16 0 0 1-14-8h118a24 24 0 0 0 24-24z" fill="#b83019"/>
+<circle cx="462" cy="232" r="19" fill="#0c2b23"/><path d="M455 240h14l7 42h-28z" fill="#0c2b23"/>
+<g font-family="Atkinson Hyperlegible,system-ui,sans-serif" font-size="24" text-anchor="middle" fill="var(--ink)"><text x="160" y="368" font-weight="700">id_ecdsa</text><text x="160" y="394">se queda contigo</text><text x="470" y="368" font-weight="700">id_ecdsa.pub</text><text x="470" y="394">va a GitHub</text></g>
+</svg>

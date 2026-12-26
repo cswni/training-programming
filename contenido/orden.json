@@ -1,0 +1,48 @@
+[
+  {
+    "titulo": "Bases",
+    "descripcion": "Las herramientas que usarás todos los días.",
+    "color": "llave",
+    "manuales": [
+      "terminal-basica",
+      "llaves-ssh-github",
+      "primer-repositorio-git",
+      "editor-vscode",
+      "leer-errores",
+      "gitignore-y-secretos"
+    ]
+  },
+  {
+    "titulo": "Programar con Python",
+    "descripcion": "Un proyecto que crece: de un saludo a una lista de tareas que recuerda.",
+    "color": "coral",
+    "manuales": [
+      "primer-programa-python",
+      "decisiones-y-bucles",
+      "listas-y-funciones",
+      "guardar-en-archivos"
+    ]
+  },
+  {
+    "titulo": "Trabajar en equipo",
+    "descripcion": "Propón cambios, resuelve choques y explica tu proyecto.",
+    "color": "menta",
+    "manuales": [
+      "ramas-y-pull-requests",
+      "resolver-conflictos",
+      "deshacer-cambios",
+      "issues-y-readme"
+    ]
+  },
+  {
+    "titulo": "Tu propia web",
+    "descripcion": "Crea una página, publícala y cierra el curso con un proyecto tuyo.",
+    "color": "cielo",
+    "manuales": [
+      "pagina-html-css",
+      "publicar-en-pages",
+      "javascript-basico",
+      "proyecto-final"
+    ]
+  }
+]

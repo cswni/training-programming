@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Una flecha que regresa a una foto anterior">
+<g transform="rotate(-6 110 160)"><use href="#foto" x="40" y="74" width="136" height="170"/></g><g transform="rotate(6 290 170)" opacity=".55"><use href="#foto" x="226" y="84" width="136" height="170"/></g><path d="M300 74c-30-46-120-54-160-8" fill="none" stroke="#e8472b" stroke-width="17" stroke-linecap="round"/><path d="M176 78l-44-4 6-44" fill="none" stroke="#e8472b" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

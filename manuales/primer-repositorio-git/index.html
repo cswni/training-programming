@@ -58,6 +58,7 @@ details>*:not(summary){margin-bottom:14px}
 #cuenta-github{margin-bottom:52px}#cuenta-github>*+*{margin-top:14px}#cuenta-github small{display:block}#aviso:empty{display:none}
 .go{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:light-dark(#0c2b23,#ffc629);color:light-dark(#fff,#0c2b23);font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
 .go:hover{filter:brightness(1.15)}.go:disabled{opacity:.6;cursor:wait}
+#repaso{background:var(--tint);border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:52px}
 #quiz{background:var(--tint);border-radius:14px;padding:clamp(20px,4vw,44px);margin-bottom:52px}
 #preguntas>*+.go,#resultado>*+*{margin-top:14px}#resultado{margin-top:26px}
 fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0}
@@ -103,6 +104,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 <label for="avance"><strong id="cuenta">0 de 7 pasos listos</strong></label>
 <progress id="avance" max="7" value="0"></progress>
 <ol>
+<li><a href="#repaso">Repaso</a></li>
 <li><a href="#paso-1">1. Dile a Git quién eres</a></li>
 <li><a href="#paso-2">2. Crea la carpeta</a></li>
 <li><a href="#paso-3">3. Escribe un archivo</a></li>
@@ -122,6 +124,13 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 <p id="aviso" role="status"></p>
 <small>Solo leemos tu perfil público. Se guardan tu usuario, los pasos que marcas y tus respuestas. El resultado del quiz se publica en el canal de Slack del curso, donde lo ven los demás.</small>
 </div>
+<section id="repaso">
+<h2>Repaso</h2>
+<ul>
+<li><code>mkdir</code> crea una carpeta y <code>cd</code> entra en ella. Si dudas, vuelve a <a href="../terminal-basica/#paso-3">Terminal básica</a>.</li>
+<li>Tu llave SSH le demuestra a GitHub quién eres. Prueba que sigue funcionando con <code>ssh -T git@github.com</code>, como en <a href="../llaves-ssh-github/#paso-6">Llaves SSH en GitHub</a>.</li>
+</ul>
+</section>
 <section id="paso-1">
 <h2>1. Dile a Git quién eres</h2>
 <p>Abre la terminal con <strong>Ctrl + Alt + T</strong>. Comprueba que Git está instalado:</p>
@@ -200,7 +209,7 @@ git status</code></pre></div>
 origin	git@github.com:ana/mi-primer-repo.git (push)</pre></div>
 <p>Sube tu commit. Si te pide la frase de tu llave, escríbela; no se ve mientras tecleas.</p>
 <div class="cmd"><pre><code>git push -u origin main</code></pre></div>
-<div class="out"><b>Deberías ver esto al final</b><pre> * [new branch]      main -> main
+<div class="out"><b>Deberías ver esto al final</b><pre> * [new branch]      main -&gt; main
 branch 'main' set up to track 'origin/main'.</pre></div>
 <p>Recarga la página del repositorio en GitHub: ahí está tu README. Esta conexión usa la llave de <a href="../llaves-ssh-github/">Crea y configura tus llaves SSH en GitHub</a>.</p>
 </section>
@@ -268,10 +277,163 @@ git push</code></pre></div>
 </main>
 </div>
 <div id="aviso-copia" class="skip" role="status"></div>
-<footer><div class="in"><a href="../llaves-ssh-github/">Manual anterior: llaves SSH</a> · <a href="../../#manuales">Todos los manuales</a></div></footer>
+<footer><div class="in"><a href="../llaves-ssh-github/">Anterior: Llaves SSH en GitHub</a> · <a href="../editor-vscode/">Siguiente: Editor VS Code</a> · <a href="../../#manuales">Todos los manuales</a></div></footer>
 <script>
 {
-  const STORAGE_KEY = 'manual-primer-repositorio-git';
+  const { slug: MANUAL, minimo: MINIMO, aprobado: APROBADO, preguntas: QUESTIONS } = {
+  "slug": "primer-repositorio-git",
+  "minimo": 8,
+  "aprobado": "Aprobaste. Leíste con atención y ya puedes guardar tus proyectos con Git.",
+  "preguntas": [
+    {
+      "id": "preparado",
+      "leer": "Nora corrige su README y ejecuta git add README.md. En ese momento suena el teléfono, apaga la computadora y se va. No ejecutó nada más.",
+      "pregunta": "¿Su corrección quedó en el historial?",
+      "opciones": {
+        "a": "No. git add solo la dejó preparada; falta git commit.",
+        "b": "Sí. git add guarda el archivo en el historial.",
+        "c": "Sí, pero solo en GitHub."
+      },
+      "releer": {
+        "enlace": "#paso-4",
+        "texto": "Paso 4"
+      }
+    },
+    {
+      "id": "estado",
+      "leer": "Antes de hacer un commit, Raúl lee el estado de su proyecto:",
+      "codigo": "Changes to be committed:\n\tnew file:   README.md\n\nUntracked files:\n\tnotas.txt",
+      "pregunta": "Si ahora ejecuta git commit, ¿qué entra en la foto?",
+      "opciones": {
+        "a": "README.md y notas.txt.",
+        "b": "Solo notas.txt, porque es el más nuevo.",
+        "c": "Solo README.md."
+      },
+      "releer": {
+        "enlace": "#paso-4",
+        "texto": "Paso 4"
+      }
+    },
+    {
+      "id": "identidad",
+      "leer": "Lucía estrena computadora. Al hacer su primer commit, la terminal responde:",
+      "codigo": "Author identity unknown\n\n*** Please tell me who you are.",
+      "pregunta": "¿Qué le está pidiendo Git?",
+      "opciones": {
+        "a": "Que entre en GitHub con su contraseña.",
+        "b": "Que configure su nombre y su correo.",
+        "c": "Que cree una llave SSH nueva."
+      },
+      "releer": {
+        "enlace": "#paso-1",
+        "texto": "Paso 1"
+      }
+    },
+    {
+      "id": "ubicacion",
+      "leer": "Mateo creó su repositorio ayer en la carpeta mi-primer-repo. Hoy abre una terminal nueva y ve esto:",
+      "codigo": "mateo@mint:~$ git status\nfatal: not a git repository (or any of the parent directories): .git",
+      "pregunta": "¿Qué pasó?",
+      "opciones": {
+        "a": "Su repositorio se borró al cerrar la terminal.",
+        "b": "Está en otra carpeta y debe entrar en mi-primer-repo con cd.",
+        "c": "Debe ejecutar git init ahí mismo."
+      },
+      "releer": {
+        "enlace": "#errores",
+        "texto": "Si algo falla"
+      }
+    },
+    {
+      "id": "vacio",
+      "leer": "Irene ya tiene un commit con su README en la computadora. Está creando el repositorio en GitHub y la página le ofrece agregar un README.",
+      "pregunta": "¿Qué le conviene hacer?",
+      "opciones": {
+        "a": "No agregarlo, para que el repositorio de GitHub quede vacío.",
+        "b": "Agregarlo, porque todo proyecto necesita uno.",
+        "c": "Agregarlo y borrar después el de su computadora."
+      },
+      "releer": {
+        "enlace": "#paso-5",
+        "texto": "Paso 5"
+      }
+    },
+    {
+      "id": "remoto",
+      "leer": "Óscar, cuyo usuario de GitHub es oscar-dev, intenta subir su proyecto y recibe «Repository not found». Entonces lee su dirección:",
+      "codigo": "$ git remote -v\norigin\tgit@github.com:USUARIO/mi-primer-repo.git (fetch)\norigin\tgit@github.com:USUARIO/mi-primer-repo.git (push)",
+      "pregunta": "¿Cuál es el problema?",
+      "opciones": {
+        "a": "La dirección aparece dos veces y debe borrar una.",
+        "b": "La dirección debería empezar por https://.",
+        "c": "Copió el comando sin cambiar USUARIO por oscar-dev."
+      },
+      "releer": {
+        "enlace": "#paso-6",
+        "texto": "Paso 6"
+      }
+    },
+    {
+      "id": "sinred",
+      "leer": "Iván viaja en autobús, sin internet. Hace tres cambios y ejecuta git commit después de cada uno. Los tres terminan sin errores.",
+      "pregunta": "¿Dónde están esos tres commits?",
+      "opciones": {
+        "a": "En su computadora. Llegarán a GitHub cuando haga git push.",
+        "b": "En GitHub, porque los commits terminaron sin errores.",
+        "c": "En ningún lado: sin internet no se puede hacer un commit."
+      },
+      "releer": {
+        "enlace": "#paso-7",
+        "texto": "Paso 7"
+      }
+    },
+    {
+      "id": "diferencia",
+      "leer": "Antes de guardar, Paula revisa su cambio con git diff:",
+      "codigo": " # Panadería Sol\n-Abrimos a las 8:00\n+Abrimos a las 7:00\n Cerramos a las 18:00",
+      "pregunta": "¿Qué cambió en el archivo?",
+      "opciones": {
+        "a": "Agregó una línea y ahora hay dos horarios de apertura.",
+        "b": "La hora de apertura pasó de las 8:00 a las 7:00.",
+        "c": "La hora de apertura pasó de las 7:00 a las 8:00."
+      },
+      "releer": {
+        "enlace": "#paso-7",
+        "texto": "Paso 7"
+      }
+    },
+    {
+      "id": "rechazado",
+      "leer": "Ayer Clara corrigió una palabra directamente en la web de GitHub. Hoy hace un commit en su computadora, intenta subirlo y lee:",
+      "codigo": " ! [rejected]        main -> main (fetch first)",
+      "pregunta": "¿Qué debe hacer?",
+      "opciones": {
+        "a": "Borrar su carpeta y empezar de nuevo.",
+        "b": "Repetir git push hasta que funcione.",
+        "c": "Traer primero el cambio de GitHub con git pull --rebase y después subir."
+      },
+      "releer": {
+        "enlace": "#errores",
+        "texto": "Si algo falla"
+      }
+    },
+    {
+      "id": "secreto",
+      "leer": "Hugo subió por error un archivo con la contraseña de su correo a un repositorio público. Al darse cuenta, borró el archivo, hizo otro commit y lo subió.",
+      "pregunta": "¿Está a salvo su contraseña?",
+      "opciones": {
+        "a": "Sí, porque el archivo ya no aparece en GitHub.",
+        "b": "No. Sigue en el historial y debe cambiarla de inmediato.",
+        "c": "Sí, siempre que nadie haya clonado el repositorio."
+      },
+      "releer": {
+        "enlace": "#cuidados",
+        "texto": "Cuida tu repositorio"
+      }
+    }
+  ]
+};
+  const STORAGE_KEY = `manual-${MANUAL}`;
   const COPIED_MS = 1800;
   const steps = [...document.querySelectorAll('section[id^="paso-"]')];
 
@@ -326,28 +488,30 @@ git push</code></pre></div>
     block.append(button);
   }
 
-  // Solo caracteres seguros: el texto termina dentro de un comando de terminal.
-  const SAFE_EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
-  const emailInput = document.getElementById('correo');
-  const emailNotice = document.getElementById('correo-aviso');
-  const showEmail = () => {
-    const email = emailInput.value.trim();
-    const isSafe = SAFE_EMAIL.test(email);
-    document.getElementById('mail').textContent = isSafe ? email : 'tu_correo@ejemplo.com';
-    emailNotice.textContent = '';
-    return isSafe || !email;
-  };
-  emailInput.addEventListener('input', showEmail);
-  emailInput.addEventListener('change', () => {
-    if (!showEmail()) emailNotice.textContent = 'Revisa el correo: no se puede usar así en el comando.';
-  });
-  showEmail(); // El navegador puede restaurar el campo al recargar.
+  // Solo en los manuales que piden el correo.
+  if (document.getElementById('correo')) {
+    // Solo caracteres seguros: el texto termina dentro de un comando de terminal.
+    const SAFE_EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
+    const emailInput = document.getElementById('correo');
+    const emailNotice = document.getElementById('correo-aviso');
+    const showEmail = () => {
+      const email = emailInput.value.trim();
+      const isSafe = SAFE_EMAIL.test(email);
+      document.getElementById('mail').textContent = isSafe ? email : 'tu_correo@ejemplo.com';
+      emailNotice.textContent = '';
+      return isSafe || !email;
+    };
+    emailInput.addEventListener('input', showEmail);
+    emailInput.addEventListener('change', () => {
+      if (!showEmail()) emailNotice.textContent = 'Revisa el correo: no se puede usar así en el comando.';
+    });
+    showEmail(); // El navegador puede restaurar el campo al recargar.
+  }
 
   // --- Avance y quiz ---------------------------------------------------------
   const SYNC_DELAY_MS = 1500;
   const REQUEST_TIMEOUT_MS = 15000;
   const API = 'https://manuales-aprender.cswni.workers.dev';
-  const MANUAL = 'primer-repositorio-git';
   const SESSION_KEY = 'sesion'; // compartida por todos los manuales
   const LOGIN_KEY = 'entrada';
   const PENDING_KEY = `pendiente-${MANUAL}`; // hay pasos marcados sin enviar
@@ -355,74 +519,6 @@ git push</code></pre></div>
   const DRAFT_KEY = `borrador-${MANUAL}`;
   const BEST_KEY = `quiz-${MANUAL}`;
 
-  // Los ids deben coincidir con servicio/quizzes.js, que tiene la clave de respuestas.
-  const QUESTIONS = [{
-    id: 'preparado',
-    read: 'Nora corrige su README y ejecuta git add README.md. En ese momento suena el teléfono, apaga la computadora y se va. No ejecutó nada más.',
-    ask: '¿Su corrección quedó en el historial?',
-    options: { a: 'No. git add solo la dejó preparada; falta git commit.', b: 'Sí. git add guarda el archivo en el historial.', c: 'Sí, pero solo en GitHub.' },
-    review: ['paso-4', 'Paso 4'],
-  }, {
-    id: 'estado',
-    read: 'Antes de hacer un commit, Raúl lee el estado de su proyecto:',
-    code: 'Changes to be committed:\n\tnew file:   README.md\n\nUntracked files:\n\tnotas.txt',
-    ask: 'Si ahora ejecuta git commit, ¿qué entra en la foto?',
-    options: { a: 'README.md y notas.txt.', b: 'Solo notas.txt, porque es el más nuevo.', c: 'Solo README.md.' },
-    review: ['paso-4', 'Paso 4'],
-  }, {
-    id: 'identidad',
-    read: 'Lucía estrena computadora. Al hacer su primer commit, la terminal responde:',
-    code: 'Author identity unknown\n\n*** Please tell me who you are.',
-    ask: '¿Qué le está pidiendo Git?',
-    options: { a: 'Que entre en GitHub con su contraseña.', b: 'Que configure su nombre y su correo.', c: 'Que cree una llave SSH nueva.' },
-    review: ['paso-1', 'Paso 1'],
-  }, {
-    id: 'ubicacion',
-    read: 'Mateo creó su repositorio ayer en la carpeta mi-primer-repo. Hoy abre una terminal nueva y ve esto:',
-    code: 'mateo@mint:~$ git status\nfatal: not a git repository (or any of the parent directories): .git',
-    ask: '¿Qué pasó?',
-    options: { a: 'Su repositorio se borró al cerrar la terminal.', b: 'Está en otra carpeta y debe entrar en mi-primer-repo con cd.', c: 'Debe ejecutar git init ahí mismo.' },
-    review: ['errores', 'Si algo falla'],
-  }, {
-    id: 'vacio',
-    read: 'Irene ya tiene un commit con su README en la computadora. Está creando el repositorio en GitHub y la página le ofrece agregar un README.',
-    ask: '¿Qué le conviene hacer?',
-    options: { a: 'No agregarlo, para que el repositorio de GitHub quede vacío.', b: 'Agregarlo, porque todo proyecto necesita uno.', c: 'Agregarlo y borrar después el de su computadora.' },
-    review: ['paso-5', 'Paso 5'],
-  }, {
-    id: 'remoto',
-    read: 'Óscar, cuyo usuario de GitHub es oscar-dev, intenta subir su proyecto y recibe «Repository not found». Entonces lee su dirección:',
-    code: '$ git remote -v\norigin\tgit@github.com:USUARIO/mi-primer-repo.git (fetch)\norigin\tgit@github.com:USUARIO/mi-primer-repo.git (push)',
-    ask: '¿Cuál es el problema?',
-    options: { a: 'La dirección aparece dos veces y debe borrar una.', b: 'La dirección debería empezar por https://.', c: 'Copió el comando sin cambiar USUARIO por oscar-dev.' },
-    review: ['paso-6', 'Paso 6'],
-  }, {
-    id: 'sinred',
-    read: 'Iván viaja en autobús, sin internet. Hace tres cambios y ejecuta git commit después de cada uno. Los tres terminan sin errores.',
-    ask: '¿Dónde están esos tres commits?',
-    options: { a: 'En su computadora. Llegarán a GitHub cuando haga git push.', b: 'En GitHub, porque los commits terminaron sin errores.', c: 'En ningún lado: sin internet no se puede hacer un commit.' },
-    review: ['paso-7', 'Paso 7'],
-  }, {
-    id: 'diferencia',
-    read: 'Antes de guardar, Paula revisa su cambio con git diff:',
-    code: ' # Panadería Sol\n-Abrimos a las 8:00\n+Abrimos a las 7:00\n Cerramos a las 18:00',
-    ask: '¿Qué cambió en el archivo?',
-    options: { a: 'Agregó una línea y ahora hay dos horarios de apertura.', b: 'La hora de apertura pasó de las 8:00 a las 7:00.', c: 'La hora de apertura pasó de las 7:00 a las 8:00.' },
-    review: ['paso-7', 'Paso 7'],
-  }, {
-    id: 'rechazado',
-    read: 'Ayer Clara corrigió una palabra directamente en la web de GitHub. Hoy hace un commit en su computadora, intenta subirlo y lee:',
-    code: ' ! [rejected]        main -> main (fetch first)',
-    ask: '¿Qué debe hacer?',
-    options: { a: 'Borrar su carpeta y empezar de nuevo.', b: 'Repetir git push hasta que funcione.', c: 'Traer primero el cambio de GitHub con git pull --rebase y después subir.' },
-    review: ['errores', 'Si algo falla'],
-  }, {
-    id: 'secreto',
-    read: 'Hugo subió por error un archivo con la contraseña de su correo a un repositorio público. Al darse cuenta, borró el archivo, hizo otro commit y lo subió.',
-    ask: '¿Está a salvo su contraseña?',
-    options: { a: 'Sí, porque el archivo ya no aparece en GitHub.', b: 'No. Sigue en el historial y debe cambiarla de inmediato.', c: 'Sí, siempre que nadie haya clonado el repositorio.' },
-    review: ['cuidados', 'Cuida tu repositorio'],
-  }];
 
   const byId = id => document.getElementById(id);
   const element = (tag, props = {}, ...children) => {
@@ -591,13 +687,13 @@ git push</code></pre></div>
   const shuffle = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
   const quizForm = byId('preguntas');
   for (const [index, question] of QUESTIONS.entries()) {
-    const options = shuffle(Object.entries(question.options)).map(([value, text]) => element('label', { className: 'opt' },
+    const options = shuffle(Object.entries(question.opciones)).map(([value, text]) => element('label', { className: 'opt' },
       element('input', { type: 'radio', name: question.id, value, required: true }), element('span', { textContent: text })));
     const fieldset = element('fieldset', { id: `pregunta-${question.id}` },
       element('legend', { textContent: `Situación ${index + 1}` }),
-      element('p', { className: 'read', textContent: question.read }),
-      ...(question.code ? [element('pre', { textContent: question.code, tabIndex: 0 })] : []),
-      element('p', { className: 'ask', textContent: question.ask }),
+      element('p', { className: 'read', textContent: question.leer }),
+      ...(question.codigo ? [element('pre', { textContent: question.codigo, tabIndex: 0 })] : []),
+      element('p', { className: 'ask', textContent: question.pregunta }),
       ...options,
       element('div', { className: 'mark', id: `correccion-${question.id}` }));
     fieldset.setAttribute('aria-describedby', `correccion-${question.id}`);
@@ -621,10 +717,10 @@ git push</code></pre></div>
   for (const input of quizForm.querySelectorAll('input')) input.checked = draft[input.name] === input.value;
 
   const showMarks = wrongIds => {
-    for (const { id, review: [anchor, label] } of QUESTIONS) {
+    for (const { id, releer } of QUESTIONS) {
       const mark = quizForm.querySelector(`#pregunta-${id} .mark`);
       mark.replaceChildren(...(wrongIds.includes(id)
-        ? ['Todavía no. Vuelve a leer: ', element('a', { href: `#${anchor}`, textContent: label })]
+        ? ['Todavía no. Vuelve a leer: ', element('a', { href: releer.enlace, textContent: releer.texto })]
         : ['Correcto ✓']));
     }
   };
@@ -636,8 +732,8 @@ git push</code></pre></div>
     result.replaceChildren(
       element('p', { className: 'score', textContent: `${data.aciertos} de ${data.total}` }),
       element('p', { textContent: data.aprobado
-        ? 'Aprobaste. Leíste con atención y ya puedes guardar tus proyectos con Git.'
-        : 'Aún no llegas a ocho. Relee las partes señaladas arriba, cambia esas respuestas y envía de nuevo.' }),
+        ? APROBADO
+        : `Aún no llegas a ${MINIMO}. Relee las partes señaladas arriba, cambia esas respuestas y envía de nuevo.` }),
       element('p', { textContent: `${data.enviado ? 'Tu resultado se guardó y se envió a Slack.' : 'Tu resultado se guardó, pero no se pudo enviar a Slack.'} Mejor resultado: ${data.mejor} de ${data.total}.` }));
     result.focus();
   };
