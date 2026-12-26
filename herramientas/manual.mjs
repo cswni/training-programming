@@ -68,11 +68,11 @@ export function readManual(slug, source) {
   };
 }
 
-export function renderSection({ id, title, blocks: items }) {
+export function renderSection({ id, title, blocks: items }, slug) {
   const html = [];
   let isOpen = false;
   for (const block of items) {
-    if (block.type !== '###') { html.push(render(block)); continue; }
+    if (block.type !== '###') { html.push(render(block, slug)); continue; }
     if (isOpen) html[html.length - 1] += '</details>';
     html.push(`<details><summary>${inline(block.text)}</summary>`);
     isOpen = true;

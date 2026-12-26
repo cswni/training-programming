@@ -11,32 +11,33 @@ Manuales paso a paso, en español, para aprender a programar haciendo tareas rea
 ### Bases
 
 1. [Aprende a usar la terminal de Linux](https://cswni.github.io/training-programming/manuales/terminal-basica/)
-2. [Crea y configura tus llaves SSH en GitHub](https://cswni.github.io/training-programming/manuales/llaves-ssh-github/)
-3. [Crea tu primer repositorio Git y súbelo a GitHub](https://cswni.github.io/training-programming/manuales/primer-repositorio-git/)
-4. [Instala y usa el editor VS Code](https://cswni.github.io/training-programming/manuales/editor-vscode/)
-5. [Aprende a leer mensajes de error](https://cswni.github.io/training-programming/manuales/leer-errores/)
-6. [Protege tus secretos con .gitignore](https://cswni.github.io/training-programming/manuales/gitignore-y-secretos/)
+2. [Conoce GitHub y muévete por sus repositorios](https://cswni.github.io/training-programming/manuales/tour-github/)
+3. [Crea y configura tus llaves SSH en GitHub](https://cswni.github.io/training-programming/manuales/llaves-ssh-github/)
+4. [Crea tu primer repositorio Git y súbelo a GitHub](https://cswni.github.io/training-programming/manuales/primer-repositorio-git/)
+5. [Instala y usa el editor VS Code](https://cswni.github.io/training-programming/manuales/editor-vscode/)
+6. [Aprende a leer mensajes de error](https://cswni.github.io/training-programming/manuales/leer-errores/)
+7. [Protege tus secretos con .gitignore](https://cswni.github.io/training-programming/manuales/gitignore-y-secretos/)
 
 ### Programar con Python
 
-7. [Escribe tu primer programa en Python](https://cswni.github.io/training-programming/manuales/primer-programa-python/)
-8. [Haz que tu programa decida y repita](https://cswni.github.io/training-programming/manuales/decisiones-y-bucles/)
-9. [Organiza tu código con listas y funciones](https://cswni.github.io/training-programming/manuales/listas-y-funciones/)
-10. [Guarda los datos de tu programa en un archivo](https://cswni.github.io/training-programming/manuales/guardar-en-archivos/)
+8. [Escribe tu primer programa en Python](https://cswni.github.io/training-programming/manuales/primer-programa-python/)
+9. [Haz que tu programa decida y repita](https://cswni.github.io/training-programming/manuales/decisiones-y-bucles/)
+10. [Organiza tu código con listas y funciones](https://cswni.github.io/training-programming/manuales/listas-y-funciones/)
+11. [Guarda los datos de tu programa en un archivo](https://cswni.github.io/training-programming/manuales/guardar-en-archivos/)
 
 ### Trabajar en equipo
 
-11. [Propón cambios con ramas y pull requests](https://cswni.github.io/training-programming/manuales/ramas-y-pull-requests/)
-12. [Resuelve conflictos en Git con calma](https://cswni.github.io/training-programming/manuales/resolver-conflictos/)
-13. [Deshaz cambios en Git sin perder tu trabajo](https://cswni.github.io/training-programming/manuales/deshacer-cambios/)
-14. [Organiza tu proyecto con issues y un buen README](https://cswni.github.io/training-programming/manuales/issues-y-readme/)
+12. [Propón cambios con ramas y pull requests](https://cswni.github.io/training-programming/manuales/ramas-y-pull-requests/)
+13. [Resuelve conflictos en Git con calma](https://cswni.github.io/training-programming/manuales/resolver-conflictos/)
+14. [Deshaz cambios en Git sin perder tu trabajo](https://cswni.github.io/training-programming/manuales/deshacer-cambios/)
+15. [Organiza tu proyecto con issues y un buen README](https://cswni.github.io/training-programming/manuales/issues-y-readme/)
 
 ### Tu propia web
 
-15. [Crea tu primera página web con HTML y CSS](https://cswni.github.io/training-programming/manuales/pagina-html-css/)
-16. [Publica tu página en internet con GitHub Pages](https://cswni.github.io/training-programming/manuales/publicar-en-pages/)
-17. [Haz tu página interactiva con JavaScript](https://cswni.github.io/training-programming/manuales/javascript-basico/)
-18. [Construye y publica tu propio proyecto](https://cswni.github.io/training-programming/manuales/proyecto-final/)
+16. [Crea tu primera página web con HTML y CSS](https://cswni.github.io/training-programming/manuales/pagina-html-css/)
+17. [Publica tu página en internet con GitHub Pages](https://cswni.github.io/training-programming/manuales/publicar-en-pages/)
+18. [Haz tu página interactiva con JavaScript](https://cswni.github.io/training-programming/manuales/javascript-basico/)
+19. [Construye y publica tu propio proyecto](https://cswni.github.io/training-programming/manuales/proyecto-final/)
 
 <!-- /manuales -->
 
@@ -58,6 +59,19 @@ python3 -m http.server 8000
 5. Haz push a `main`. GitHub Pages publica el sitio, el quiz queda activo y, si el manual es nuevo, se avisa en Slack.
 
 El generador se detiene si una pregunta no tiene exactamente una respuesta correcta, si un enlace de «volver a leer» no existe o si un manual repasa otro posterior.
+
+### Capturas con señales
+
+Guarda la imagen en `capturas/nombre-del-manual/` y escribe en el texto un bloque `captura`. Las medidas son píxeles de la pantalla original (`x y ancho alto`):
+
+````
+```captura portada.webp 0 0 1512 812 | Descripción de la imagen
+38 228 125 38 | **Rama**: qué versión estás mirando.
+327 146 55 26 derecha | **Public**: cualquiera puede verlo.
+```
+````
+
+La primera línea dice qué parte de la pantalla muestra la imagen. Cada línea siguiente es una señal; el número va a la izquierda del recuadro, o donde digas: `arriba`, `abajo` o `derecha`. Con `tipo: tour` en la cabecera, el manual no lleva práctica y sus casillas dicen «Ya lo vi».
 
 ### El mapa
 

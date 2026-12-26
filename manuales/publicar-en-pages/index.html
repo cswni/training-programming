@@ -61,6 +61,12 @@ code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.9
 .mail small{font-size:15px;color:var(--soft)}
 .done{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
 .done input{width:22px;height:22px;accent-color:light-dark(#1c7a4f,#ffc629)}
+.captura{margin:0;max-width:940px}.marco{overflow-x:auto;padding:29px;background:var(--tint);border-radius:12px}.lienzo{position:relative;min-width:600px}.lienzo.corto{min-width:420px}
+.lienzo img{display:block;width:100%;height:auto;border-radius:6px;outline:1px solid var(--line)}
+.senal{position:absolute;outline:3px solid #d0321f;border-radius:5px}.senal b,.captura li::before{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#c22e1c;color:#fff;font:700 15px/1 "Atkinson Hyperlegible",system-ui,sans-serif}
+.senal b{position:absolute;box-shadow:0 0 0 2px #fff}.senal:is(.izquierda,.derecha) b{top:50%;translate:0 -50%}.senal:is(.arriba,.abajo) b{left:50%;translate:-50%}
+.izquierda b{right:calc(100% + 5px)}.derecha b{left:calc(100% + 5px)}.arriba b{bottom:calc(100% + 5px)}.abajo b{top:calc(100% + 5px)}
+.captura ol{list-style:none;padding:0;margin:14px 0 10px;counter-reset:senal}.captura li{position:relative;padding-left:37px;counter-increment:senal}.captura li::before{content:counter(senal);position:absolute;left:0;top:1px}.captura li+li{margin-top:8px}
 details{max-width:760px;border-bottom:1px solid var(--line)}
 summary{padding:14px 0;font-weight:700;cursor:pointer}
 details>*:not(summary){margin-bottom:14px}
@@ -88,7 +94,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="top nubes">
-<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#mundo-4">Ciudad de las Nubes, nivel 16</a></div></header>
+<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#mundo-4">Ciudad de las Nubes, nivel 17</a></div></header>
 <svg class="paisaje" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C120 20 240 10 360 60s240 40 360-14 240-46 360 4 240 40 360-10v110H0z" fill="var(--lejos)"/><path d="M0 116c200-30 380-24 560-6s420 14 880-10v60H0z" fill="var(--suelo)"/></svg>
 <div class="in hero">
 <div>
@@ -232,20 +238,21 @@ git push</code></pre></div>
 <footer><div class="in"><a href="../pagina-html-css/">Anterior: Página con HTML y CSS</a> · <a href="../javascript-basico/">Siguiente: JavaScript básico</a> · <a href="../../#manuales">Mapa del curso</a></div></footer>
 <script>
 {
-  const { slug: MANUAL, anterior: PREVIOUS, siguiente: NEXT, minimo: MINIMO, aprobado: APROBADO, preguntas: QUESTIONS } = {
+  const { slug: MANUAL, anterior: PREVIOUS, siguiente: NEXT, minimo: MINIMO, aprobado: APROBADO, listo: DONE_LABEL, preguntas: QUESTIONS } = {
   "slug": "publicar-en-pages",
   "anterior": {
     "slug": "pagina-html-css",
-    "nivel": 15,
+    "nivel": 16,
     "titulo": "Crea tu primera página web con HTML y CSS"
   },
   "siguiente": {
     "slug": "javascript-basico",
-    "nivel": 17,
+    "nivel": 18,
     "titulo": "Haz tu página interactiva con JavaScript"
   },
   "minimo": 7,
   "aprobado": "Aprobaste. Leíste con atención y tu página ya puede verla cualquiera.",
+  "listo": "Paso listo",
   "preguntas": [
     {
       "id": "ruta",
@@ -381,7 +388,7 @@ git push</code></pre></div>
     box.id = `listo-${step.id}`;
     box.checked = saved.includes(step.id);
     box.addEventListener('change', () => { save(doneIds()); render(); writeStore(PENDING_KEY, true); syncProgress(); });
-    label.append(box, 'Paso listo');
+    label.append(box, DONE_LABEL);
     step.append(label);
   }
 

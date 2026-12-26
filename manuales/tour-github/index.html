@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tour por GitHub</title>
+<meta name="description" content="Un recorrido con imágenes por GitHub: la barra superior, la portada de un repositorio, los archivos, el historial, los issues, los pull requests, Actions y los perfiles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2b23'/%3E%3Cpath d='M8 10l6 6-6 6M17 22h8' fill='none' stroke='%23ffc629' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1d18);--ink:light-dark(#0c2b23,#e6f5ec);--soft:light-dark(#40594f,#a9c4b7);
+--field:light-dark(#93dfb4,#14483a);--line:light-dark(#0c2b2326,#e6f5ec2b);--tint:light-dark(#e9f7ef,#12332a);
+--warn:light-dark(#ffe9a8,#4a3a08);--key:#ffc629;--dark:#0c2b23;--focus:light-dark(#b3261e,#ffc629)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.8vw,54px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px}
+p,ul,ol{margin:0;max-width:66ch}li+li{margin-top:6px}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:10px;z-index:9}
+.top{position:relative;isolation:isolate;overflow:clip;background:var(--cielo);padding-bottom:150px}
+.valle{--cielo:light-dark(#c3e9f3,#12263f);--lejos:light-dark(#8fcfa6,#1d4a43);--suelo:light-dark(#6cc08b,#1f5a45)}.selva{--cielo:light-dark(#ffdcae,#2a1c38);--lejos:light-dark(#5aa877,#1c4238);--suelo:light-dark(#2f7d55,#163c30)}
+.islas{--cielo:light-dark(#d3f1f0,#0e2440);--lejos:light-dark(#8fd0d6,#17405c);--suelo:light-dark(#3fa7b8,#12506a)}.nubes{--cielo:light-dark(#abcbf6,#1a1a44);--lejos:light-dark(#c9dcfa,#2a2a63);--suelo:light-dark(#dbe8fd,#34357a)}
+.paisaje{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:130px}
+[hidden]{display:none!important}
+.logros{list-style:none;padding:0;margin:14px 0 22px;font-size:16px}.logros li{display:flex;gap:9px;align-items:center;margin:0;padding-block:3px}.logros svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:1.800;stroke-linejoin:round}.logros .ok svg{fill:#ffc629;stroke:light-dark(#8f6500,#ffc629)}
+.cerrado :is(.toc,main>section,.fuentes){display:none!important}.cerrado .body{grid-template-columns:minmax(0,1fr)}
+#puerta{background:var(--tint);border-radius:14px;padding:clamp(22px,4vw,44px);margin-bottom:28px}#puerta>*+*{margin-top:14px}#puerta svg{width:52px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.enlace{display:inline-block;text-decoration:none}
+header .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:12px}
+header a{padding-block:10px}.brand{font-weight:700;font-size:20px;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-top:20px}
+.hero p{font-size:19px;margin-top:18px}
+.hero svg{display:block;width:100%;height:auto}
+.body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:48px 72px}
+.toc{position:sticky;top:24px;align-self:start}
+.toc ol{list-style:none;padding:0;margin-top:10px}
+.toc li+li{margin:0}.toc a{display:block;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{text-decoration:underline}.toc a.ok::after{content:" ✓";font-weight:700}
+progress{width:100%;height:10px;accent-color:light-dark(#1c7a4f,#ffc629)}
+main>section{padding-bottom:52px}main>section>*+*{margin-top:16px}
+.cmd{position:relative;max-width:760px;background:var(--dark);color:#e6f5ec;border-radius:8px;display:flex;align-items:stretch}
+pre{margin:0;overflow-x:auto;font:16px/1.55 ui-monospace,"DejaVu Sans Mono",Consolas,monospace}
+.cmd pre{flex:1;padding:16px}
+.cmd button{flex:none;min-width:88px;min-height:44px;border:0;border-left:1px solid #e6f5ec33;background:none;color:var(--key);font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;border-radius:0 8px 8px 0}
+.cmd button:hover{background:#ffffff14}
+.out{max-width:760px;border:1px solid var(--line);border-radius:8px;padding:12px 16px 14px}
+.out b{display:block;font-size:15px;color:var(--soft)}.out pre{font-size:15px}
+code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}
+:is(p,li,summary) code{background:var(--tint);padding:1px 5px;border-radius:4px}
+.note{background:var(--warn);padding:16px 18px;border-radius:8px;max-width:760px}
+.mail{background:var(--tint);padding:18px;border-radius:8px;max-width:760px}
+.mail label{font-weight:700;display:block}
+.mail input{display:block;width:100%;max-width:420px;min-height:46px;margin-block:8px;padding:8px 12px;font:16px "Atkinson Hyperlegible",system-ui,sans-serif;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
+.mail small{font-size:15px;color:var(--soft)}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:light-dark(#1c7a4f,#ffc629)}
+.captura{margin:0;max-width:940px}.marco{overflow-x:auto;padding:29px;background:var(--tint);border-radius:12px}.lienzo{position:relative;min-width:600px}.lienzo.corto{min-width:420px}
+.lienzo img{display:block;width:100%;height:auto;border-radius:6px;outline:1px solid var(--line)}
+.senal{position:absolute;outline:3px solid #d0321f;border-radius:5px}.senal b,.captura li::before{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#c22e1c;color:#fff;font:700 15px/1 "Atkinson Hyperlegible",system-ui,sans-serif}
+.senal b{position:absolute;box-shadow:0 0 0 2px #fff}.senal:is(.izquierda,.derecha) b{top:50%;translate:0 -50%}.senal:is(.arriba,.abajo) b{left:50%;translate:-50%}
+.izquierda b{right:calc(100% + 5px)}.derecha b{left:calc(100% + 5px)}.arriba b{bottom:calc(100% + 5px)}.abajo b{top:calc(100% + 5px)}
+.captura ol{list-style:none;padding:0;margin:14px 0 10px;counter-reset:senal}.captura li{position:relative;padding-left:37px;counter-increment:senal}.captura li::before{content:counter(senal);position:absolute;left:0;top:1px}.captura li+li{margin-top:8px}
+details{max-width:760px;border-bottom:1px solid var(--line)}
+summary{padding:14px 0;font-weight:700;cursor:pointer}
+details>*:not(summary){margin-bottom:14px}
+#cuenta-github{margin-bottom:52px}#cuenta-github>*+*{margin-top:14px}#cuenta-github small{display:block}#aviso:empty{display:none}
+.go{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:light-dark(#0c2b23,#ffc629);color:light-dark(#fff,#0c2b23);font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.go:hover{filter:brightness(1.15)}.go:disabled{opacity:.6;cursor:wait}
+#repaso{background:var(--tint);border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:52px}
+#quiz{background:var(--tint);border-radius:14px;padding:clamp(20px,4vw,44px);margin-bottom:52px}
+#preguntas>*+.go,#resultado>*+*{margin-top:14px}#resultado{margin-top:26px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:14px;font:700 21px/1.2 "Familjen Grotesk",system-ui,sans-serif}
+legend~*{clear:both}
+.read{font-size:19px;line-height:1.65;max-width:62ch;margin-bottom:12px}
+fieldset pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);color:#e6f5ec;border-radius:8px;padding:14px 16px;margin-bottom:14px;max-width:760px}
+.ask{font-weight:700;margin-bottom:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:8px;cursor:pointer;max-width:66ch}
+.opt:hover,.opt:has(:checked){background:var(--bg)}.opt input{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:light-dark(#1c7a4f,#ffc629)}
+.mark{margin-top:8px;font-weight:700}.mark:not(:empty){background:var(--bg);padding:12px 14px;border-radius:8px;max-width:760px}
+.score{font:700 clamp(32px,4vw,46px)/1.1 "Familjen Grotesk",system-ui,sans-serif}
+footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
+@media(max-width:860px){.hero,.body{grid-template-columns:minmax(0,1fr)}.toc{position:static}.body{padding-top:32px}}
+@media(max-width:480px){.cmd{display:block}.cmd button{width:100%;border-left:0;border-top:1px solid #e6f5ec33;border-radius:0 0 8px 8px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="top valle">
+<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#mundo-1">Valle de la Terminal, nivel 2</a></div></header>
+<svg class="paisaje" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C120 20 240 10 360 60s240 40 360-14 240-46 360 4 240 40 360-10v110H0z" fill="var(--lejos)"/><path d="M0 116c200-30 380-24 560-6s420 14 880-10v60H0z" fill="var(--suelo)"/></svg>
+<div class="in hero">
+<div>
+<h1>Conoce GitHub y muévete por sus repositorios</h1>
+<p>Al terminar, abrirás cualquier repositorio y sabrás dónde mirar.</p>
+<p>La idea: esto es un <strong>paseo</strong>, no una práctica. No vas a escribir comandos ni a cambiar nada. Usamos como ejemplo el repositorio de este mismo curso.</p>
+<p>Cada imagen tiene números. Busca el mismo número en la lista de abajo para saber qué es.</p>
+</div>
+<svg viewBox="0 0 400 300" role="img" aria-label="Una página web con un sendero marcado por tres señales numeradas y una lupa"><symbol id="navegador" viewBox="0 0 100 80"><rect width="100" height="80" rx="7" fill="#fff"/><path d="M0 7a7 7 0 0 1 7-7h86a7 7 0 0 1 7 7v10H0z" fill="#b4cfc1"/><rect x="20" y="4" width="72" height="9" rx="4.500" fill="#fff"/><circle cx="9" cy="8.500" r="3" fill="#e8472b"/></symbol><symbol id="lupa" viewBox="0 0 100 100"><path d="M62 62l30 30" stroke="#b83019" stroke-width="13" stroke-linecap="round"/><circle cx="40" cy="40" r="32" fill="#c5dbd0" fill-opacity=".45" stroke="#e8472b" stroke-width="10"/></symbol>
+<use href="#navegador" x="24" y="28" width="310" height="248"/><path d="M46 102h96M46 126h70" stroke="#9dbcac" stroke-width="10"/><path d="M70 236c60 0 40-70 100-70s50-54 116-54" fill="none" stroke="#ffc629" stroke-width="12" stroke-dasharray="2 20" stroke-linecap="round"/><g font-family="system-ui,sans-serif" font-size="26" font-weight="700" text-anchor="middle" fill="#fff"><circle cx="70" cy="232" r="23" fill="#e8472b"/><text x="70" y="241">1</text><circle cx="172" cy="166" r="23" fill="#e8472b"/><text x="172" y="175">2</text><circle cx="284" cy="112" r="23" fill="#e8472b"/><text x="284" y="121">3</text></g><use href="#lupa" x="226" y="142" width="150" height="150"/>
+</svg>
+</div></div>
+<div class="in body">
+<nav class="toc" aria-label="Pasos del manual">
+<label for="avance"><strong id="cuenta">0 de 8 pasos listos</strong></label>
+<progress id="avance" max="8" value="0"></progress>
+<ul class="logros" aria-label="Estrellas de este nivel">
+<li id="logro-pasos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Todos los pasos listos<span class="oculto"></span></span></li>
+<li id="logro-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Quiz aprobado<span class="oculto"></span></span></li>
+<li id="logro-perfecto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Quiz sin errores<span class="oculto"></span></span></li>
+</ul>
+<ol>
+<li><a href="#repaso">Repaso</a></li>
+<li><a href="#paso-1">1. Qué es GitHub</a></li>
+<li><a href="#paso-2">2. La portada</a></li>
+<li><a href="#paso-3">3. Un archivo</a></li>
+<li><a href="#paso-4">4. El historial</a></li>
+<li><a href="#paso-5">5. Llévate el proyecto</a></li>
+<li><a href="#paso-6">6. Conversaciones</a></li>
+<li><a href="#paso-7">7. Las demás pestañas</a></li>
+<li><a href="#paso-8">8. Personas</a></li>
+<li><a href="#errores">Si algo falla</a></li>
+<li><a href="#cuidados">Mira con cuidado</a></li>
+<li><a href="#quiz">Quiz de lectura</a></li>
+</ol>
+</nav>
+<main id="contenido">
+<div id="puerta" hidden>
+<svg viewBox="0 0 80 100" aria-hidden="true"><path d="M20 48V32a20 20 0 0 1 40 0v16" fill="none" stroke="currentColor" stroke-width="10"/><rect x="8" y="44" width="64" height="50" rx="9" fill="#ffc629"/><circle cx="40" cy="64" r="7" fill="#0c2b23"/><path d="M37 66h6l3 16H34z" fill="#0c2b23"/></svg>
+<h2>Este nivel está cerrado</h2><p id="puerta-texto"></p>
+<p><a id="puerta-enlace" class="go enlace" href="../../#manuales">Ver el mapa</a></p>
+</div>
+<div id="cuenta-github" class="mail">
+<p id="saludo"><strong>Entra con GitHub para guardar tu avance y hacer el quiz.</strong> ¿Aún no tienes cuenta? <a href="https://github.com/signup" target="_blank" rel="noopener">Créala gratis</a>.</p>
+<button id="entrar" type="button" class="go">Entrar con GitHub</button>
+<p id="aviso" role="status"></p>
+<small>Solo leemos tu perfil público. Se guardan tu usuario, los pasos que marcas y tus respuestas. El resultado del quiz se publica en el canal de Slack del curso, donde lo ven los demás.</small>
+</div>
+<section id="repaso">
+<h2>Repaso</h2>
+<ul>
+<li>Una carpeta guarda archivos y otras carpetas. Lo viste en <a href="../terminal-basica/#paso-2">Terminal básica</a>. Un repositorio se ve igual, pero en una página web.</li>
+</ul>
+</section>
+<section id="paso-1">
+<h2>1. Qué es GitHub</h2>
+<p><strong>Git</strong> es un programa de tu computadora que guarda la historia de un proyecto. <strong>GitHub</strong> es un sitio web donde se publican esos proyectos para compartirlos y trabajar en grupo. Se parecen en el nombre, pero son cosas distintas.</p>
+<p>Cinco palabras aparecen por todas partes:</p>
+<ul>
+<li><strong>Repositorio</strong>: la carpeta de un proyecto, con todos sus archivos y su historia.</li>
+<li><strong>Commit</strong>: un cambio guardado, con autor, fecha y una nota que lo explica.</li>
+<li><strong>Rama</strong> (<em lang="en">branch</em>): una versión paralela del proyecto. La principal suele llamarse <code>main</code>.</li>
+<li><strong>Issue</strong>: una nota sobre algo pendiente, como un error o una idea.</li>
+<li><strong>Pull request</strong>: una propuesta para incorporar cambios a la versión principal.</li>
+</ul>
+<p>La barra de arriba te acompaña en todas las páginas cuando entras con tu cuenta. GitHub está en inglés, así que aquí tienes qué significa cada botón:</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo corto">
+<img src="../../capturas/tour-github/barra.webp" alt="Parte derecha de la barra superior de GitHub, con el menú de crear abierto" width="752" height="425" loading="lazy">
+<span class="senal izquierda" style="left:8.38%;top:4.47%;width:34.84%;height:8.94%" aria-hidden="true"><b>1</b></span>
+<span class="senal izquierda" style="left:57.05%;top:4.47%;width:7.85%;height:8.94%" aria-hidden="true"><b>2</b></span>
+<span class="senal izquierda" style="left:35.90%;top:25.88%;width:27.93%;height:8.71%" aria-hidden="true"><b>3</b></span>
+<span class="senal abajo" style="left:66.09%;top:4.47%;width:17.82%;height:8.94%" aria-hidden="true"><b>4</b></span>
+<span class="senal abajo" style="left:84.97%;top:3.76%;width:5.59%;height:9.88%" aria-hidden="true"><b>5</b></span>
+<span class="senal abajo" style="left:91.09%;top:4.00%;width:5.59%;height:9.88%" aria-hidden="true"><b>6</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>Buscar</strong> (<em lang="en">Search</em>): encuentra repositorios, personas y código. La tecla <code>/</code> te lleva aquí.</li>
+<li><strong>Crear</strong> (<em lang="en">+</em>): abre el menú que ves desplegado.</li>
+<li><strong>New repository</strong>: empieza un proyecto nuevo. Lo usarás en otro manual.</li>
+<li><strong>Tus accesos</strong>: los issues, los pull requests y los repositorios que tienen que ver contigo.</li>
+<li><strong>Notificaciones</strong>: el punto azul avisa de que hay novedades sin leer.</li>
+<li><strong>Tu foto</strong>: abre tu perfil, tus repositorios y la configuración de tu cuenta.</li>
+</ol><a href="../../capturas/tour-github/barra.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+<p class="note">Los botones cambian un poco si no has entrado con tu cuenta. Un repositorio público se puede leer igual.</p>
+</section>
+<section id="paso-2">
+<h2>2. La portada de un repositorio</h2>
+<p>La dirección ya dice mucho: <code>github.com/cswni/training-programming</code> significa «el repositorio <code>training-programming</code> de la cuenta <code>cswni</code>».</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo">
+<img src="../../capturas/tour-github/portada.webp" alt="Portada del repositorio training-programming en GitHub" width="1512" height="812" loading="lazy">
+<span class="senal arriba" style="left:8.07%;top:2.71%;width:17.86%;height:4.19%" aria-hidden="true"><b>1</b></span>
+<span class="senal izquierda" style="left:1.26%;top:8.87%;width:79.70%;height:5.17%" aria-hidden="true"><b>2</b></span>
+<span class="senal derecha" style="left:21.63%;top:17.98%;width:3.64%;height:3.20%" aria-hidden="true"><b>3</b></span>
+<span class="senal izquierda" style="left:2.51%;top:28.08%;width:8.27%;height:4.68%" aria-hidden="true"><b>4</b></span>
+<span class="senal izquierda" style="left:2.51%;top:35.22%;width:69.97%;height:7.64%" aria-hidden="true"><b>5</b></span>
+<span class="senal izquierda" style="left:2.51%;top:42.98%;width:69.97%;height:57.02%" aria-hidden="true"><b>6</b></span>
+<span class="senal izquierda" style="left:75.60%;top:28.33%;width:21.30%;height:30.17%" aria-hidden="true"><b>7</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>Dueño y nombre</strong>: quién lo publica y cómo se llama. Pulsa el dueño para ver su perfil.</li>
+<li><strong>Pestañas</strong>: las secciones del repositorio. <em lang="en">Code</em> es la de los archivos.</li>
+<li><strong>Public</strong>: cualquiera puede verlo. Si dijera <em lang="en">Private</em>, solo lo verían las personas invitadas.</li>
+<li><strong>Rama</strong>: qué versión estás mirando. Aquí es <code>main</code>.</li>
+<li><strong>Último commit</strong>: quién hizo el cambio más reciente, qué nota escribió y cuándo.</li>
+<li><strong>Archivos y carpetas</strong>: a la derecha de cada uno está el último cambio que lo tocó.</li>
+<li><strong>About</strong>: de qué trata el proyecto, su sitio web y cuántas personas lo siguen.</li>
+</ol><a href="../../capturas/tour-github/portada.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+<p>Debajo de los archivos, GitHub muestra el <strong>README</strong>: la presentación del proyecto. Léelo siempre primero.</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo corto">
+<img src="../../capturas/tour-github/readme.webp" alt="El README del repositorio, debajo de la lista de archivos" width="735" height="342" loading="lazy">
+<span class="senal derecha" style="left:1.77%;top:2.05%;width:8.16%;height:7.31%" aria-hidden="true"><b>1</b></span>
+<span class="senal derecha" style="left:3.54%;top:33.63%;width:32.79%;height:4.68%" aria-hidden="true"><b>2</b></span>
+<span class="senal derecha" style="left:3.54%;top:59.94%;width:30.61%;height:28.07%" aria-hidden="true"><b>3</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>README</strong>: sale del archivo <code>README.md</code>. GitHub lo muestra ya con formato.</li>
+<li><strong>Sitio web</strong>: muchos proyectos ponen aquí el enlace para probarlos.</li>
+<li><strong>Contenido</strong>: un buen README explica qué hay y por dónde empezar.</li>
+</ol><a href="../../capturas/tour-github/readme.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+</section>
+<section id="paso-3">
+<h2>3. Mira un archivo por dentro</h2>
+<p>Al pulsar un archivo ves su contenido, con las líneas numeradas. Este es <code>orden.json</code>, que está dentro de la carpeta <code>contenido</code>:</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo">
+<img src="../../capturas/tour-github/archivo.webp" alt="Un archivo abierto en GitHub, con el árbol de carpetas a la izquierda" width="1512" height="694" loading="lazy">
+<span class="senal izquierda" style="left:1.26%;top:25.50%;width:23.15%;height:74.50%" aria-hidden="true"><b>1</b></span>
+<span class="senal izquierda" style="left:1.26%;top:17.87%;width:22.49%;height:5.33%" aria-hidden="true"><b>2</b></span>
+<span class="senal derecha" style="left:26.32%;top:3.46%;width:30.42%;height:4.61%" aria-hidden="true"><b>3</b></span>
+<span class="senal derecha" style="left:91.60%;top:12.54%;width:5.82%;height:4.90%" aria-hidden="true"><b>4</b></span>
+<span class="senal abajo" style="left:31.68%;top:23.20%;width:5.09%;height:4.47%" aria-hidden="true"><b>5</b></span>
+<span class="senal abajo" style="left:82.47%;top:23.20%;width:7.41%;height:4.47%" aria-hidden="true"><b>6</b></span>
+<span class="senal abajo" style="left:90.48%;top:23.20%;width:4.23%;height:4.47%" aria-hidden="true"><b>7</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>Árbol de archivos</strong>: salta a otro archivo sin volver atrás.</li>
+<li><strong>Go to file</strong>: busca un archivo por su nombre. La tecla <code>T</code> te lleva aquí.</li>
+<li><strong>Ruta</strong>: en qué carpeta estás. Pulsa una parte para subir a ella.</li>
+<li><strong>History</strong>: todos los cambios de este archivo, uno por uno.</li>
+<li><strong>Blame</strong>: quién cambió cada línea y en qué commit.</li>
+<li><strong>Raw, copiar y descargar</strong>: el texto puro del archivo, para copiarlo o guardarlo.</li>
+<li><strong>Editar</strong>: el lápiz permite cambiarlo desde la web. Hoy solo míralo.</li>
+</ol><a href="../../capturas/tour-github/archivo.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+<p class="note">En un repositorio ajeno, el lápiz no cambia el original. GitHub crea una copia en tu cuenta para que propongas el cambio.</p>
+</section>
+<section id="paso-4">
+<h2>4. Viaja por el historial</h2>
+<p>En la portada, junto al último commit, hay un reloj con el texto <em lang="en">Commits</em>. Ese enlace abre la historia completa, de lo más nuevo a lo más viejo:</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo">
+<img src="../../capturas/tour-github/commits.webp" alt="Lista de commits de la rama main" width="1512" height="580" loading="lazy">
+<span class="senal derecha" style="left:1.85%;top:15.34%;width:8.27%;height:6.38%" aria-hidden="true"><b>1</b></span>
+<span class="senal derecha" style="left:6.35%;top:34.83%;width:42.99%;height:4.48%" aria-hidden="true"><b>2</b></span>
+<span class="senal derecha" style="left:6.35%;top:40.00%;width:19.31%;height:4.48%" aria-hidden="true"><b>3</b></span>
+<span class="senal izquierda" style="left:80.42%;top:37.24%;width:4.43%;height:4.48%" aria-hidden="true"><b>4</b></span>
+<span class="senal arriba" style="left:86.51%;top:37.24%;width:3.84%;height:4.48%" aria-hidden="true"><b>5</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>Rama</strong>: la historia que ves es la de esta rama.</li>
+<li><strong>Nota del commit</strong>: qué cambió, en una frase. Púlsala para ver el detalle.</li>
+<li><strong>Autor y momento</strong>: la marca verde indica que las revisiones automáticas salieron bien.</li>
+<li><strong>Verified</strong>: GitHub comprobó la firma del autor.</li>
+<li><strong>Identificador</strong>: el código único de ese commit, abreviado.</li>
+</ol><a href="../../capturas/tour-github/commits.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+<p>Al abrir un commit ves exactamente qué cambió. Esta vista se llama <em lang="en">diff</em>:</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo">
+<img src="../../capturas/tour-github/diff.webp" alt="Detalle de un commit con una línea agregada" width="1512" height="600" loading="lazy">
+<span class="senal derecha" style="left:1.85%;top:3.33%;width:14.95%;height:6.67%" aria-hidden="true"><b>1</b></span>
+<span class="senal izquierda" style="left:1.92%;top:20.33%;width:95.50%;height:7.50%" aria-hidden="true"><b>2</b></span>
+<span class="senal izquierda" style="left:1.92%;top:37.17%;width:95.50%;height:7.00%" aria-hidden="true"><b>3</b></span>
+<span class="senal abajo" style="left:25.13%;top:76.17%;width:36.18%;height:9.50%" aria-hidden="true"><b>4</b></span>
+<span class="senal abajo" style="left:61.38%;top:76.17%;width:36.11%;height:9.50%" aria-hidden="true"><b>5</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>Qué commit es</strong>: su identificador.</li>
+<li><strong>La nota</strong> que escribió el autor.</li>
+<li><strong>Resumen</strong>: un archivo cambió y se agregó una línea (<em lang="en">+1</em>).</li>
+<li><strong>Antes</strong>: cómo estaba el archivo.</li>
+<li><strong>Después</strong>: en verde y con <code>+</code>, lo que se agregó. Lo borrado saldría en rojo y con <code>-</code>.</li>
+</ol><a href="../../capturas/tour-github/diff.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+</section>
+<section id="paso-5">
+<h2>5. Llévate el proyecto</h2>
+<p>El botón verde <em lang="en">Code</em> muestra las formas de copiar el repositorio a tu computadora:</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo">
+<img src="../../capturas/tour-github/clonar.webp" alt="Menú del botón Code con las opciones para copiar el repositorio" width="952" height="545" loading="lazy">
+<span class="senal arriba" style="left:43.07%;top:18.90%;width:13.34%;height:6.97%" aria-hidden="true"><b>1</b></span>
+<span class="senal izquierda" style="left:8.72%;top:47.89%;width:26.79%;height:6.61%" aria-hidden="true"><b>2</b></span>
+<span class="senal izquierda" style="left:8.72%;top:56.51%;width:41.18%;height:6.79%" aria-hidden="true"><b>3</b></span>
+<span class="senal derecha" style="left:51.05%;top:57.43%;width:2.73%;height:4.95%" aria-hidden="true"><b>4</b></span>
+<span class="senal izquierda" style="left:8.72%;top:89.36%;width:14.71%;height:6.06%" aria-hidden="true"><b>5</b></span>
+<span class="senal arriba" style="left:66.49%;top:3.30%;width:14.08%;height:5.87%" aria-hidden="true"><b>6</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>Code</strong>: abre este menú.</li>
+<li><strong>Forma de conectarte</strong>: HTTPS, SSH o la herramienta GitHub CLI. En el próximo manual prepararás SSH.</li>
+<li><strong>Dirección</strong>: lo que se usa para <em lang="en">clonar</em>, es decir, copiar el proyecto con toda su historia.</li>
+<li><strong>Copiar</strong>: guarda la dirección en el portapapeles.</li>
+<li><strong>Download ZIP</strong>: descarga los archivos sin la historia. Sirve para echar un vistazo.</li>
+<li><strong>Fork</strong>: crea tu propia copia del repositorio dentro de GitHub.</li>
+</ol><a href="../../capturas/tour-github/clonar.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+<p><em lang="en">Clone</em> y <em lang="en">fork</em> se confunden mucho. <strong>Clonar</strong> lleva el proyecto a tu computadora. Un <strong>fork</strong> lo copia a tu cuenta de GitHub.</p>
+</section>
+<section id="paso-6">
+<h2>6. Conversaciones: issues y pull requests</h2>
+<p>La pestaña <em lang="en">Issues</em> reúne lo pendiente: errores, ideas y preguntas.</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo">
+<img src="../../capturas/tour-github/issues.webp" alt="Pestaña Issues del repositorio, sin resultados" width="1512" height="460" loading="lazy">
+<span class="senal arriba" style="left:7.61%;top:0.87%;width:6.08%;height:9.13%" aria-hidden="true"><b>1</b></span>
+<span class="senal izquierda" style="left:21.89%;top:29.13%;width:70.04%;height:7.83%" aria-hidden="true"><b>2</b></span>
+<span class="senal izquierda" style="left:22.62%;top:44.35%;width:21.83%;height:6.74%" aria-hidden="true"><b>3</b></span>
+<span class="senal abajo" style="left:56.88%;top:44.35%;width:5.95%;height:6.74%" aria-hidden="true"><b>4</b></span>
+<span class="senal izquierda" style="left:90.48%;top:16.74%;width:7.08%;height:8.04%" aria-hidden="true"><b>5</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>Issues</strong>: la línea naranja indica en qué pestaña estás.</li>
+<li><strong>Filtro</strong>: <code>state:open</code> significa que solo se muestran los abiertos.</li>
+<li><strong>Abiertos y cerrados</strong>: <em lang="en">Open</em> está pendiente y <em lang="en">Closed</em> ya se resolvió.</li>
+<li><strong>Labels</strong>: etiquetas de color para clasificar, como <em lang="en">bug</em> (error).</li>
+<li><strong>New issue</strong>: escribe una nota nueva.</li>
+</ol><a href="../../capturas/tour-github/issues.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+<p>La pestaña <em lang="en">Pull requests</em> reúne las propuestas de cambio:</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo">
+<img src="../../capturas/tour-github/pulls.webp" alt="Pestaña Pull requests del repositorio, sin resultados" width="1512" height="310" loading="lazy">
+<span class="senal arriba" style="left:87.04%;top:0.00%;width:10.52%;height:11.94%" aria-hidden="true"><b>1</b></span>
+<span class="senal abajo" style="left:25.66%;top:40.97%;width:13.56%;height:10.00%" aria-hidden="true"><b>2</b></span>
+<span class="senal abajo" style="left:73.94%;top:40.97%;width:5.69%;height:10.00%" aria-hidden="true"><b>3</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>New pull request</strong>: propone unir una rama con otra.</li>
+<li><strong>Abiertos y cerrados</strong>: un pull request se cierra cuando se une o cuando se descarta.</li>
+<li><strong>Reviews</strong>: filtra según lo que dijeron quienes revisan el cambio.</li>
+</ol><a href="../../capturas/tour-github/pulls.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+<p>Aquí las dos listas están vacías porque el proyecto es nuevo. En un proyecto grande verás cientos: antes de escribir uno, busca si alguien ya lo hizo.</p>
+</section>
+<section id="paso-7">
+<h2>7. Las demás pestañas</h2>
+<p><em lang="en">Actions</em> muestra las tareas automáticas. En este repositorio, una publica el sitio y otra avisa cuando hay un manual nuevo:</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo">
+<img src="../../capturas/tour-github/actions.webp" alt="Pestaña Actions con las últimas tareas automáticas" width="1512" height="600" loading="lazy">
+<span class="senal izquierda" style="left:1.26%;top:27.00%;width:22.42%;height:13.00%" aria-hidden="true"><b>1</b></span>
+<span class="senal izquierda" style="left:28.17%;top:47.83%;width:1.32%;height:3.33%" aria-hidden="true"><b>2</b></span>
+<span class="senal derecha" style="left:30.09%;top:47.17%;width:35.05%;height:18.33%" aria-hidden="true"><b>3</b></span>
+<span class="senal derecha" style="left:77.45%;top:47.17%;width:7.61%;height:8.00%" aria-hidden="true"><b>4</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>Workflows</strong>: las tareas automáticas que tiene el proyecto.</li>
+<li><strong>Resultado</strong>: verde es que salió bien. Una equis roja es que falló.</li>
+<li><strong>Qué la puso en marcha</strong>: el commit que la inició y su rama.</li>
+<li><strong>Cuándo y cuánto tardó</strong>.</li>
+</ol><a href="../../capturas/tour-github/actions.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+<p><em lang="en">Insights</em> resume la actividad:</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo">
+<img src="../../capturas/tour-github/insights.webp" alt="Pestaña Insights con el resumen de la última semana" width="1512" height="675" loading="lazy">
+<span class="senal izquierda" style="left:1.26%;top:9.93%;width:22.42%;height:5.63%" aria-hidden="true"><b>1</b></span>
+<span class="senal derecha" style="left:1.26%;top:15.56%;width:22.42%;height:5.63%" aria-hidden="true"><b>2</b></span>
+<span class="senal izquierda" style="left:26.92%;top:62.37%;width:34.66%;height:35.85%" aria-hidden="true"><b>3</b></span>
+<span class="senal derecha" style="left:62.90%;top:62.37%;width:34.59%;height:35.85%" aria-hidden="true"><b>4</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>Pulse</strong>: el resumen de un periodo.</li>
+<li><strong>Contributors</strong>: quién participa y cuánto.</li>
+<li><strong>Summary</strong>: commits de la semana, contados en una frase.</li>
+<li><strong>Top committers</strong>: quién hizo más commits.</li>
+</ol><a href="../../capturas/tour-github/insights.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+<p>El resto, en una línea cada una:</p>
+<ul>
+<li><strong>Agents</strong>: tareas encargadas a asistentes de inteligencia artificial.</li>
+<li><strong>Projects</strong>: tableros para organizar el trabajo.</li>
+<li><strong>Wiki</strong>: páginas de documentación.</li>
+<li><strong>Security and quality</strong>: avisos sobre fallos de seguridad y calidad del código.</li>
+<li><strong>Settings</strong>: la configuración. Solo aparece si puedes administrar el repositorio.</li>
+</ul>
+<p>No todos los repositorios usan todas las pestañas. Es normal que falte alguna o que esté vacía.</p>
+</section>
+<section id="paso-8">
+<h2>8. Personas y comunidad</h2>
+<p>Detrás de cada repositorio hay una persona o una organización. Al pulsar su nombre llegas a su perfil:</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo">
+<img src="../../capturas/tour-github/perfil.webp" alt="Perfil público de la cuenta cswni en GitHub" width="1265" height="475" loading="lazy">
+<span class="senal izquierda" style="left:2.53%;top:74.74%;width:23.16%;height:10.53%" aria-hidden="true"><b>1</b></span>
+<span class="senal abajo" style="left:38.42%;top:6.32%;width:10.91%;height:6.74%" aria-hidden="true"><b>2</b></span>
+<span class="senal izquierda" style="left:27.83%;top:26.74%;width:69.64%;height:22.53%" aria-hidden="true"><b>3</b></span>
+<span class="senal derecha" style="left:27.83%;top:64.42%;width:58.02%;height:34.95%" aria-hidden="true"><b>4</b></span>
+<span class="senal izquierda" style="left:2.53%;top:88.63%;width:23.40%;height:6.74%" aria-hidden="true"><b>5</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>Nombre y usuario</strong>: el usuario es lo que aparece en las direcciones.</li>
+<li><strong>Repositories</strong>: todos sus repositorios públicos.</li>
+<li><strong>Pinned</strong>: los proyectos que eligió destacar.</li>
+<li><strong>Contribuciones</strong>: cada cuadro es un día. Más oscuro significa más actividad.</li>
+<li><strong>Follow</strong>: seguir a esa persona para ver lo que publica.</li>
+</ol><a href="../../capturas/tour-github/perfil.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+<p>En la portada de cada repositorio hay tres botones para participar:</p>
+<figure class="captura"><div class="marco" tabindex="0" role="group" aria-label="Imagen con señales"><div class="lienzo corto">
+<img src="../../capturas/tour-github/participar.webp" alt="Botones Watch, Fork y Star de un repositorio" width="552" height="60" loading="lazy">
+<span class="senal abajo" style="left:16.30%;top:20.00%;width:24.28%;height:55.00%" aria-hidden="true"><b>1</b></span>
+<span class="senal abajo" style="left:42.21%;top:20.00%;width:24.28%;height:55.00%" aria-hidden="true"><b>2</b></span>
+<span class="senal abajo" style="left:67.93%;top:20.00%;width:23.91%;height:55.00%" aria-hidden="true"><b>3</b></span>
+</div></div>
+<figcaption><ol>
+<li><strong>Watch</strong>: recibir avisos de lo que pasa en el proyecto.</li>
+<li><strong>Fork</strong>: copiarlo a tu cuenta.</li>
+<li><strong>Star</strong>: guardarlo como favorito. También es una forma de dar las gracias.</li>
+</ol><a href="../../capturas/tour-github/participar.webp" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>
+<p>Fin del paseo. Si quieres seguir mirando, abre <a href="https://github.com/cswni/training-programming" target="_blank" rel="noopener">el repositorio de este curso</a> y busca en él lo que viste aquí.</p>
+</section>
+<section id="errores">
+<h2>Si algo falla</h2>
+<details><summary>Aparece una página 404</summary>
+<p>La dirección está mal escrita, el repositorio se borró o es privado. GitHub no aclara cuál de las tres: así no revela que existe un repositorio privado.</p></details>
+<details><summary>No veo la pestaña Settings</summary>
+<p>Es normal en un repositorio ajeno. Solo la ven quienes pueden administrarlo.</p></details>
+<details><summary>Mi pantalla no se ve igual que las imágenes</summary>
+<p>GitHub cambia su diseño a menudo. En una ventana estrecha, además, algunas pestañas se guardan en un menú de tres puntos. Guíate por los nombres, no por la posición.</p></details>
+<details><summary>Estoy en un archivo y no sé volver</summary>
+<p>Pulsa el nombre del repositorio, arriba a la izquierda. Siempre te lleva a la portada.</p></details>
+</section>
+<section id="cuidados">
+<h2>Mira con cuidado</h2>
+<ul>
+<li>Lo que publicas en un repositorio público lo ve cualquiera, también la historia de cambios.</li>
+<li>Antes de descargar un proyecto, mira quién lo publica, cuándo cambió por última vez y qué dice el README.</li>
+<li>Que algo esté en GitHub no significa que sea seguro. Cualquiera puede publicar.</li>
+<li>Nunca escribas contraseñas ni claves en un issue o en un comentario.</li>
+</ul>
+</section>
+<section id="quiz">
+<h2>Quiz de lectura</h2>
+<p>Son ocho situaciones cortas. <strong>Lee cada una completa antes de elegir</strong>: a veces la respuesta depende de una sola palabra o de una línea de la terminal.</p>
+<p>No hay límite de tiempo y puedes volver al manual cuando quieras. Se aprueba con siete aciertos. Si fallas, te diremos qué parte releer.</p>
+<form id="preguntas"></form>
+</section>
+<p class="fuentes">Fuentes: documentación de GitHub sobre <a href="https://docs.github.com/es/repositories/creating-and-managing-repositories/about-repositories" target="_blank" rel="noopener">los repositorios</a> y <a href="https://docs.github.com/es/get-started/start-your-journey/about-github-and-git" target="_blank" rel="noopener">GitHub y Git</a>. Las capturas son del <a href="https://github.com/cswni/training-programming" target="_blank" rel="noopener">repositorio de este curso</a>, tomadas en diciembre de 2026.</p>
+</main>
+</div>
+<div id="aviso-copia" class="skip" role="status"></div>
+<footer><div class="in"><a href="../terminal-basica/">Anterior: Terminal básica</a> · <a href="../llaves-ssh-github/">Siguiente: Llaves SSH en GitHub</a> · <a href="../../#manuales">Mapa del curso</a></div></footer>
+<script>
+{
+  const { slug: MANUAL, anterior: PREVIOUS, siguiente: NEXT, minimo: MINIMO, aprobado: APROBADO, listo: DONE_LABEL, preguntas: QUESTIONS } = {
+  "slug": "tour-github",
+  "anterior": {
+    "slug": "terminal-basica",
+    "nivel": 1,
+    "titulo": "Aprende a usar la terminal de Linux"
+  },
+  "siguiente": {
+    "slug": "llaves-ssh-github",
+    "nivel": 3,
+    "titulo": "Crea y configura tus llaves SSH en GitHub"
+  },
+  "minimo": 7,
+  "aprobado": "Aprobaste. Leíste con atención y ya sabes dónde está cada cosa en GitHub.",
+  "listo": "Ya lo vi",
+  "preguntas": [
+    {
+      "id": "nombres",
+      "leer": "Una amiga te dice: «Tengo Git en mi computadora, pero no tengo cuenta en ningún sitio».",
+      "pregunta": "¿Puede guardar la historia de su proyecto?",
+      "opciones": {
+        "a": "No. Sin una cuenta de GitHub, Git no funciona.",
+        "b": "Sí. Git trabaja en su computadora; GitHub sirve para publicarlo y compartirlo.",
+        "c": "Solo si el proyecto es público."
+      },
+      "releer": {
+        "enlace": "#paso-1",
+        "texto": "Paso 1"
+      }
+    },
+    {
+      "id": "direccion",
+      "leer": "Recibes este enlace en un mensaje:",
+      "codigo": "github.com/marta-dev/recetas",
+      "pregunta": "¿Qué te dice la dirección, antes de abrirla?",
+      "opciones": {
+        "a": "Que marta-dev publica un repositorio llamado recetas.",
+        "b": "Que recetas publica un repositorio llamado marta-dev.",
+        "c": "Que marta-dev es una rama del repositorio recetas."
+      },
+      "releer": {
+        "enlace": "#paso-2",
+        "texto": "Paso 2"
+      }
+    },
+    {
+      "id": "linea",
+      "leer": "Ves una línea extraña en un archivo y quieres saber quién la escribió y en qué commit. No te interesan las demás.",
+      "pregunta": "¿Qué vista te lo muestra más rápido?",
+      "opciones": {
+        "a": "Raw, porque enseña el texto puro.",
+        "b": "El README, porque presenta el proyecto.",
+        "c": "Blame, porque indica el autor de cada línea."
+      },
+      "releer": {
+        "enlace": "#paso-3",
+        "texto": "Paso 3"
+      }
+    },
+    {
+      "id": "colores",
+      "leer": "Abres un commit. En la parte derecha hay una línea verde que empieza por + y no hay ninguna roja.",
+      "pregunta": "¿Qué hizo ese commit?",
+      "opciones": {
+        "a": "Borró una línea del archivo.",
+        "b": "Agregó una línea y no borró ninguna.",
+        "c": "Agregó un archivo y borró otro."
+      },
+      "releer": {
+        "enlace": "#paso-4",
+        "texto": "Paso 4"
+      }
+    },
+    {
+      "id": "copia",
+      "leer": "Diego quiere trabajar en su computadora con un proyecto y conservar toda su historia. Duda entre tres opciones del repositorio.",
+      "pregunta": "¿Cuál necesita?",
+      "opciones": {
+        "a": "Clonarlo con la dirección del botón Code.",
+        "b": "Descargarlo con Download ZIP.",
+        "c": "Hacer un fork y no hacer nada más."
+      },
+      "releer": {
+        "enlace": "#paso-5",
+        "texto": "Paso 5"
+      }
+    },
+    {
+      "id": "vacio",
+      "leer": "Lucía abre la pestaña Issues y lee «No results matched your search». El filtro dice is:issue state:open. A su lado, Closed muestra el número 24.",
+      "pregunta": "¿Qué significa?",
+      "opciones": {
+        "a": "El proyecto nunca ha tenido issues.",
+        "b": "La página falló y debe recargarla.",
+        "c": "No hay issues pendientes, pero 24 ya se cerraron."
+      },
+      "releer": {
+        "enlace": "#paso-6",
+        "texto": "Paso 6"
+      }
+    },
+    {
+      "id": "ajustes",
+      "leer": "Raúl mira un repositorio de otra persona. Ve Code, Issues y Pull requests, pero no encuentra Settings.",
+      "pregunta": "¿Qué pasa?",
+      "opciones": {
+        "a": "Debe entrar con otro navegador.",
+        "b": "No puede administrar ese repositorio, y por eso no la ve.",
+        "c": "El repositorio es privado."
+      },
+      "releer": {
+        "enlace": "#errores",
+        "texto": "Si algo falla"
+      }
+    },
+    {
+      "id": "perdido",
+      "leer": "Abres un enlace que te pasó un compañero. Él ve el repositorio sin problemas, pero a ti te sale una página 404. La dirección está bien copiada.",
+      "pregunta": "¿Cuál es la explicación más probable?",
+      "opciones": {
+        "a": "El repositorio es privado y tú no tienes acceso.",
+        "b": "GitHub está caído para todo el mundo.",
+        "c": "El repositorio no tiene README."
+      },
+      "releer": {
+        "enlace": "#errores",
+        "texto": "Si algo falla"
+      }
+    }
+  ]
+};
+  const STORAGE_KEY = `manual-${MANUAL}`;
+  const COPIED_MS = 1800;
+  const steps = [...document.querySelectorAll('section[id^="paso-"]')];
+
+  // El almacenamiento puede estar bloqueado; el manual funciona igual, sin recordar el avance.
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } };
+  const save = ids => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); } catch { /* sin almacenamiento */ } };
+
+  const stored = load();
+  const saved = Array.isArray(stored) ? stored : [];
+  for (const step of steps) {
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    label.className = 'done';
+    box.type = 'checkbox';
+    box.id = `listo-${step.id}`;
+    box.checked = saved.includes(step.id);
+    box.addEventListener('change', () => { save(doneIds()); render(); writeStore(PENDING_KEY, true); syncProgress(); });
+    label.append(box, DONE_LABEL);
+    step.append(label);
+  }
+
+  const showStar = (name, isDone) => {
+    const star = document.getElementById(`logro-${name}`);
+    star.classList.toggle('ok', isDone);
+    star.querySelector('.oculto').textContent = isDone ? ': conseguida' : ': pendiente';
+  };
+  const showQuizStars = best => {
+    showStar('quiz', best >= MINIMO);
+    showStar('perfecto', best === QUESTIONS.length);
+  };
+  const doneIds = () => steps.filter(s => s.querySelector('.done input').checked).map(s => s.id);
+  const render = () => {
+    const ids = doneIds();
+    document.getElementById('avance').value = ids.length;
+    showStar('pasos', ids.length === steps.length);
+    document.getElementById('cuenta').textContent = `${ids.length} de ${steps.length} pasos listos`;
+    for (const step of steps) document.querySelector(`.toc a[href="#${step.id}"]`).classList.toggle('ok', ids.includes(step.id));
+  };
+  render();
+
+  const notice = document.getElementById('aviso-copia');
+  const copy = async (code, button) => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copiado';
+      notice.textContent = 'Comando copiado';
+    } catch {
+      getSelection().selectAllChildren(code);
+      button.textContent = 'Ctrl + C';
+      notice.textContent = 'Comando seleccionado. Pulsa Ctrl + C para copiarlo';
+    }
+    setTimeout(() => { button.textContent = 'Copiar'; notice.textContent = ''; }, COPIED_MS);
+  };
+  for (const [index, block] of document.querySelectorAll('.cmd').entries()) {
+    const button = document.createElement('button');
+    const code = block.querySelector('code');
+    code.id = `comando-${index + 1}`;
+    button.type = 'button';
+    button.textContent = 'Copiar';
+    button.setAttribute('aria-describedby', code.id);
+    button.addEventListener('click', () => copy(code, button));
+    block.append(button);
+  }
+
+  // Solo en los manuales que piden el correo.
+  if (document.getElementById('correo')) {
+    // Solo caracteres seguros: el texto termina dentro de un comando de terminal.
+    const SAFE_EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
+    const emailInput = document.getElementById('correo');
+    const emailNotice = document.getElementById('correo-aviso');
+    const showEmail = () => {
+      const email = emailInput.value.trim();
+      const isSafe = SAFE_EMAIL.test(email);
+      document.getElementById('mail').textContent = isSafe ? email : 'tu_correo@ejemplo.com';
+      emailNotice.textContent = '';
+      return isSafe || !email;
+    };
+    emailInput.addEventListener('input', showEmail);
+    emailInput.addEventListener('change', () => {
+      if (!showEmail()) emailNotice.textContent = 'Revisa el correo: no se puede usar así en el comando.';
+    });
+    showEmail(); // El navegador puede restaurar el campo al recargar.
+  }
+
+  // --- Avance y quiz ---------------------------------------------------------
+  const SYNC_DELAY_MS = 1500;
+  const REQUEST_TIMEOUT_MS = 15000;
+  const API = 'https://manuales-aprender.cswni.workers.dev';
+  const SESSION_KEY = 'sesion'; // compartida por todos los manuales
+  const LOGIN_KEY = 'entrada';
+  const PENDING_KEY = `pendiente-${MANUAL}`; // hay pasos marcados sin enviar
+  const OWNER_KEY = `de-${MANUAL}`; // de quién es el avance guardado en esta computadora
+  const DRAFT_KEY = `borrador-${MANUAL}`;
+  const BEST_KEY = `quiz-${MANUAL}`;
+
+
+  const byId = id => document.getElementById(id);
+  const element = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const readStore = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const writeStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sin almacenamiento */ } };
+
+  // Llama al servicio. Una sesión caducada se cierra aquí para que la página ofrezca entrar de nuevo.
+  const request = async (method, path, data) => {
+    const token = session?.token;
+    const response = await fetch(API + path, {
+      method,
+      headers: { ...(data && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
+      body: data && JSON.stringify(data),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    }).catch(() => { throw new Error('No hay conexión con el servicio. Revisa tu internet e inténtalo de nuevo.'); });
+    const body = await response.json().catch(() => ({}));
+    if (response.status === 401 && token && session?.token === token) setSession(null);
+    if (!response.ok) throw new Error(body.error || 'Algo falló al guardar. Inténtalo de nuevo.');
+    return body;
+  };
+
+  const storedSession = readStore(SESSION_KEY);
+  let session = typeof storedSession?.token === 'string' && typeof storedSession.usuario === 'string' ? storedSession : null;
+  const notify = text => { byId('aviso').textContent = text; };
+  const work = extra => ({ manual: MANUAL, pasos: doneIds(), ...extra });
+
+  const renderSession = () => {
+    byId('saludo').replaceChildren(...(session
+      ? ['Conectado como ', element('strong', { textContent: session.usuario }), '.']
+      : signedOutGreeting));
+    const [usuario] = /^[\w-]+$/.exec(session?.usuario ?? '') ?? ['USUARIO'];
+    for (const span of document.querySelectorAll('.usuario')) span.textContent = usuario;
+    byId('entrar').textContent = session ? 'Salir' : 'Entrar con GitHub';
+    submit.textContent = session ? 'Enviar mis respuestas' : 'Entrar con GitHub para enviar';
+  };
+  const setSession = value => {
+    session = value;
+    writeStore(SESSION_KEY, value);
+    renderSession();
+  };
+
+  // La espera junta varios pasos marcados seguidos en una sola solicitud.
+  let queue = Promise.resolve();
+  let syncTimer;
+  let isRestored = false; // hasta leer lo guardado no se envía nada, para no pisarlo
+  const syncProgress = () => {
+    clearTimeout(syncTimer);
+    if (session) syncTimer = setTimeout(sendProgress, SYNC_DELAY_MS);
+  };
+  const pushProgress = async () => {
+    if (!session || !readStore(PENDING_KEY)) return;
+    if (!isRestored) await pullProgress();
+    if (isClosed()) return; // el servicio no guarda pasos de un nivel cerrado; quedan aquí hasta que se abra
+    writeStore(PENDING_KEY, false);
+    try {
+      await request('POST', '/progreso', work());
+    } catch (error) {
+      writeStore(PENDING_KEY, true);
+      throw error;
+    }
+    notify('Avance guardado.');
+  };
+  const sendProgress = () => {
+    queue = queue.then(pushProgress).catch(error => notify(error.message));
+    return queue;
+  };
+
+  const toHex = bytes => [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const startLogin = async target => {
+    const verificador = toHex(crypto.getRandomValues(new Uint8Array(32)));
+    const reto = toHex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verificador)));
+    try {
+      sessionStorage.setItem(LOGIN_KEY, JSON.stringify({ verificador, target }));
+    } catch {
+      notify('Tu navegador bloquea el almacenamiento, que hace falta para entrar.');
+      return;
+    }
+    location.assign(`${API}/entrar?${new URLSearchParams({ manual: MANUAL, reto })}`);
+  };
+
+  // Al volver de GitHub, la dirección trae un código de un solo uso. Se quita enseguida del historial.
+  const finishLogin = async () => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const codigo = params.get('codigo');
+    const outcome = params.get('entrada');
+    if (!codigo && !outcome) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    let pending = null;
+    try {
+      pending = JSON.parse(sessionStorage.getItem(LOGIN_KEY));
+      sessionStorage.removeItem(LOGIN_KEY);
+    } catch { /* sin almacenamiento */ }
+    if (outcome) {
+      notify(outcome === 'cancelada' ? 'No entraste. Puedes leer el manual e intentarlo cuando quieras.' : 'GitHub no respondió como esperábamos. Inténtalo de nuevo.');
+      return;
+    }
+    if (!pending) {
+      notify('No se pudo completar la entrada. Vuelve a pulsar Entrar con GitHub.');
+      return;
+    }
+    try {
+      const { sesion, usuario } = await request('POST', '/sesion', { codigo, verificador: pending.verificador });
+      setSession({ token: sesion, usuario });
+      if (pending.target === 'quiz') submit.scrollIntoView({ block: 'center' });
+    } catch (error) {
+      notify(error.message);
+    }
+  };
+
+  const clearLocal = () => {
+    for (const box of document.querySelectorAll('.done input')) box.checked = false;
+    save([]);
+    render();
+    for (const key of [BEST_KEY, DRAFT_KEY, PENDING_KEY, OWNER_KEY]) writeStore(key, null);
+    quizForm.reset();
+    result.replaceChildren();
+    showQuizStars(0);
+    for (const mark of quizForm.querySelectorAll('.mark')) mark.replaceChildren();
+  };
+
+  // Un nivel cerrado no muestra su contenido. Si el servicio no responde, el manual se puede leer igual.
+  const isClosed = () => document.body.classList.contains('cerrado');
+  const showDoor = isOpen => {
+    document.body.classList.toggle('cerrado', !isOpen);
+    byId('puerta').hidden = isOpen;
+    if (isOpen) return;
+    byId('puerta-texto').textContent = session
+      ? `Para abrirlo, aprueba el quiz del nivel ${PREVIOUS.nivel}: ${PREVIOUS.titulo}.`
+      : 'Entra con GitHub para comprobar si ya lo abriste, o vuelve al mapa y empieza por el primer nivel.';
+  };
+
+  // Lo guardado en la cuenta manda. Si aquí hay pasos sin enviar, se suman.
+  const pullProgress = async () => {
+    const { token } = session;
+    const { usuario, pasos, mejor, abierto } = await request('GET', `/progreso?manual=${MANUAL}`);
+    if (session?.token !== token) throw new Error('La sesión cambió. Vuelve a intentarlo.');
+    const owner = readStore(OWNER_KEY);
+    if (owner && owner !== usuario) clearLocal();
+    writeStore(OWNER_KEY, usuario);
+    showDoor(abierto !== false);
+    const isPending = readStore(PENDING_KEY);
+    for (const step of steps) {
+      const box = byId(`listo-${step.id}`);
+      box.checked = pasos.includes(step.id) || (isPending === true && box.checked);
+    }
+    save(doneIds());
+    render();
+    setSession({ token, usuario });
+    if (Number.isInteger(mejor)) showBest(mejor);
+    isRestored = true;
+  };
+  const restoreProgress = () => {
+    if (!session) return;
+    queue = queue.then(pullProgress).then(() => notify('Tu avance está al día.')).then(pushProgress)
+      .catch(error => {
+        notify(error.message);
+        if (!session) showDoor(!PREVIOUS); // la sesión caducó
+      });
+  };
+
+  // Deja la computadora limpia para la siguiente persona.
+  const signOut = async () => {
+    clearTimeout(syncTimer);
+    await queue;
+    let message = 'Saliste. Tu avance sigue guardado en tu cuenta.';
+    try {
+      if (isClosed() && readStore(PENDING_KEY)) throw new Error('Marcaste pasos en este nivel, pero está cerrado y no se pueden guardar.');
+      await pushProgress();
+      await request('POST', '/salir', {});
+    } catch (error) {
+      if (session && !confirm(`${error.message}\n\nSi sales ahora, puede perderse lo último que marcaste. ¿Salir de todos modos?`)) return;
+      message = 'Saliste.';
+    }
+    clearLocal();
+    isRestored = false;
+    setSession(null);
+    showDoor(!PREVIOUS);
+    notify(message);
+  };
+
+  const shuffle = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+  const quizForm = byId('preguntas');
+  for (const [index, question] of QUESTIONS.entries()) {
+    const options = shuffle(Object.entries(question.opciones)).map(([value, text]) => element('label', { className: 'opt' },
+      element('input', { type: 'radio', name: question.id, value, required: true }), element('span', { textContent: text })));
+    const fieldset = element('fieldset', { id: `pregunta-${question.id}` },
+      element('legend', { textContent: `Situación ${index + 1}` }),
+      element('p', { className: 'read', textContent: question.leer }),
+      ...(question.codigo ? [element('pre', { textContent: question.codigo, tabIndex: 0 })] : []),
+      element('p', { className: 'ask', textContent: question.pregunta }),
+      ...options,
+      element('div', { className: 'mark', id: `correccion-${question.id}` }));
+    fieldset.setAttribute('aria-describedby', `correccion-${question.id}`);
+    quizForm.append(fieldset);
+  }
+  const submit = element('button', { className: 'go', textContent: 'Enviar mis respuestas' });
+  const result = element('div', { id: 'resultado', tabIndex: -1 });
+  result.setAttribute('role', 'status');
+  quizForm.append(element('p', { textContent: 'Al enviar, tu usuario de GitHub y tu resultado se publican en el canal de Slack del curso.' }), submit, result);
+
+  const showBest = best => {
+    writeStore(BEST_KEY, best);
+    showQuizStars(best);
+    if (!result.querySelector('.score')) result.replaceChildren(element('p', { textContent: `Tu mejor resultado hasta ahora: ${best} de ${QUESTIONS.length}.` }));
+  };
+  const storedBest = readStore(BEST_KEY);
+  showQuizStars(storedBest ?? 0);
+  if (Number.isInteger(storedBest)) showBest(storedBest);
+
+  // El borrador conserva las respuestas mientras la persona entra con GitHub.
+  const answers = () => Object.fromEntries(new FormData(quizForm));
+  const draft = readStore(DRAFT_KEY) ?? {};
+  for (const input of quizForm.querySelectorAll('input')) input.checked = draft[input.name] === input.value;
+
+  const showMarks = wrongIds => {
+    for (const { id, releer } of QUESTIONS) {
+      const mark = quizForm.querySelector(`#pregunta-${id} .mark`);
+      mark.replaceChildren(...(wrongIds.includes(id)
+        ? ['Todavía no. Vuelve a leer: ', element('a', { href: releer.enlace, textContent: releer.texto })]
+        : ['Correcto ✓']));
+    }
+  };
+  const clearMark = event => { event.target.closest('fieldset')?.querySelector('.mark').replaceChildren(); };
+  quizForm.addEventListener('change', event => { clearMark(event); writeStore(DRAFT_KEY, answers()); });
+
+  const nextText = () => {
+    if (!NEXT) return 'Superaste el último nivel del curso. Vuelve al mapa a ver despegar tu cohete.';
+    return NEXT.mundo
+      ? `Superaste este mundo. En el mapa se despeja la niebla y se abre ${NEXT.mundo}.`
+      : `Superaste el nivel. Ya está abierto el nivel ${NEXT.nivel}: ${NEXT.titulo}.`;
+  };
+  const showResult = data => {
+    showMarks(data.fallos);
+    showQuizStars(data.mejor);
+    result.replaceChildren(
+      element('p', { className: 'score', textContent: `${data.aciertos} de ${data.total}` }),
+      element('p', { textContent: data.aprobado
+        ? APROBADO
+        : `Aún no llegas a ${MINIMO}. Relee las partes señaladas arriba, cambia esas respuestas y envía de nuevo.` }),
+      element('p', { textContent: `${data.enviado ? 'Tu resultado se guardó y se envió a Slack.' : 'Tu resultado se guardó, pero no se pudo enviar a Slack.'} Mejor resultado: ${data.mejor} de ${data.total}.` }),
+      ...(data.aprobado ? [element('p', {}, element('strong', { textContent: nextText() })),
+        element('a', { className: 'go enlace', href: '../../#manuales', textContent: 'Volver al mapa' })] : []));
+    result.focus();
+  };
+
+  quizForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!session) {
+      startLogin('quiz');
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    try {
+      clearTimeout(syncTimer);
+      await queue;
+      if (!isRestored) await pullProgress();
+      const data = await request('POST', '/resultados', work({ respuestas: answers() }));
+      writeStore(BEST_KEY, data.mejor);
+      writeStore(PENDING_KEY, false);
+      showResult(data);
+    } catch (error) {
+      result.replaceChildren(element('p', { className: 'note', textContent: error.message }));
+      result.focus();
+    } finally {
+      submit.disabled = false;
+      renderSession();
+    }
+  });
+
+  const signedOutGreeting = [...byId('saludo').childNodes];
+  byId('entrar').addEventListener('click', () => (session ? signOut() : startLogin('inicio')));
+  renderSession();
+  // Si alguien entra o sale en otra pestaña, esta se pone al día.
+  addEventListener('storage', event => { if (event.key === SESSION_KEY) location.reload(); });
+  // «Atrás» puede traer la página tal como estaba, con la cuenta de quien ya salió.
+  addEventListener('pageshow', event => { if (event.persisted && readStore(SESSION_KEY)?.token !== session?.token) location.reload(); });
+  finishLogin().then(() => {
+    if (!session) showDoor(!PREVIOUS);
+    restoreProgress();
+  });
+}
+</script>
+</body>
+</html>

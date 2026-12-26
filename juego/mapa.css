@@ -89,7 +89,7 @@ position:relative;isolation:isolate;overflow:clip;padding:0;background:var(--cie
 @keyframes llegar{from{transform:translateY(26px);opacity:0}}
 @media(max-width:1100px){.tablero{--e:.74}.nivel a{width:118px}}
 @media(max-width:760px){
-.tablero{height:1000px;--e:1}.tablero.alto{height:1260px}.mundo{--horizonte:262px}
+.tablero{height:1000px;--e:1}.tablero.alto{height:1440px}.mundo{--horizonte:262px}
 .cosa,.salida,.nivel{left:calc(var(--mx)*1%);top:calc(var(--my)*1%)}.cosa{width:calc(var(--mw)*1px)}.solo-ancho{display:none}
 .titulo-mundo{top:24px}.astro,.selva .astro{width:52px;height:52px;top:150px;right:14px}
 .cielo-nubes svg:nth-child(n){top:190px}.base{width:158px}.niebla svg{width:120%}.bit{width:52px}

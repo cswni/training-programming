@@ -61,6 +61,12 @@ code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.9
 .mail small{font-size:15px;color:var(--soft)}
 .done{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
 .done input{width:22px;height:22px;accent-color:light-dark(#1c7a4f,#ffc629)}
+.captura{margin:0;max-width:940px}.marco{overflow-x:auto;padding:29px;background:var(--tint);border-radius:12px}.lienzo{position:relative;min-width:600px}.lienzo.corto{min-width:420px}
+.lienzo img{display:block;width:100%;height:auto;border-radius:6px;outline:1px solid var(--line)}
+.senal{position:absolute;outline:3px solid #d0321f;border-radius:5px}.senal b,.captura li::before{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#c22e1c;color:#fff;font:700 15px/1 "Atkinson Hyperlegible",system-ui,sans-serif}
+.senal b{position:absolute;box-shadow:0 0 0 2px #fff}.senal:is(.izquierda,.derecha) b{top:50%;translate:0 -50%}.senal:is(.arriba,.abajo) b{left:50%;translate:-50%}
+.izquierda b{right:calc(100% + 5px)}.derecha b{left:calc(100% + 5px)}.arriba b{bottom:calc(100% + 5px)}.abajo b{top:calc(100% + 5px)}
+.captura ol{list-style:none;padding:0;margin:14px 0 10px;counter-reset:senal}.captura li{position:relative;padding-left:37px;counter-increment:senal}.captura li::before{content:counter(senal);position:absolute;left:0;top:1px}.captura li+li{margin-top:8px}
 details{max-width:760px;border-bottom:1px solid var(--line)}
 summary{padding:14px 0;font-weight:700;cursor:pointer}
 details>*:not(summary){margin-bottom:14px}
@@ -222,18 +228,19 @@ rmdir viejos</code></pre></div>
 </main>
 </div>
 <div id="aviso-copia" class="skip" role="status"></div>
-<footer><div class="in"><a href="../llaves-ssh-github/">Siguiente: Llaves SSH en GitHub</a> · <a href="../../#manuales">Mapa del curso</a></div></footer>
+<footer><div class="in"><a href="../tour-github/">Siguiente: Tour por GitHub</a> · <a href="../../#manuales">Mapa del curso</a></div></footer>
 <script>
 {
-  const { slug: MANUAL, anterior: PREVIOUS, siguiente: NEXT, minimo: MINIMO, aprobado: APROBADO, preguntas: QUESTIONS } = {
+  const { slug: MANUAL, anterior: PREVIOUS, siguiente: NEXT, minimo: MINIMO, aprobado: APROBADO, listo: DONE_LABEL, preguntas: QUESTIONS } = {
   "slug": "terminal-basica",
   "siguiente": {
-    "slug": "llaves-ssh-github",
+    "slug": "tour-github",
     "nivel": 2,
-    "titulo": "Crea y configura tus llaves SSH en GitHub"
+    "titulo": "Conoce GitHub y muévete por sus repositorios"
   },
   "minimo": 7,
   "aprobado": "Aprobaste. Leíste con atención y ya puedes moverte por la terminal.",
+  "listo": "Paso listo",
   "preguntas": [
     {
       "id": "ubicada",
@@ -371,7 +378,7 @@ rmdir viejos</code></pre></div>
     box.id = `listo-${step.id}`;
     box.checked = saved.includes(step.id);
     box.addEventListener('change', () => { save(doneIds()); render(); writeStore(PENDING_KEY, true); syncProgress(); });
-    label.append(box, 'Paso listo');
+    label.append(box, DONE_LABEL);
     step.append(label);
   }
 

@@ -59,7 +59,7 @@ function manualPage(manual) {
   const next = neighbor(order[at + 1]);
   const data = {
     slug: manual.slug, anterior: neighbor(order[at - 1]), siguiente: next && { ...next, mundo: stageOf(next.slug) === stage ? undefined : `${stageOf(next.slug).articulo} ${stageOf(next.slug).mundo}` },
-    minimo: minimum(manual), aprobado: manual.aprobado,
+    minimo: minimum(manual), aprobado: manual.aprobado, listo: manual.tipo === 'tour' ? 'Ya lo vi' : 'Paso listo',
     preguntas: manual.preguntas.map(({ id, leer, codigo, pregunta, opciones, review }) => ({ id, leer, codigo, pregunta, opciones, releer: reviewLink(manual, review) })),
   };
   const values = {
@@ -70,10 +70,10 @@ function manualPage(manual) {
     CORTO: escapeHtml(manual.corto),
     TITULO: escapeHtml(manual.titulo),
     DESCRIPCION: attribute(manual.descripcion),
-    INTRO: manual.intro.map(render).join('\n'),
+    INTRO: manual.intro.map(block => render(block, manual.slug)).join('\n'),
     DIBUJO: drawing(`contenido/${manual.slug}.svg`),
     INDICE: manual.sections.map(({ id, step, short }) => `<li><a href="#${id}">${step ? `${step}. ` : ''}${escapeHtml(short)}</a></li>`).concat('<li><a href="#quiz">Quiz de lectura</a></li>').join('\n'),
-    SECCIONES: manual.sections.map(renderSection).join('\n'),
+    SECCIONES: manual.sections.map(section => renderSection(section, manual.slug)).join('\n'),
     PASOS: manual.pasos,
     TOTAL: NUMBERS[manual.preguntas.length],
     MINIMO: NUMBERS[minimum(manual)],
