@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tu primer repositorio Git</title>
+<meta name="description" content="Cómo crear un repositorio Git en Linux Mint, guardar cambios con commits y subirlos a GitHub, paso a paso.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2b23'/%3E%3Cpath d='M8 10l6 6-6 6M17 22h8' fill='none' stroke='%23ffc629' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1d18);--ink:light-dark(#0c2b23,#e6f5ec);--soft:light-dark(#40594f,#a9c4b7);
+--field:light-dark(#93dfb4,#14483a);--line:light-dark(#0c2b2326,#e6f5ec2b);--tint:light-dark(#e9f7ef,#12332a);
+--warn:light-dark(#ffe9a8,#4a3a08);--key:#ffc629;--dark:#0c2b23;--focus:light-dark(#b3261e,#ffc629)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.8vw,54px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px}
+p,ul,ol{margin:0;max-width:66ch}li+li{margin-top:6px}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:10px;z-index:9}
+.top{background:var(--field);padding-bottom:36px}
+header .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:12px}
+header a{padding-block:10px}.brand{font-weight:700;font-size:20px;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-top:20px}
+.hero p{font-size:19px;margin-top:18px}
+.hero svg{display:block;width:100%;height:auto}
+.body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:48px 72px}
+.toc{position:sticky;top:24px;align-self:start}
+.toc ol{list-style:none;padding:0;margin-top:10px}
+.toc li+li{margin:0}.toc a{display:block;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{text-decoration:underline}.toc a.ok::after{content:" ✓";font-weight:700}
+progress{width:100%;height:10px;accent-color:light-dark(#1c7a4f,#ffc629)}
+main>section{padding-bottom:52px}main>section>*+*{margin-top:16px}
+.cmd{position:relative;max-width:760px;background:var(--dark);color:#e6f5ec;border-radius:8px;display:flex;align-items:stretch}
+pre{margin:0;overflow-x:auto;font:16px/1.55 ui-monospace,"DejaVu Sans Mono",Consolas,monospace}
+.cmd pre{flex:1;padding:16px}
+.cmd button{flex:none;min-width:88px;min-height:44px;border:0;border-left:1px solid #e6f5ec33;background:none;color:var(--key);font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;border-radius:0 8px 8px 0}
+.cmd button:hover{background:#ffffff14}
+.out{max-width:760px;border:1px solid var(--line);border-radius:8px;padding:12px 16px 14px}
+.out b{display:block;font-size:15px;color:var(--soft)}.out pre{font-size:15px}
+code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}
+:is(p,li,summary) code{background:var(--tint);padding:1px 5px;border-radius:4px}
+.note{background:var(--warn);padding:16px 18px;border-radius:8px;max-width:760px}
+.mail{background:var(--tint);padding:18px;border-radius:8px;max-width:760px}
+.mail label{font-weight:700;display:block}
+.mail input{display:block;width:100%;max-width:420px;min-height:46px;margin-block:8px;padding:8px 12px;font:16px "Atkinson Hyperlegible",system-ui,sans-serif;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
+.mail small{font-size:15px;color:var(--soft)}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:light-dark(#1c7a4f,#ffc629)}
+details{max-width:760px;border-bottom:1px solid var(--line)}
+summary{padding:14px 0;font-weight:700;cursor:pointer}
+details>*:not(summary){margin-bottom:14px}
+#cuenta-github{margin-bottom:52px}#cuenta-github>*+*{margin-top:14px}#cuenta-github small{display:block}#aviso:empty{display:none}
+.go{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:light-dark(#0c2b23,#ffc629);color:light-dark(#fff,#0c2b23);font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.go:hover{filter:brightness(1.15)}.go:disabled{opacity:.6;cursor:wait}
+#quiz{background:var(--tint);border-radius:14px;padding:clamp(20px,4vw,44px);margin-bottom:52px}
+#preguntas>*+.go,#resultado>*+*{margin-top:14px}#resultado{margin-top:26px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:14px;font:700 21px/1.2 "Familjen Grotesk",system-ui,sans-serif}
+legend~*{clear:both}
+.read{font-size:19px;line-height:1.65;max-width:62ch;margin-bottom:12px}
+fieldset pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);color:#e6f5ec;border-radius:8px;padding:14px 16px;margin-bottom:14px;max-width:760px}
+.ask{font-weight:700;margin-bottom:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:8px;cursor:pointer;max-width:66ch}
+.opt:hover,.opt:has(:checked){background:var(--bg)}.opt input{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:light-dark(#1c7a4f,#ffc629)}
+.mark{margin-top:8px;font-weight:700}.mark:not(:empty){background:var(--bg);padding:12px 14px;border-radius:8px;max-width:760px}
+.score{font:700 clamp(32px,4vw,46px)/1.1 "Familjen Grotesk",system-ui,sans-serif}
+footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
+@media(max-width:860px){.hero,.body{grid-template-columns:minmax(0,1fr)}.toc{position:static}.body{padding-top:32px}}
+@media(max-width:480px){.cmd{display:block}.cmd button{width:100%;border-left:0;border-top:1px solid #e6f5ec33;border-radius:0 0 8px 8px}}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="top">
+<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#manuales">Todos los manuales</a></div></header>
+<div class="in hero">
+<div>
+<h1>Crea tu primer repositorio Git y súbelo a GitHub</h1>
+<p>Al terminar, tendrás un proyecto en tu computadora, con historial de cambios y una copia en GitHub.</p>
+<p>La idea: Git toma <strong>fotos</strong> de tu proyecto cuando tú se lo pides. Cada foto se llama <strong>commit</strong>. Si algo se rompe, puedes ver cómo estaba antes.</p>
+<p>Necesitas una cuenta de GitHub y <a href="../llaves-ssh-github/">tu llave SSH configurada</a>.</p>
+</div>
+<svg viewBox="0 0 600 400" role="img" aria-label="Los archivos de tu carpeta se guardan como fotos llamadas commits, y las fotos se copian a GitHub">
+<ellipse cx="100" cy="312" rx="96" ry="11" fill="#0c2b23" opacity=".25"/><ellipse cx="300" cy="312" rx="86" ry="11" fill="#0c2b23" opacity=".25"/>
+<path d="M12 128a12 12 0 0 1 12-12h50l18 20h84a12 12 0 0 1 12 12v150a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12z" fill="#d99a00"/>
+<path d="M44 124h104v80H44z" fill="#f4f8f5"/><path d="M56 142h66M56 158h78M56 174h52" stroke="#9dbcac" stroke-width="6"/>
+<path d="M12 186h176a12 12 0 0 1 12 14l-12 98a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12z" fill="#ffc629"/><path d="M12 288h177l-1 10a12 12 0 0 1-12 12H24a12 12 0 0 1-12-12z" fill="#eab01a"/>
+<g transform="rotate(-9 300 210)"><path d="M232 110h136v170H232z" fill="#b4cfc1"/></g>
+<g transform="rotate(5 300 210)"><path d="M232 118h136v176H232z" fill="#0c2b23" opacity=".22"/><path d="M228 112h136v176H228z" fill="#fff"/><path d="M240 124h112v110H240z" fill="#1b5a47"/><circle cx="322" cy="152" r="14" fill="#ffc629"/><path d="M240 234v-34l36-34 34 34 18-16 24 24v26z" fill="#93dfb4"/><path d="M240 234v-34l36-34 14 14-28 54z" fill="#4fb585"/><path d="M246 256h72M246 270h46" stroke="#9dbcac" stroke-width="6"/></g>
+<path d="M462 262a40 40 0 0 1-4-80 56 56 0 0 1 106-14 48 48 0 0 1-6 94z" fill="#fff"/><path d="M462 262a40 40 0 0 1-32-18c40 8 130 8 164-30a48 48 0 0 1-36 48z" fill="#c5dbd0"/>
+<path d="M512 306v-88m-24 24l24-25 24 25" fill="none" stroke="#e8472b" stroke-width="13"/>
+<g font-family="Atkinson Hyperlegible,system-ui,sans-serif" font-size="24" text-anchor="middle" fill="var(--ink)"><text x="100" y="350" font-weight="700">tu carpeta</text><text x="100" y="377">git add</text><text x="300" y="350" font-weight="700">una foto</text><text x="300" y="377">git commit</text><text x="510" y="350" font-weight="700">GitHub</text><text x="510" y="377">git push</text></g>
+</svg>
+</div></div>
+<div class="in body">
+<nav class="toc" aria-label="Pasos del manual">
+<label for="avance"><strong id="cuenta">0 de 7 pasos listos</strong></label>
+<progress id="avance" max="7" value="0"></progress>
+<ol>
+<li><a href="#paso-1">1. Dile a Git quién eres</a></li>
+<li><a href="#paso-2">2. Crea la carpeta</a></li>
+<li><a href="#paso-3">3. Escribe un archivo</a></li>
+<li><a href="#paso-4">4. Toma la primera foto</a></li>
+<li><a href="#paso-5">5. Créalo en GitHub</a></li>
+<li><a href="#paso-6">6. Conecta y sube</a></li>
+<li><a href="#paso-7">7. Haz un cambio</a></li>
+<li><a href="#errores">Si algo falla</a></li>
+<li><a href="#cuidados">Cuida tu repositorio</a></li>
+<li><a href="#quiz">Quiz de lectura</a></li>
+</ol>
+</nav>
+<main id="contenido">
+<div id="cuenta-github" class="mail">
+<p id="saludo"><strong>Entra con GitHub para guardar tu avance y hacer el quiz.</strong> ¿Aún no tienes cuenta? <a href="https://github.com/signup" target="_blank" rel="noopener">Créala gratis</a>.</p>
+<button id="entrar" type="button" class="go">Entrar con GitHub</button>
+<p id="aviso" role="status"></p>
+<small>Solo leemos tu perfil público. Se guardan tu usuario, los pasos que marcas y tus respuestas. El resultado del quiz se publica en el canal de Slack del curso, donde lo ven los demás.</small>
+</div>
+<section id="paso-1">
+<h2>1. Dile a Git quién eres</h2>
+<p>Abre la terminal con <strong>Ctrl + Alt + T</strong>. Comprueba que Git está instalado:</p>
+<div class="cmd"><pre><code>git --version</code></pre></div>
+<p>Si dice que no se encuentra la orden, instálalo con <code>sudo apt install -y git</code>.</p>
+<p>Cada foto de tu proyecto lleva tu nombre y tu correo. Empieza por el nombre. Pega este comando con <strong>Ctrl + Shift + V</strong> y, <strong>antes de pulsar Enter</strong>, muévete con las flechas y cambia <code>Tu Nombre</code> por el tuyo:</p>
+<div class="cmd"><pre><code>git config --global user.name "Tu Nombre"</code></pre></div>
+<p>Si lo ejecutaste sin cambiarlo, repítelo con tu nombre. Ahora el correo:</p>
+<div class="mail"><label for="correo">Tu correo</label><input id="correo" type="email" autocomplete="email" placeholder="tu_correo@ejemplo.com" aria-describedby="correo-nota"><small id="correo-nota">Opcional. Lo pone en el comando de abajo. No se guarda ni se envía a ningún sitio.</small><p id="correo-aviso" role="status"></p></div>
+<div class="cmd"><pre><code>git config --global user.email "<span id="mail">tu_correo@ejemplo.com</span>"
+git config --global init.defaultBranch main</code></pre></div>
+<p class="note"><strong>Ese correo será visible en los repositorios públicos.</strong> Si no quieres mostrarlo, GitHub te da uno privado que termina en <code>@users.noreply.github.com</code>. Está en <a href="https://github.com/settings/emails" target="_blank" rel="noopener">los ajustes de correo de tu cuenta</a>.</p>
+<p>Revisa lo que quedó guardado:</p>
+<div class="cmd"><pre><code>git config --global --list</code></pre></div>
+<div class="out"><b>Deberías ver tus datos</b><pre>user.name=Ana López
+user.email=ana@ejemplo.com
+init.defaultbranch=main</pre></div>
+</section>
+<section id="paso-2">
+<h2>2. Crea la carpeta del proyecto</h2>
+<p>Crea una carpeta, entra en ella y pide a Git que la vigile:</p>
+<div class="cmd"><pre><code>mkdir ~/mi-primer-repo
+cd ~/mi-primer-repo
+git init</code></pre></div>
+<div class="out"><b>Deberías ver algo así</b><pre>Initialized empty Git repository in /home/ana/mi-primer-repo/.git/</pre></div>
+<p>Tu carpeta ya es un <strong>repositorio</strong>: un proyecto con memoria. Git guarda esa memoria en una carpeta oculta llamada <code>.git</code>. No la borres, porque ahí está todo el historial.</p>
+<p>Según el idioma de tu sistema, Git puede mostrar estos mensajes en español. Dicen lo mismo.</p>
+</section>
+<section id="paso-3">
+<h2>3. Escribe tu primer archivo</h2>
+<p>El archivo <code>README.md</code> es la portada de un proyecto: explica qué es. Ábrelo con el editor <code>nano</code>:</p>
+<div class="cmd"><pre><code>nano README.md</code></pre></div>
+<p>Pega este texto con <strong>Ctrl + Shift + V</strong>:</p>
+<div class="cmd"><pre><code># Mi primer repositorio
+
+Aquí guardo lo que voy aprendiendo.</code></pre></div>
+<p>Guarda con <strong>Ctrl + O</strong> y Enter, y sal con <strong>Ctrl + X</strong>. Ahora pregunta a Git qué ve:</p>
+<div class="cmd"><pre><code>git status</code></pre></div>
+<div class="out"><b>Deberías ver esto entre otras líneas</b><pre>Untracked files:
+  (use "git add &lt;file&gt;..." to include in what will be committed)
+	README.md</pre></div>
+<p><code>Untracked</code> significa «sin seguimiento»: Git ve el archivo, pero todavía no lo guarda.</p>
+</section>
+<section id="paso-4">
+<h2>4. Toma la primera foto</h2>
+<p>Guardar en Git tiene dos partes. Primero eliges qué sale en la foto con <code>git add</code>. Después la tomas con <code>git commit</code>.</p>
+<div class="cmd"><pre><code>git add README.md
+git status</code></pre></div>
+<div class="out"><b>El archivo ahora aparece como preparado</b><pre>Changes to be committed:
+	new file:   README.md</pre></div>
+<p>Hasta aquí no hay nada en el historial, solo está preparado. Toma la foto con un mensaje que explique el cambio:</p>
+<div class="cmd"><pre><code>git commit -m "Agrega el README"</code></pre></div>
+<div class="out"><b>Deberías ver algo así</b><pre>[main (root-commit) 70f5661] Agrega el README
+ 1 file changed, 3 insertions(+)</pre></div>
+<p>Ese código, <code>70f5661</code>, identifica tu <strong>commit</strong>. El tuyo será distinto.</p>
+</section>
+<section id="paso-5">
+<h2>5. Crea el repositorio en GitHub</h2>
+<p>Tu commit vive solo en tu computadora. Prepara un lugar vacío en GitHub para recibirlo:</p>
+<ol>
+<li>Abre <a href="https://github.com/new" target="_blank" rel="noopener">github.com/new</a>.</li>
+<li>En <strong>Repository name</strong> escribe <code>mi-primer-repo</code>.</li>
+<li>Elige <strong>Private</strong> si solo lo verás tú, o <strong>Public</strong> si puede verlo cualquiera.</li>
+<li>No agregues README, <code>.gitignore</code> ni licencia. Deja las demás opciones como están.</li>
+<li>Pulsa <strong>Create repository</strong>.</li>
+</ol>
+<p class="note"><strong>El repositorio de GitHub debe quedar vacío.</strong> Tú ya tienes un README. Si GitHub crea otro, los dos historiales empezarán distinto y no podrás subir el tuyo.</p>
+</section>
+<section id="paso-6">
+<h2>6. Conecta y sube</h2>
+<p>Dile a Git dónde está el repositorio de GitHub. Si entraste con GitHub en esta página, tu usuario ya aparece en el comando. Si no, cambia <code>USUARIO</code> por el tuyo:</p>
+<div class="cmd"><pre><code>git remote add origin git@github.com:<span class="usuario">USUARIO</span>/mi-primer-repo.git</code></pre></div>
+<p><code>origin</code> es el apodo de esa dirección. Lee con calma lo que quedó guardado:</p>
+<div class="cmd"><pre><code>git remote -v</code></pre></div>
+<div class="out"><b>Debe aparecer tu usuario en las dos líneas</b><pre>origin	git@github.com:ana/mi-primer-repo.git (fetch)
+origin	git@github.com:ana/mi-primer-repo.git (push)</pre></div>
+<p>Sube tu commit. Si te pide la frase de tu llave, escríbela; no se ve mientras tecleas.</p>
+<div class="cmd"><pre><code>git push -u origin main</code></pre></div>
+<div class="out"><b>Deberías ver esto al final</b><pre> * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.</pre></div>
+<p>Recarga la página del repositorio en GitHub: ahí está tu README. Esta conexión usa la llave de <a href="../llaves-ssh-github/">Crea y configura tus llaves SSH en GitHub</a>.</p>
+</section>
+<section id="paso-7">
+<h2>7. Haz un cambio y vuelve a subir</h2>
+<p>Este es el ciclo que repetirás todos los días. Abre el archivo con <code>nano README.md</code>, baja con la flecha hasta la última línea, pulsa Enter y pega esto:</p>
+<div class="cmd"><pre><code>## Lo que aprendí
+
+- Crear un repositorio</code></pre></div>
+<p>Guarda y sal como en el paso 3: <strong>Ctrl + O</strong>, Enter y <strong>Ctrl + X</strong>. Antes de tomar la foto, lee qué cambió:</p>
+<div class="cmd"><pre><code>git diff</code></pre></div>
+<p>Las líneas que empiezan por <code>+</code> son nuevas y las que empiezan por <code>-</code> desaparecen. Si la pantalla se queda detenida con <code>:</code> o <code>(END)</code>, pulsa <strong>q</strong> para salir.</p>
+<p>Si es lo que querías, prepara, toma la foto y sube:</p>
+<div class="cmd"><pre><code>git add README.md
+git commit -m "Agrega la lista de lo que aprendí"
+git push</code></pre></div>
+<p>Mira tu historial, del commit más nuevo al más viejo:</p>
+<div class="cmd"><pre><code>git log --oneline</code></pre></div>
+<div class="out"><b>Deberías ver tus dos commits</b><pre>f7ed9d8 Agrega la lista de lo que aprendí
+70f5661 Agrega el README</pre></div>
+<p>Un commit se queda en tu computadora hasta que haces <code>git push</code>. Puedes hacer varios sin internet y subirlos juntos después.</p>
+</section>
+<section id="errores">
+<h2>Si algo falla</h2>
+<details><summary>not a git repository, o no es un repositorio git</summary>
+<p>La terminal está en otra carpeta. Entra en la de tu proyecto y repite el comando:</p>
+<div class="cmd"><pre><code>cd ~/mi-primer-repo</code></pre></div></details>
+<details><summary>Author identity unknown, o Identidad del autor desconocido</summary>
+<p>Git no sabe tu nombre ni tu correo. Haz el paso 1 y repite <code>git commit</code>.</p></details>
+<details><summary>src refspec main does not match any, o no concuerda con ninguno</summary>
+<p>Todavía no hay ningún commit que subir, o tu rama no se llama <code>main</code>. Haz el commit del paso 4. Si ya lo hiciste, cambia el nombre de la rama y vuelve a subir:</p>
+<div class="cmd"><pre><code>git branch -M main
+git push -u origin main</code></pre></div></details>
+<details><summary>remote origin already exists, o remoto origin ya existe</summary>
+<p>Ya habías guardado una dirección. Corrígela en lugar de agregarla:</p>
+<div class="cmd"><pre><code>git remote set-url origin git@github.com:<span class="usuario">USUARIO</span>/mi-primer-repo.git</code></pre></div></details>
+<details><summary>Repository not found</summary>
+<p>La dirección no coincide con ningún repositorio al que tengas acceso. Lee <code>git remote -v</code> y compara tu usuario y el nombre con los de GitHub, letra por letra. Para corregirla, usa <code>git remote set-url</code>, como en el error anterior.</p></details>
+<details><summary>Permission denied (publickey)</summary>
+<p>GitHub no reconoció tu llave SSH. Revisa <a href="../llaves-ssh-github/#errores">los errores del manual de llaves SSH</a>.</p></details>
+<details><summary>rejected (fetch first), o rechazado</summary>
+<p><strong>Si es la primera subida</strong>, el repositorio de GitHub no estaba vacío. Si acabas de crearlo y no contiene nada que quieras conservar, bórralo en GitHub, repite el paso 5 sin agregar README y ejecuta <code>git push -u origin main</code>.</p>
+<p><strong>Si ya habías subido antes</strong>, en GitHub hay cambios que tu computadora no tiene, por ejemplo porque editaste un archivo en la web. Tráelos y sube de nuevo:</p>
+<div class="cmd"><pre><code>git pull --rebase
+git push</code></pre></div>
+<p>Si aparece <code>CONFLICT</code>, los dos cambios tocan las mismas líneas. Ejecuta <code>git rebase --abort</code> para volver a como estabas y pide ayuda antes de seguir.</p></details>
+</section>
+<section id="cuidados">
+<h2>Cuida tu repositorio</h2>
+<ul>
+<li>Nunca subas contraseñas ni llaves privadas. Borrar el archivo en otro commit no basta, porque sigue en el historial.</li>
+<li>Si subiste una contraseña por error, cámbiala de inmediato en el servicio donde la usas.</li>
+<li>Haz commits pequeños, con un solo cambio cada uno.</li>
+<li>Escribe mensajes que digan qué cambia: «Corrige el teléfono de contacto» ayuda más que «cambios».</li>
+<li>Lee <code>git status</code> antes de cada commit para saber qué vas a guardar.</li>
+</ul>
+</section>
+<section id="quiz">
+<h2>Quiz de lectura</h2>
+<p>Son diez situaciones cortas. <strong>Lee cada una completa antes de elegir</strong>: a veces la respuesta depende de una sola palabra o de una línea de la terminal.</p>
+<p>No hay límite de tiempo y puedes volver al manual cuando quieras. Se aprueba con ocho aciertos. Si fallas, te diremos qué parte releer.</p>
+<form id="preguntas"></form>
+</section>
+<p>Fuentes: <a href="https://git-scm.com/book/es/v2" target="_blank" rel="noopener">el libro oficial de Git, en español</a>, y la <a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository" target="_blank" rel="noopener">documentación de GitHub</a>, consultada en diciembre de 2026.</p>
+</main>
+</div>
+<div id="aviso-copia" class="skip" role="status"></div>
+<footer><div class="in"><a href="../llaves-ssh-github/">Manual anterior: llaves SSH</a> · <a href="../../#manuales">Todos los manuales</a></div></footer>
+<script>
+{
+  const STORAGE_KEY = 'manual-primer-repositorio-git';
+  const COPIED_MS = 1800;
+  const steps = [...document.querySelectorAll('section[id^="paso-"]')];
+
+  // El almacenamiento puede estar bloqueado; el manual funciona igual, sin recordar el avance.
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } };
+  const save = ids => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); } catch { /* sin almacenamiento */ } };
+
+  const stored = load();
+  const saved = Array.isArray(stored) ? stored : [];
+  for (const step of steps) {
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    label.className = 'done';
+    box.type = 'checkbox';
+    box.id = `listo-${step.id}`;
+    box.checked = saved.includes(step.id);
+    box.addEventListener('change', () => { save(doneIds()); render(); writeStore(PENDING_KEY, true); syncProgress(); });
+    label.append(box, 'Paso listo');
+    step.append(label);
+  }
+
+  const doneIds = () => steps.filter(s => s.querySelector('.done input').checked).map(s => s.id);
+  const render = () => {
+    const ids = doneIds();
+    document.getElementById('avance').value = ids.length;
+    document.getElementById('cuenta').textContent = `${ids.length} de ${steps.length} pasos listos`;
+    for (const step of steps) document.querySelector(`.toc a[href="#${step.id}"]`).classList.toggle('ok', ids.includes(step.id));
+  };
+  render();
+
+  const notice = document.getElementById('aviso-copia');
+  const copy = async (code, button) => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copiado';
+      notice.textContent = 'Comando copiado';
+    } catch {
+      getSelection().selectAllChildren(code);
+      button.textContent = 'Ctrl + C';
+      notice.textContent = 'Comando seleccionado. Pulsa Ctrl + C para copiarlo';
+    }
+    setTimeout(() => { button.textContent = 'Copiar'; notice.textContent = ''; }, COPIED_MS);
+  };
+  for (const [index, block] of document.querySelectorAll('.cmd').entries()) {
+    const button = document.createElement('button');
+    const code = block.querySelector('code');
+    code.id = `comando-${index + 1}`;
+    button.type = 'button';
+    button.textContent = 'Copiar';
+    button.setAttribute('aria-describedby', code.id);
+    button.addEventListener('click', () => copy(code, button));
+    block.append(button);
+  }
+
+  // Solo caracteres seguros: el texto termina dentro de un comando de terminal.
+  const SAFE_EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
+  const emailInput = document.getElementById('correo');
+  const emailNotice = document.getElementById('correo-aviso');
+  const showEmail = () => {
+    const email = emailInput.value.trim();
+    const isSafe = SAFE_EMAIL.test(email);
+    document.getElementById('mail').textContent = isSafe ? email : 'tu_correo@ejemplo.com';
+    emailNotice.textContent = '';
+    return isSafe || !email;
+  };
+  emailInput.addEventListener('input', showEmail);
+  emailInput.addEventListener('change', () => {
+    if (!showEmail()) emailNotice.textContent = 'Revisa el correo: no se puede usar así en el comando.';
+  });
+  showEmail(); // El navegador puede restaurar el campo al recargar.
+
+  // --- Avance y quiz ---------------------------------------------------------
+  const SYNC_DELAY_MS = 1500;
+  const REQUEST_TIMEOUT_MS = 15000;
+  const API = 'https://manuales-aprender.cswni.workers.dev';
+  const MANUAL = 'primer-repositorio-git';
+  const SESSION_KEY = 'sesion'; // compartida por todos los manuales
+  const LOGIN_KEY = 'entrada';
+  const PENDING_KEY = `pendiente-${MANUAL}`; // hay pasos marcados sin enviar
+  const OWNER_KEY = `de-${MANUAL}`; // de quién es el avance guardado en esta computadora
+  const DRAFT_KEY = `borrador-${MANUAL}`;
+  const BEST_KEY = `quiz-${MANUAL}`;
+
+  // Los ids deben coincidir con servicio/quizzes.js, que tiene la clave de respuestas.
+  const QUESTIONS = [{
+    id: 'preparado',
+    read: 'Nora corrige su README y ejecuta git add README.md. En ese momento suena el teléfono, apaga la computadora y se va. No ejecutó nada más.',
+    ask: '¿Su corrección quedó en el historial?',
+    options: { a: 'No. git add solo la dejó preparada; falta git commit.', b: 'Sí. git add guarda el archivo en el historial.', c: 'Sí, pero solo en GitHub.' },
+    review: ['paso-4', 'Paso 4'],
+  }, {
+    id: 'estado',
+    read: 'Antes de hacer un commit, Raúl lee el estado de su proyecto:',
+    code: 'Changes to be committed:\n\tnew file:   README.md\n\nUntracked files:\n\tnotas.txt',
+    ask: 'Si ahora ejecuta git commit, ¿qué entra en la foto?',
+    options: { a: 'README.md y notas.txt.', b: 'Solo notas.txt, porque es el más nuevo.', c: 'Solo README.md.' },
+    review: ['paso-4', 'Paso 4'],
+  }, {
+    id: 'identidad',
+    read: 'Lucía estrena computadora. Al hacer su primer commit, la terminal responde:',
+    code: 'Author identity unknown\n\n*** Please tell me who you are.',
+    ask: '¿Qué le está pidiendo Git?',
+    options: { a: 'Que entre en GitHub con su contraseña.', b: 'Que configure su nombre y su correo.', c: 'Que cree una llave SSH nueva.' },
+    review: ['paso-1', 'Paso 1'],
+  }, {
+    id: 'ubicacion',
+    read: 'Mateo creó su repositorio ayer en la carpeta mi-primer-repo. Hoy abre una terminal nueva y ve esto:',
+    code: 'mateo@mint:~$ git status\nfatal: not a git repository (or any of the parent directories): .git',
+    ask: '¿Qué pasó?',
+    options: { a: 'Su repositorio se borró al cerrar la terminal.', b: 'Está en otra carpeta y debe entrar en mi-primer-repo con cd.', c: 'Debe ejecutar git init ahí mismo.' },
+    review: ['errores', 'Si algo falla'],
+  }, {
+    id: 'vacio',
+    read: 'Irene ya tiene un commit con su README en la computadora. Está creando el repositorio en GitHub y la página le ofrece agregar un README.',
+    ask: '¿Qué le conviene hacer?',
+    options: { a: 'No agregarlo, para que el repositorio de GitHub quede vacío.', b: 'Agregarlo, porque todo proyecto necesita uno.', c: 'Agregarlo y borrar después el de su computadora.' },
+    review: ['paso-5', 'Paso 5'],
+  }, {
+    id: 'remoto',
+    read: 'Óscar, cuyo usuario de GitHub es oscar-dev, intenta subir su proyecto y recibe «Repository not found». Entonces lee su dirección:',
+    code: '$ git remote -v\norigin\tgit@github.com:USUARIO/mi-primer-repo.git (fetch)\norigin\tgit@github.com:USUARIO/mi-primer-repo.git (push)',
+    ask: '¿Cuál es el problema?',
+    options: { a: 'La dirección aparece dos veces y debe borrar una.', b: 'La dirección debería empezar por https://.', c: 'Copió el comando sin cambiar USUARIO por oscar-dev.' },
+    review: ['paso-6', 'Paso 6'],
+  }, {
+    id: 'sinred',
+    read: 'Iván viaja en autobús, sin internet. Hace tres cambios y ejecuta git commit después de cada uno. Los tres terminan sin errores.',
+    ask: '¿Dónde están esos tres commits?',
+    options: { a: 'En su computadora. Llegarán a GitHub cuando haga git push.', b: 'En GitHub, porque los commits terminaron sin errores.', c: 'En ningún lado: sin internet no se puede hacer un commit.' },
+    review: ['paso-7', 'Paso 7'],
+  }, {
+    id: 'diferencia',
+    read: 'Antes de guardar, Paula revisa su cambio con git diff:',
+    code: ' # Panadería Sol\n-Abrimos a las 8:00\n+Abrimos a las 7:00\n Cerramos a las 18:00',
+    ask: '¿Qué cambió en el archivo?',
+    options: { a: 'Agregó una línea y ahora hay dos horarios de apertura.', b: 'La hora de apertura pasó de las 8:00 a las 7:00.', c: 'La hora de apertura pasó de las 7:00 a las 8:00.' },
+    review: ['paso-7', 'Paso 7'],
+  }, {
+    id: 'rechazado',
+    read: 'Ayer Clara corrigió una palabra directamente en la web de GitHub. Hoy hace un commit en su computadora, intenta subirlo y lee:',
+    code: ' ! [rejected]        main -> main (fetch first)',
+    ask: '¿Qué debe hacer?',
+    options: { a: 'Borrar su carpeta y empezar de nuevo.', b: 'Repetir git push hasta que funcione.', c: 'Traer primero el cambio de GitHub con git pull --rebase y después subir.' },
+    review: ['errores', 'Si algo falla'],
+  }, {
+    id: 'secreto',
+    read: 'Hugo subió por error un archivo con la contraseña de su correo a un repositorio público. Al darse cuenta, borró el archivo, hizo otro commit y lo subió.',
+    ask: '¿Está a salvo su contraseña?',
+    options: { a: 'Sí, porque el archivo ya no aparece en GitHub.', b: 'No. Sigue en el historial y debe cambiarla de inmediato.', c: 'Sí, siempre que nadie haya clonado el repositorio.' },
+    review: ['cuidados', 'Cuida tu repositorio'],
+  }];
+
+  const byId = id => document.getElementById(id);
+  const element = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const readStore = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const writeStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sin almacenamiento */ } };
+
+  // Llama al servicio. Una sesión caducada se cierra aquí para que la página ofrezca entrar de nuevo.
+  const request = async (method, path, data) => {
+    const token = session?.token;
+    const response = await fetch(API + path, {
+      method,
+      headers: { ...(data && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
+      body: data && JSON.stringify(data),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    }).catch(() => { throw new Error('No hay conexión con el servicio. Revisa tu internet e inténtalo de nuevo.'); });
+    const body = await response.json().catch(() => ({}));
+    if (response.status === 401 && token && session?.token === token) setSession(null);
+    if (!response.ok) throw new Error(body.error || 'Algo falló al guardar. Inténtalo de nuevo.');
+    return body;
+  };
+
+  const storedSession = readStore(SESSION_KEY);
+  let session = typeof storedSession?.token === 'string' && typeof storedSession.usuario === 'string' ? storedSession : null;
+  const notify = text => { byId('aviso').textContent = text; };
+  const work = extra => ({ manual: MANUAL, pasos: doneIds(), ...extra });
+
+  const renderSession = () => {
+    byId('saludo').replaceChildren(...(session
+      ? ['Conectado como ', element('strong', { textContent: session.usuario }), '.']
+      : signedOutGreeting));
+    const [usuario] = /^[\w-]+$/.exec(session?.usuario ?? '') ?? ['USUARIO'];
+    for (const span of document.querySelectorAll('.usuario')) span.textContent = usuario;
+    byId('entrar').textContent = session ? 'Salir' : 'Entrar con GitHub';
+    submit.textContent = session ? 'Enviar mis respuestas' : 'Entrar con GitHub para enviar';
+  };
+  const setSession = value => {
+    session = value;
+    writeStore(SESSION_KEY, value);
+    renderSession();
+  };
+
+  // La espera junta varios pasos marcados seguidos en una sola solicitud.
+  let queue = Promise.resolve();
+  let syncTimer;
+  let isRestored = false; // hasta leer lo guardado no se envía nada, para no pisarlo
+  const syncProgress = () => {
+    clearTimeout(syncTimer);
+    if (session) syncTimer = setTimeout(sendProgress, SYNC_DELAY_MS);
+  };
+  const pushProgress = async () => {
+    if (!session || !readStore(PENDING_KEY)) return;
+    if (!isRestored) await pullProgress();
+    writeStore(PENDING_KEY, false);
+    try {
+      await request('POST', '/progreso', work());
+    } catch (error) {
+      writeStore(PENDING_KEY, true);
+      throw error;
+    }
+    notify('Avance guardado.');
+  };
+  const sendProgress = () => {
+    queue = queue.then(pushProgress).catch(error => notify(error.message));
+    return queue;
+  };
+
+  const toHex = bytes => [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const startLogin = async target => {
+    const verificador = toHex(crypto.getRandomValues(new Uint8Array(32)));
+    const reto = toHex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verificador)));
+    try {
+      sessionStorage.setItem(LOGIN_KEY, JSON.stringify({ verificador, target }));
+    } catch {
+      notify('Tu navegador bloquea el almacenamiento, que hace falta para entrar.');
+      return;
+    }
+    location.assign(`${API}/entrar?${new URLSearchParams({ manual: MANUAL, reto })}`);
+  };
+
+  // Al volver de GitHub, la dirección trae un código de un solo uso. Se quita enseguida del historial.
+  const finishLogin = async () => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const codigo = params.get('codigo');
+    const outcome = params.get('entrada');
+    if (!codigo && !outcome) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    let pending = null;
+    try {
+      pending = JSON.parse(sessionStorage.getItem(LOGIN_KEY));
+      sessionStorage.removeItem(LOGIN_KEY);
+    } catch { /* sin almacenamiento */ }
+    if (outcome) {
+      notify(outcome === 'cancelada' ? 'No entraste. Puedes leer el manual e intentarlo cuando quieras.' : 'GitHub no respondió como esperábamos. Inténtalo de nuevo.');
+      return;
+    }
+    if (!pending) {
+      notify('No se pudo completar la entrada. Vuelve a pulsar Entrar con GitHub.');
+      return;
+    }
+    try {
+      const { sesion, usuario } = await request('POST', '/sesion', { codigo, verificador: pending.verificador });
+      setSession({ token: sesion, usuario });
+      if (pending.target === 'quiz') submit.scrollIntoView({ block: 'center' });
+    } catch (error) {
+      notify(error.message);
+    }
+  };
+
+  const clearLocal = () => {
+    for (const box of document.querySelectorAll('.done input')) box.checked = false;
+    save([]);
+    render();
+    for (const key of [BEST_KEY, DRAFT_KEY, PENDING_KEY, OWNER_KEY]) writeStore(key, null);
+    quizForm.reset();
+    result.replaceChildren();
+    for (const mark of quizForm.querySelectorAll('.mark')) mark.replaceChildren();
+  };
+
+  // Lo guardado en la cuenta manda. Si aquí hay pasos sin enviar, se suman.
+  const pullProgress = async () => {
+    const { token } = session;
+    const { usuario, pasos, mejor } = await request('GET', `/progreso?manual=${MANUAL}`);
+    if (session?.token !== token) throw new Error('La sesión cambió. Vuelve a intentarlo.');
+    const owner = readStore(OWNER_KEY);
+    if (owner && owner !== usuario) clearLocal();
+    writeStore(OWNER_KEY, usuario);
+    const isPending = readStore(PENDING_KEY);
+    for (const step of steps) {
+      const box = byId(`listo-${step.id}`);
+      box.checked = pasos.includes(step.id) || (isPending === true && box.checked);
+    }
+    save(doneIds());
+    render();
+    setSession({ token, usuario });
+    if (Number.isInteger(mejor)) showBest(mejor);
+    isRestored = true;
+  };
+  const restoreProgress = () => {
+    if (!session) return;
+    queue = queue.then(pullProgress).then(() => notify('Tu avance está al día.')).then(pushProgress)
+      .catch(error => notify(error.message));
+  };
+
+  // Deja la computadora limpia para la siguiente persona.
+  const signOut = async () => {
+    clearTimeout(syncTimer);
+    await queue;
+    let message = 'Saliste. Tu avance sigue guardado en tu cuenta.';
+    try {
+      await pushProgress();
+      await request('POST', '/salir', {});
+    } catch (error) {
+      if (session && !confirm(`${error.message}\n\nSi sales ahora, puede perderse lo último que marcaste. ¿Salir de todos modos?`)) return;
+      message = 'Saliste.';
+    }
+    clearLocal();
+    isRestored = false;
+    setSession(null);
+    notify(message);
+  };
+
+  const shuffle = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+  const quizForm = byId('preguntas');
+  for (const [index, question] of QUESTIONS.entries()) {
+    const options = shuffle(Object.entries(question.options)).map(([value, text]) => element('label', { className: 'opt' },
+      element('input', { type: 'radio', name: question.id, value, required: true }), element('span', { textContent: text })));
+    const fieldset = element('fieldset', { id: `pregunta-${question.id}` },
+      element('legend', { textContent: `Situación ${index + 1}` }),
+      element('p', { className: 'read', textContent: question.read }),
+      ...(question.code ? [element('pre', { textContent: question.code, tabIndex: 0 })] : []),
+      element('p', { className: 'ask', textContent: question.ask }),
+      ...options,
+      element('div', { className: 'mark', id: `correccion-${question.id}` }));
+    fieldset.setAttribute('aria-describedby', `correccion-${question.id}`);
+    quizForm.append(fieldset);
+  }
+  const submit = element('button', { className: 'go', textContent: 'Enviar mis respuestas' });
+  const result = element('div', { id: 'resultado', tabIndex: -1 });
+  result.setAttribute('role', 'status');
+  quizForm.append(element('p', { textContent: 'Al enviar, tu usuario de GitHub y tu resultado se publican en el canal de Slack del curso.' }), submit, result);
+
+  const showBest = best => {
+    writeStore(BEST_KEY, best);
+    if (!result.querySelector('.score')) result.replaceChildren(element('p', { textContent: `Tu mejor resultado hasta ahora: ${best} de ${QUESTIONS.length}.` }));
+  };
+  const storedBest = readStore(BEST_KEY);
+  if (Number.isInteger(storedBest)) showBest(storedBest);
+
+  // El borrador conserva las respuestas mientras la persona entra con GitHub.
+  const answers = () => Object.fromEntries(new FormData(quizForm));
+  const draft = readStore(DRAFT_KEY) ?? {};
+  for (const input of quizForm.querySelectorAll('input')) input.checked = draft[input.name] === input.value;
+
+  const showMarks = wrongIds => {
+    for (const { id, review: [anchor, label] } of QUESTIONS) {
+      const mark = quizForm.querySelector(`#pregunta-${id} .mark`);
+      mark.replaceChildren(...(wrongIds.includes(id)
+        ? ['Todavía no. Vuelve a leer: ', element('a', { href: `#${anchor}`, textContent: label })]
+        : ['Correcto ✓']));
+    }
+  };
+  const clearMark = event => { event.target.closest('fieldset')?.querySelector('.mark').replaceChildren(); };
+  quizForm.addEventListener('change', event => { clearMark(event); writeStore(DRAFT_KEY, answers()); });
+
+  const showResult = data => {
+    showMarks(data.fallos);
+    result.replaceChildren(
+      element('p', { className: 'score', textContent: `${data.aciertos} de ${data.total}` }),
+      element('p', { textContent: data.aprobado
+        ? 'Aprobaste. Leíste con atención y ya puedes guardar tus proyectos con Git.'
+        : 'Aún no llegas a ocho. Relee las partes señaladas arriba, cambia esas respuestas y envía de nuevo.' }),
+      element('p', { textContent: `${data.enviado ? 'Tu resultado se guardó y se envió a Slack.' : 'Tu resultado se guardó, pero no se pudo enviar a Slack.'} Mejor resultado: ${data.mejor} de ${data.total}.` }));
+    result.focus();
+  };
+
+  quizForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!session) {
+      startLogin('quiz');
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    try {
+      clearTimeout(syncTimer);
+      await queue;
+      if (!isRestored) await pullProgress();
+      const data = await request('POST', '/resultados', work({ respuestas: answers() }));
+      writeStore(BEST_KEY, data.mejor);
+      writeStore(PENDING_KEY, false);
+      showResult(data);
+    } catch (error) {
+      result.replaceChildren(element('p', { className: 'note', textContent: error.message }));
+      result.focus();
+    } finally {
+      submit.disabled = false;
+      renderSession();
+    }
+  });
+
+  const signedOutGreeting = [...byId('saludo').childNodes];
+  byId('entrar').addEventListener('click', () => (session ? signOut() : startLogin('inicio')));
+  renderSession();
+  // Si alguien entra o sale en otra pestaña, esta se pone al día.
+  addEventListener('storage', event => { if (event.key === SESSION_KEY) location.reload(); });
+  finishLogin().then(restoreProgress);
+}
+</script>
+</body>
+</html>

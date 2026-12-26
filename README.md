@@ -9,6 +9,7 @@ Manuales paso a paso, en español, para aprender a programar haciendo tareas rea
 | Manual | Sistema |
 | --- | --- |
 | [Crea y configura tus llaves SSH en GitHub](https://cswni.github.io/training-programming/manuales/llaves-ssh-github/) | Linux Mint |
+| [Crea tu primer repositorio Git y súbelo a GitHub](https://cswni.github.io/training-programming/manuales/primer-repositorio-git/) | Linux Mint |
 
 ## Agregar un manual
 

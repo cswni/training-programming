@@ -16,4 +16,20 @@ export const QUIZZES = {
       perdida: { correcta: 'a', releer: 'Cuida tu llave' },
     },
   },
+  'primer-repositorio-git': {
+    titulo: 'Crea tu primer repositorio Git y súbelo a GitHub',
+    pasos: 7,
+    preguntas: {
+      preparado: { correcta: 'a', releer: 'Paso 4' },
+      estado: { correcta: 'c', releer: 'Paso 4' },
+      identidad: { correcta: 'b', releer: 'Paso 1' },
+      ubicacion: { correcta: 'b', releer: 'Si algo falla' },
+      vacio: { correcta: 'a', releer: 'Paso 5' },
+      remoto: { correcta: 'c', releer: 'Paso 6' },
+      sinred: { correcta: 'a', releer: 'Paso 7' },
+      diferencia: { correcta: 'b', releer: 'Paso 7' },
+      rechazado: { correcta: 'c', releer: 'Si algo falla' },
+      secreto: { correcta: 'b', releer: 'Cuida tu repositorio' },
+    },
+  },
 };

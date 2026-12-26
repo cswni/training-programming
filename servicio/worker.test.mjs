@@ -212,8 +212,15 @@ test('un error de la base de datos no filtra detalles', async () => {
   assert.ok(!body.error.includes('interno'));
 });
 
-test('las preguntas del manual coinciden con la clave de respuestas', () => {
-  const html = readFileSync(new URL(`../manuales/${MANUAL}/index.html`, import.meta.url), 'utf8');
-  const ids = [...html.matchAll(/^    id: '(\w+)'/gm)].map(match => match[1]);
-  assert.deepEqual(ids, Object.keys(QUIZZES[MANUAL].preguntas));
-});
+for (const [manual, quiz] of Object.entries(QUIZZES)) {
+  test(`el manual ${manual} coincide con su clave de respuestas`, () => {
+    const html = readFileSync(new URL(`../manuales/${manual}/index.html`, import.meta.url), 'utf8');
+    const questions = [...html.matchAll(/^    id: '(\w+)'[^]*?review: \['([\w-]+)', '([^']+)'\]/gm)];
+    assert.deepEqual(questions.map(([, id, , label]) => [id, label]), Object.entries(quiz.preguntas).map(([id, q]) => [id, q.releer]));
+    for (const [, , anchor] of questions) assert.ok(html.includes(`<section id="${anchor}">`), anchor);
+    assert.equal([...html.matchAll(/<section id="paso-/g)].length, quiz.pasos);
+    assert.ok(html.includes(`const MANUAL = '${manual}';`));
+    assert.ok(html.includes(`const STORAGE_KEY = 'manual-${manual}';`));
+    assert.ok(html.includes(`<h1>${quiz.titulo}</h1>`));
+  });
+}
