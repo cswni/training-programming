@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Una portátil, un teléfono, un servidor y un navegador">
+<use href="#servidor" x="28" y="40" width="120" height="120"/><use href="#navegador" x="160" y="30" width="200" height="160"/><path d="M180 100h70M180 122h110" stroke="#9dbcac" stroke-width="10"/><use href="#laptop" x="60" y="140" width="210" height="168"/><use href="#telefono" x="290" y="130" width="84" height="140"/>
+</svg>

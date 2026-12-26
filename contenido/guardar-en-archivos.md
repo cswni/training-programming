@@ -3,7 +3,7 @@ titulo: Guarda los datos de tu programa en un archivo
 corto: Guardar en archivos
 descripcion: Cómo leer y escribir archivos JSON en Python para que tu programa de tareas recuerde los datos al cerrarse, paso a paso.
 tarjeta: Haz que tu lista de tareas siga ahí cuando cierras el programa.
-necesita: el programa de tareas del manual anterior
+necesita: el programa de tareas de «Listas y funciones»
 aprobado: Aprobaste. Leíste con atención y tus programas ya tienen memoria.
 fuentes: Fuente: [tutorial oficial de Python sobre archivos y JSON, en español](https://docs.python.org/es/3/tutorial/inputoutput.html#reading-and-writing-files), consultado en diciembre de 2026.
 ---

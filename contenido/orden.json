@@ -47,6 +47,54 @@
     ]
   },
   {
+    "titulo": "Fundamentos de computación",
+    "mundo": "Cuevas del Binario",
+    "articulo": "las",
+    "descripcion": "Lo que pasa por dentro: números, decisiones, procesadores y algoritmos.",
+    "color": "lila",
+    "manuales": [
+      "arbol-de-carpetas",
+      "tipos-de-aplicaciones",
+      "sistemas-numericos",
+      "logica-booleana",
+      "procesadores",
+      "algoritmos-y-pseudocodigo"
+    ],
+    "escena": "cuevas",
+    "reliquia": {
+      "nombre": "Cristal binario",
+      "dibujo": "r-cristal"
+    },
+    "camino": [
+      "92 56 74 27",
+      "78 76 26 38",
+      "63 57 74 49",
+      "48 78 26 60",
+      "34 57 74 71",
+      "20 78 26 82",
+      "7 64 70 94"
+    ],
+    "cosas": [
+      "estalactita 58 15 230 -",
+      "estalactita 78 12 180 -",
+      "estalactita 94 17 210 88 9 130",
+      "murcielago 48 24 70 62 17 50",
+      "murcielago 70 26 54 -",
+      "cristal 7 46 120 14 22 74",
+      "bits 25 45 170 -",
+      "antorcha 38 43 42 -",
+      "chip 56 44 180 48 22 120",
+      "cristal 76 44 96 -",
+      "vagoneta 90 46 140 88 23 84",
+      "cristal 34 97 110 90 40 66",
+      "bits 63 96 130 92 62 84",
+      "cristal 94 98 130 6 53 60",
+      "antorcha 5 97 46 8 72 34",
+      "vagoneta 78 99 120 -",
+      "cristal 9 98 90 92 84 64"
+    ]
+  },
+  {
     "titulo": "Programar con Python",
     "mundo": "Selva Pitón",
     "articulo": "la",
@@ -54,9 +102,12 @@
     "color": "coral",
     "manuales": [
       "primer-programa-python",
+      "estilos-de-nombres",
       "decisiones-y-bucles",
       "listas-y-funciones",
-      "guardar-en-archivos"
+      "buenos-nombres",
+      "guardar-en-archivos",
+      "bases-de-datos"
     ],
     "escena": "selva",
     "reliquia": {
@@ -64,25 +115,28 @@
       "dibujo": "r-escama"
     },
     "camino": [
-      "86 60 74 34",
-      "64 78 26 49",
-      "42 58 72 64",
-      "22 77 28 79",
-      "6 58 70 94"
+      "6 56 74 24",
+      "18 77 26 34",
+      "31 57 74 44",
+      "44 78 26 54",
+      "57 57 74 64",
+      "70 78 26 74",
+      "83 57 74 84",
+      "95 73 28 95"
     ],
     "cosas": [
-      "palmera 96 48 130 95 25 74",
-      "templo 72 44 200 22 29 88",
+      "palmera 96 47 120 94 21 70",
+      "templo 72 44 200 22 21 88",
       "palmera 52 46 118 -",
-      "piton 27 45 300 29 37 128",
-      "palmera 4 45 88 5 63 62",
-      "helecho 97 98 150 95 53 70",
-      "helecho 52 98 130 6 65 66",
-      "hongo 75 66 52 90 74 38",
-      "helecho 33 92 110 94 86 70",
-      "hongo 32 72 44 50 57 32",
-      "palmera 10 99 150 5 98 80",
-      "helecho 78 97 110 -"
+      "piton 27 45 300 28 28 118",
+      "palmera 4 45 88 5 46 58",
+      "helecho 96 99 130 96 35 64",
+      "helecho 57 98 130 6 66 60",
+      "hongo 37 93 46 92 75 36",
+      "helecho 31 98 110 50 88 64",
+      "hongo 64 95 40 50 60 30",
+      "palmera 6 99 130 4 88 66",
+      "helecho 83 98 110 -"
     ]
   },
   {
@@ -103,23 +157,69 @@
       "dibujo": "r-brujula"
     },
     "camino": [
-      "13 60 26 34",
-      "36 78 74 49",
-      "60 58 28 64",
-      "80 76 72 79",
-      "94 57 30 94"
+      "87 60 26 34",
+      "64 78 74 49",
+      "40 58 28 64",
+      "20 76 72 79",
+      "6 57 30 94"
     ],
     "cosas": [
-      "faro 44 48 96 88 29 58",
-      "barco 58 48 110 55 29 60",
-      "olas 5 82 110 8 46 60",
-      "ballena 57 95 150 48 58 90",
-      "olas 24 96 120 88 60 60",
-      "olas 72 50 100 6 76 60",
-      "barco 74 44 60 -",
-      "olas 90 95 110 92 91 60",
-      "olas 45 62 90 50 73 60",
-      "barco 12 96 104 94 71 56"
+      "faro 56 48 96 88 29 58",
+      "barco 42 48 110 55 29 60",
+      "olas 95 82 110 8 46 60",
+      "ballena 43 95 150 48 58 90",
+      "olas 76 96 120 88 60 60",
+      "olas 28 50 100 6 76 60",
+      "barco 26 44 60 -",
+      "olas 10 95 110 92 91 60",
+      "olas 55 62 90 50 73 60",
+      "barco 88 96 104 94 71 56"
+    ]
+  },
+  {
+    "titulo": "Inteligencia artificial",
+    "mundo": "Observatorio de la IA",
+    "articulo": "el",
+    "descripcion": "Modelos, tokens, prompts, agentes y MCP, explicados desde cero.",
+    "color": "rosa",
+    "manuales": [
+      "que-es-un-llm",
+      "tokens-y-contexto",
+      "prompts",
+      "embeddings-y-rag",
+      "agentes",
+      "mcp"
+    ],
+    "escena": "observatorio",
+    "reliquia": {
+      "nombre": "Lente de la claridad",
+      "dibujo": "r-lente"
+    },
+    "camino": [
+      "8 56 24 27",
+      "22 76 74 38",
+      "37 57 26 49",
+      "52 78 74 60",
+      "66 57 26 71",
+      "80 78 74 82",
+      "93 62 30 94"
+    ],
+    "cosas": [
+      "planeta 52 19 120 -",
+      "satelite 70 24 100 60 16 70",
+      "cupula 50 45 220 74 23 128",
+      "parabolica 72 44 100 -",
+      "duna 8 47 200 -",
+      "robot 30 45 72 -",
+      "cupula 90 45 150 -",
+      "parabolica 17 44 70 20 21 54",
+      "robot 8 98 96 8 40 56",
+      "duna 38 98 220 -",
+      "parabolica 67 97 90 92 52 60",
+      "robot 94 99 100 90 73 58",
+      "duna 58 99 150 50 88 120",
+      "robot 37 95 60 -",
+      "parabolica 24 99 60 6 84 50"
     ]
   },
   {

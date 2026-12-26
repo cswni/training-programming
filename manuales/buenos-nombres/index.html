@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buenos nombres</title>
+<meta name="description" content="Consejos para nombrar variables, funciones y archivos de forma que se entiendan solos, con ejemplos de antes y después.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2b23'/%3E%3Cpath d='M8 10l6 6-6 6M17 22h8' fill='none' stroke='%23ffc629' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1d18);--ink:light-dark(#0c2b23,#e6f5ec);--soft:light-dark(#40594f,#a9c4b7);
+--field:light-dark(#93dfb4,#14483a);--line:light-dark(#0c2b2326,#e6f5ec2b);--tint:light-dark(#e9f7ef,#12332a);
+--warn:light-dark(#ffe9a8,#4a3a08);--key:#ffc629;--dark:#0c2b23;--focus:light-dark(#b3261e,#ffc629)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.8vw,54px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px}
+p,ul,ol{margin:0;max-width:66ch}li+li{margin-top:6px}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:10px;z-index:9}
+.top{position:relative;isolation:isolate;overflow:clip;background:var(--cielo);padding-bottom:150px}
+.valle{--cielo:light-dark(#c3e9f3,#12263f);--lejos:light-dark(#8fcfa6,#1d4a43);--suelo:light-dark(#6cc08b,#1f5a45)}.selva{--cielo:light-dark(#ffdcae,#2a1c38);--lejos:light-dark(#5aa877,#1c4238);--suelo:light-dark(#2f7d55,#163c30)}
+.islas{--cielo:light-dark(#d3f1f0,#0e2440);--lejos:light-dark(#8fd0d6,#17405c);--suelo:light-dark(#3fa7b8,#12506a)}.nubes{--cielo:light-dark(#abcbf6,#1a1a44);--lejos:light-dark(#c9dcfa,#2a2a63);--suelo:light-dark(#dbe8fd,#34357a)}
+.cuevas{--cielo:light-dark(#dcd3ee,#1c1730);--lejos:light-dark(#b8a9d6,#2d2549);--suelo:light-dark(#9886bd,#3a3060)}.observatorio{--cielo:light-dark(#ffd9d0,#1d1238);--lejos:light-dark(#e9a9bd,#4a2a5e);--suelo:light-dark(#f0bf9c,#5b3a63)}
+.paisaje{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:130px}
+[hidden]{display:none!important}
+.logros{list-style:none;padding:0;margin:14px 0 22px;font-size:16px}.logros li{display:flex;gap:9px;align-items:center;margin:0;padding-block:3px}.logros svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:1.800;stroke-linejoin:round}.logros .ok svg{fill:#ffc629;stroke:light-dark(#8f6500,#ffc629)}
+.cerrado :is(.toc,main>section,.fuentes){display:none!important}.cerrado .body{grid-template-columns:minmax(0,1fr)}
+#puerta{background:var(--tint);border-radius:14px;padding:clamp(22px,4vw,44px);margin-bottom:28px}#puerta>*+*{margin-top:14px}#puerta svg{width:52px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.enlace{display:inline-block;text-decoration:none}
+header .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:12px}
+header a{padding-block:10px}.brand{font-weight:700;font-size:20px;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-top:20px}
+.hero p{font-size:19px;margin-top:18px}
+.hero svg{display:block;width:100%;height:auto}
+.body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:48px 72px}
+.toc{position:sticky;top:24px;align-self:start}
+.toc ol{list-style:none;padding:0;margin-top:10px}
+.toc li+li{margin:0}.toc a{display:block;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{text-decoration:underline}.toc a.ok::after{content:" ✓";font-weight:700}
+progress{width:100%;height:10px;accent-color:light-dark(#1c7a4f,#ffc629)}
+main>section{padding-bottom:52px}main>section>*+*{margin-top:16px}
+.cmd{position:relative;max-width:760px;background:var(--dark);color:#e6f5ec;border-radius:8px;display:flex;align-items:stretch}
+pre{margin:0;overflow-x:auto;font:16px/1.55 ui-monospace,"DejaVu Sans Mono",Consolas,monospace}
+.cmd pre{flex:1;padding:16px}
+.cmd button{flex:none;min-width:88px;min-height:44px;border:0;border-left:1px solid #e6f5ec33;background:none;color:var(--key);font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;border-radius:0 8px 8px 0}
+.cmd button:hover{background:#ffffff14}
+.out{max-width:760px;border:1px solid var(--line);border-radius:8px;padding:12px 16px 14px}
+.out b{display:block;font-size:15px;color:var(--soft)}.out pre{font-size:15px}
+code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}
+:is(p,li,summary) code{background:var(--tint);padding:1px 5px;border-radius:4px}
+.note{background:var(--warn);padding:16px 18px;border-radius:8px;max-width:760px}
+.mail{background:var(--tint);padding:18px;border-radius:8px;max-width:760px}
+.mail label{font-weight:700;display:block}
+.mail input{display:block;width:100%;max-width:420px;min-height:46px;margin-block:8px;padding:8px 12px;font:16px "Atkinson Hyperlegible",system-ui,sans-serif;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
+.mail small{font-size:15px;color:var(--soft)}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:light-dark(#1c7a4f,#ffc629)}
+.captura{margin:0;max-width:940px}.marco{overflow-x:auto;padding:29px;background:var(--tint);border-radius:12px}.lienzo{position:relative;min-width:600px}.lienzo.corto{min-width:420px}
+.lienzo img{display:block;width:100%;height:auto;border-radius:6px;outline:1px solid var(--line)}
+.senal{position:absolute;outline:3px solid #d0321f;border-radius:5px}.senal b,.captura li::before{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#c22e1c;color:#fff;font:700 15px/1 "Atkinson Hyperlegible",system-ui,sans-serif}
+.senal b{position:absolute;box-shadow:0 0 0 2px #fff}.senal:is(.izquierda,.derecha) b{top:50%;translate:0 -50%}.senal:is(.arriba,.abajo) b{left:50%;translate:-50%}
+.izquierda b{right:calc(100% + 5px)}.derecha b{left:calc(100% + 5px)}.arriba b{bottom:calc(100% + 5px)}.abajo b{top:calc(100% + 5px)}
+.captura ol{list-style:none;padding:0;margin:14px 0 10px;counter-reset:senal}.captura li{position:relative;padding-left:37px;counter-increment:senal}.captura li::before{content:counter(senal);position:absolute;left:0;top:1px}.captura li+li{margin-top:8px}
+.tabla{overflow-x:auto;max-width:760px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;border-bottom-width:2px}td code{background:var(--tint);padding:1px 5px;border-radius:4px;white-space:nowrap}
+details{max-width:760px;border-bottom:1px solid var(--line)}
+summary{padding:14px 0;font-weight:700;cursor:pointer}
+details>*:not(summary){margin-bottom:14px}
+#cuenta-github{margin-bottom:52px}#cuenta-github>*+*{margin-top:14px}#cuenta-github small{display:block}#aviso:empty{display:none}
+.go{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:light-dark(#0c2b23,#ffc629);color:light-dark(#fff,#0c2b23);font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.go:hover{filter:brightness(1.15)}.go:disabled{opacity:.6;cursor:wait}
+#repaso{background:var(--tint);border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:52px}
+#quiz{background:var(--tint);border-radius:14px;padding:clamp(20px,4vw,44px);margin-bottom:52px}
+#preguntas>*+.go,#resultado>*+*{margin-top:14px}#resultado{margin-top:26px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:14px;font:700 21px/1.2 "Familjen Grotesk",system-ui,sans-serif}
+legend~*{clear:both}
+.read{font-size:19px;line-height:1.65;max-width:62ch;margin-bottom:12px}
+fieldset pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);color:#e6f5ec;border-radius:8px;padding:14px 16px;margin-bottom:14px;max-width:760px}
+.ask{font-weight:700;margin-bottom:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:8px;cursor:pointer;max-width:66ch}
+.opt:hover,.opt:has(:checked){background:var(--bg)}.opt input{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:light-dark(#1c7a4f,#ffc629)}
+.mark{margin-top:8px;font-weight:700}.mark:not(:empty){background:var(--bg);padding:12px 14px;border-radius:8px;max-width:760px}
+.score{font:700 clamp(32px,4vw,46px)/1.1 "Familjen Grotesk",system-ui,sans-serif}
+footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
+@media(max-width:860px){.hero,.body{grid-template-columns:minmax(0,1fr)}.toc{position:static}.body{padding-top:32px}}
+@media(max-width:480px){.cmd{display:block}.cmd button{width:100%;border-left:0;border-top:1px solid #e6f5ec33;border-radius:0 0 8px 8px}}
+</style>
+<link rel="stylesheet" href="../../interactivos/interactivos.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="top selva">
+<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#mundo-3">Selva Pitón, nivel 18</a></div></header>
+<svg class="paisaje" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C120 20 240 10 360 60s240 40 360-14 240-46 360 4 240 40 360-10v110H0z" fill="var(--lejos)"/><path d="M0 116c200-30 380-24 560-6s420 14 880-10v60H0z" fill="var(--suelo)"/></svg>
+<div class="in hero">
+<div>
+<h1>Pon buenos nombres a tus variables y archivos</h1>
+<p>Al terminar, tus nombres dirán qué guardan y qué hacen, sin necesidad de explicarlos.</p>
+<p>La idea: el código se escribe una vez y se <strong>lee muchas</strong>. Un buen nombre le ahorra trabajo a quien lo lee. Casi siempre, esa persona serás tú dentro de un mes.</p>
+</div>
+<svg viewBox="0 0 400 300" role="img" aria-label="Una caja con la etiqueta x tachada y otra con un nombre claro">
+<path d="M30 130h140v130H30z" fill="#d99a00"/><path d="M30 130l24-34h140l-24 34z" fill="#ffc629"/><path d="M170 130l24-34v130l-24 34z" fill="#a87600"/><rect x="58" y="168" width="84" height="50" rx="6" fill="#f4f8f5"/><text x="100" y="205" font-family="ui-monospace,DejaVu Sans Mono,Consolas,monospace" font-size="34" font-weight="700" text-anchor="middle" fill="#0c2b23">x</text><path d="M66 214l68-42" stroke="#e8472b" stroke-width="9"/><path d="M214 130h150v130H214z" fill="#4fb585"/><path d="M214 130l24-34h140l-14 34z" fill="#93dfb4"/><rect x="224" y="168" width="130" height="50" rx="6" fill="#f4f8f5"/><text x="289" y="201" font-family="ui-monospace,DejaVu Sans Mono,Consolas,monospace" font-size="24" font-weight="700" text-anchor="middle" fill="#0c2b23">edades</text>
+</svg>
+</div></div>
+<div class="in body">
+<nav class="toc" aria-label="Pasos del manual">
+<label for="avance"><strong id="cuenta">0 de 6 pasos listos</strong></label>
+<progress id="avance" max="6" value="0"></progress>
+<ul class="logros" aria-label="Estrellas de este nivel">
+<li id="logro-pasos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Todos los pasos listos<span class="oculto"></span></span></li>
+<li id="logro-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Quiz aprobado<span class="oculto"></span></span></li>
+<li id="logro-perfecto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Quiz sin errores<span class="oculto"></span></span></li>
+</ul>
+<ol>
+<li><a href="#repaso">Repaso</a></li>
+<li><a href="#paso-1">1. Antes y después</a></li>
+<li><a href="#paso-2">2. Variables</a></li>
+<li><a href="#paso-3">3. Funciones</a></li>
+<li><a href="#paso-4">4. Elige el mejor</a></li>
+<li><a href="#paso-5">5. Archivos</a></li>
+<li><a href="#paso-6">6. Práctica</a></li>
+<li><a href="#cuidados">Dudas comunes</a></li>
+<li><a href="#quiz">Quiz de lectura</a></li>
+</ol>
+</nav>
+<main id="contenido">
+<div id="puerta" hidden>
+<svg viewBox="0 0 80 100" aria-hidden="true"><path d="M20 48V32a20 20 0 0 1 40 0v16" fill="none" stroke="currentColor" stroke-width="10"/><rect x="8" y="44" width="64" height="50" rx="9" fill="#ffc629"/><circle cx="40" cy="64" r="7" fill="#0c2b23"/><path d="M37 66h6l3 16H34z" fill="#0c2b23"/></svg>
+<h2>Este nivel está cerrado</h2><p id="puerta-texto"></p>
+<p><a id="puerta-enlace" class="go enlace" href="../../#manuales">Ver el mapa</a></p>
+</div>
+<div id="cuenta-github" class="mail">
+<p id="saludo"><strong>Entra con GitHub para guardar tu avance y hacer el quiz.</strong> ¿Aún no tienes cuenta? <a href="https://github.com/signup" target="_blank" rel="noopener">Créala gratis</a>.</p>
+<button id="entrar" type="button" class="go">Entrar con GitHub</button>
+<p id="aviso" role="status"></p>
+<small>Solo leemos tu perfil público. Se guardan tu usuario, los pasos que marcas y tus respuestas. El resultado del quiz se publica en el canal de Slack del curso, donde lo ven los demás.</small>
+</div>
+<section id="repaso">
+<h2>Repaso</h2>
+<ul>
+<li>Una función agrupa pasos y les da un nombre. Está en <a href="../listas-y-funciones/">Listas y funciones</a>.</li>
+<li>Cada lenguaje tiene su estilo para unir palabras. Está en <a href="../estilos-de-nombres/#paso-3">Estilos de nombres</a>.</li>
+</ul>
+</section>
+<section id="paso-1">
+<h2>1. El mismo programa, dos veces</h2>
+<p>Lee este código e intenta decir qué hace:</p>
+<div class="out"><b>Antes</b><pre>def f(a, b):
+    c = 0
+    for x in a:
+        if x &gt; b:
+            c = c + x
+    return c</pre></div>
+<p>Ahora este:</p>
+<div class="out"><b>Después</b><pre>def sumar_gastos_grandes(gastos, limite):
+    total = 0
+    for gasto in gastos:
+        if gasto &gt; limite:
+            total = total + gasto
+    return total</pre></div>
+<p>Los dos hacen exactamente lo mismo. Solo cambiaron los nombres.</p>
+</section>
+<section id="paso-2">
+<h2>2. Seis consejos para variables</h2>
+<ol>
+<li><strong>Di qué es, no de qué tipo es.</strong> <code>edades</code> mejor que <code>lista1</code>.</li>
+<li><strong>Incluye la unidad.</strong> <code>espera_segundos</code> mejor que <code>espera</code>. ¿Eran segundos o minutos?</li>
+<li><strong>Plural para varias cosas.</strong> <code>tarea</code> es una; <code>tareas</code> son muchas. Así, <code>for tarea in tareas</code> se lee solo.</li>
+<li><strong>Pregunta para verdadero o falso.</strong> <code>esta_pagado</code>, <code>tiene_permiso</code>, <code>es_mayor</code>.</li>
+<li><strong>Evita abreviar.</strong> <code>cantidad</code> mejor que <code>cnt</code>. Las que todo el mundo conoce, como <code>id</code> o <code>url</code>, están bien.</li>
+<li><strong>Largo según su vida.</strong> Una variable que vive en dos líneas puede ser corta. Una que se usa en todo el archivo necesita un nombre completo.</li>
+</ol>
+</section>
+<section id="paso-3">
+<h2>3. Las funciones hacen, así que usan verbos</h2>
+<p>Una función realiza una acción. Empieza por un verbo:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table><thead><tr><th>Menos claro</th><th>Más claro</th></tr></thead><tbody><tr><td><code>usuario()</code></td><td><code>buscar_usuario()</code></td></tr>
+<tr><td><code>datos()</code></td><td><code>guardar_tareas()</code></td></tr>
+<tr><td><code>verificacion()</code></td><td><code>es_correo_valido()</code></td></tr>
+<tr><td><code>procesar()</code></td><td><code>calcular_total()</code></td></tr></tbody></table></div>
+<p>Si solo se te ocurre <code>guardar_y_enviar_y_borrar</code>, el problema no es el nombre: la función hace demasiadas cosas. Divídela.</p>
+<p>Usa la misma palabra para la misma idea. Si en un sitio es <code>borrar</code>, que no sea <code>eliminar</code> en otro y <code>quitar</code> en un tercero.</p>
+</section>
+<section id="paso-4">
+<h2>4. Elige el mejor</h2>
+<div class="juego" data-juego="clasifica"><h3>¿Es un buen nombre?</h3><p>Esta parte necesita JavaScript.</p><script type="application/json">{"opciones":["Buen nombre","Se puede mejorar"],"filas":[["datos2","Se puede mejorar","No dice qué datos son ni por qué hay un 2."],["precio_con_descuento","Buen nombre","Se sabe qué es y en qué se diferencia de precio."],["tiempo","Se puede mejorar","¿Segundos, minutos o una hora del día? Mejor duracion_minutos."],["esta_conectado","Buen nombre","Se lee como una pregunta de sí o no."],["listaDeTareasDelUsuarioQueEstanPendientes","Se puede mejorar","Dice demasiado. Basta con tareas_pendientes."],["temp","Se puede mejorar","¿Temporal o temperatura? Escrito completo no hay duda."],["enviar_factura","Buen nombre","Es una función: tiene un verbo y dice sobre qué actúa."],["no_esta_inactivo","Se puede mejorar","Dos negaciones juntas confunden. Mejor esta_activo."]]}</script></div>
+</section>
+<section id="paso-5">
+<h2>5. Nombres de archivos</h2>
+<ul>
+<li><strong>Sin espacios ni acentos.</strong> <code>informe-ventas.pdf</code> no da problemas en la terminal.</li>
+<li><strong>Fechas en orden año, mes y día.</strong> Así se ordenan solas:</li>
+</ul>
+<div class="out"><b>Orden alfabético y de fechas a la vez</b><pre>2026-01-15-acta.md
+2026-02-03-acta.md
+2026-11-20-acta.md</pre></div>
+<ul>
+<li><strong>Números con ceros delante</strong> si van en serie: <code>01</code>, <code>02</code>… <code>10</code>. Sin el cero, el 10 aparece antes que el 2.</li>
+<li><strong>No guardes versiones en el nombre.</strong> <code>trabajo_final_final_ahora_si.docx</code> es una mala copia de lo que Git hace bien.</li>
+</ul>
+</section>
+<section id="paso-6">
+<h2>6. Mejora un programa tuyo</h2>
+<p>Abre <code>tareas.py</code> y léelo como si fuera de otra persona:</p>
+<div class="cmd"><pre><code>cd ~/programas
+code tareas.py</code></pre></div>
+<ol>
+<li>Busca tres nombres que obliguen a pensar.</li>
+<li>Cámbialos en todos los sitios donde aparecen.</li>
+<li>Ejecuta el programa y comprueba que todo sigue igual.</li>
+<li>Guarda el cambio:</li>
+</ol>
+<div class="cmd"><pre><code>python3 tareas.py
+git diff
+git add tareas.py
+git commit -m "Mejora los nombres de tareas.py"
+git push</code></pre></div>
+<p>Cambiar nombres sin cambiar lo que hace el programa se llama <strong>refactorizar</strong>. Hazlo en un commit aparte para que se revise con facilidad.</p>
+</section>
+<section id="cuidados">
+<h2>Dudas comunes</h2>
+<details><summary>¿Nombres en español o en inglés?</summary>
+<p>En proyectos con gente de varios países se usa inglés. En los tuyos, elige uno y no los mezcles.</p></details>
+<details><summary>¿Y la i de los bucles?</summary>
+<p><code>i</code> para contar vueltas es una costumbre que todo el mundo reconoce. Si recorres cosas con nombre propio, usa ese nombre: <code>for tarea in tareas</code>.</p></details>
+</section>
+<section id="quiz">
+<h2>Quiz de lectura</h2>
+<p>Son seis situaciones cortas. <strong>Lee cada una completa antes de elegir</strong>: a veces la respuesta depende de una sola palabra o de una línea de la terminal.</p>
+<p>No hay límite de tiempo y puedes volver al manual cuando quieras. Se aprueba con cinco aciertos. Si fallas, te diremos qué parte releer.</p>
+<form id="preguntas"></form>
+</section>
+<p class="fuentes">Fuentes, en inglés: <a href="https://peps.python.org/pep-0008/" target="_blank" rel="noopener">PEP 8, la guía de estilo de Python</a> y las <a href="https://google.github.io/styleguide/" target="_blank" rel="noopener">guías de estilo de Google</a>, consultadas en diciembre de 2026.</p>
+</main>
+</div>
+<div id="aviso-copia" class="skip" role="status"></div>
+<footer><div class="in"><a href="../listas-y-funciones/">Anterior: Listas y funciones</a> · <a href="../guardar-en-archivos/">Siguiente: Guardar en archivos</a> · <a href="../../#manuales">Mapa del curso</a></div></footer>
+<script>
+{
+  const { slug: MANUAL, anterior: PREVIOUS, siguiente: NEXT, minimo: MINIMO, aprobado: APROBADO, listo: DONE_LABEL, preguntas: QUESTIONS } = {
+  "slug": "buenos-nombres",
+  "anterior": {
+    "slug": "listas-y-funciones",
+    "nivel": 17,
+    "titulo": "Organiza tu código con listas y funciones"
+  },
+  "siguiente": {
+    "slug": "guardar-en-archivos",
+    "nivel": 19,
+    "titulo": "Guarda los datos de tu programa en un archivo"
+  },
+  "minimo": 5,
+  "aprobado": "Aprobaste. Leíste con atención y tu código ya se explica mejor.",
+  "listo": "Ya lo leí",
+  "preguntas": [
+    {
+      "id": "unidad",
+      "leer": "Una función recibe un dato llamado espera. Leo escribe 5 pensando en minutos y el programa espera cinco segundos.",
+      "pregunta": "¿Qué nombre habría evitado el error?",
+      "opciones": {
+        "a": "espera_segundos",
+        "b": "espera2",
+        "c": "numero_espera"
+      },
+      "releer": {
+        "enlace": "#paso-2",
+        "texto": "Paso 2"
+      }
+    },
+    {
+      "id": "verbo",
+      "leer": "Una función comprueba si un correo está bien escrito y devuelve verdadero o falso.",
+      "pregunta": "¿Qué nombre le va mejor?",
+      "opciones": {
+        "a": "correo",
+        "b": "procesar_correo",
+        "c": "es_correo_valido"
+      },
+      "releer": {
+        "enlace": "#paso-3",
+        "texto": "Paso 3"
+      }
+    },
+    {
+      "id": "muchas",
+      "leer": "Marina no encuentra nombre para una función. El único que se le ocurre es leer_calcular_e_imprimir.",
+      "pregunta": "¿Qué le está diciendo ese nombre?",
+      "opciones": {
+        "a": "Que debe abreviarlo a lci.",
+        "b": "Que la función hace tres cosas y conviene dividirla.",
+        "c": "Que no necesita nombre."
+      },
+      "releer": {
+        "enlace": "#paso-3",
+        "texto": "Paso 3"
+      }
+    },
+    {
+      "id": "serie",
+      "leer": "Una carpeta tiene los archivos leccion-1.md, leccion-2.md y leccion-10.md. En la lista, la 10 aparece antes que la 2.",
+      "pregunta": "¿Cómo se arregla?",
+      "opciones": {
+        "a": "Con ceros delante: leccion-01.md, leccion-02.md, leccion-10.md.",
+        "b": "Con letras mayúsculas.",
+        "c": "Borrando la lección 10."
+      },
+      "releer": {
+        "enlace": "#paso-5",
+        "texto": "Paso 5"
+      }
+    },
+    {
+      "id": "negacion",
+      "leer": "En un programa aparece la condición «si no no_disponible».",
+      "pregunta": "¿Qué cambio la haría más clara?",
+      "opciones": {
+        "a": "Agregar un comentario largo.",
+        "b": "Llamarla nd.",
+        "c": "Usar una variable en positivo: disponible."
+      },
+      "releer": {
+        "enlace": "#paso-4",
+        "texto": "Paso 4"
+      }
+    },
+    {
+      "id": "version",
+      "leer": "Tu proyecto está en Git. Vas a hacer un cambio arriesgado en tareas.py y quieres poder volver atrás.",
+      "pregunta": "¿Qué haces?",
+      "opciones": {
+        "a": "Copiarlo como tareas_viejo.py.",
+        "b": "Hacer un commit antes de empezar y otro al terminar.",
+        "c": "Copiarlo como tareas_final_2.py."
+      },
+      "releer": {
+        "enlace": "#paso-5",
+        "texto": "Paso 5"
+      }
+    }
+  ]
+};
+  const STORAGE_KEY = `manual-${MANUAL}`;
+  const COPIED_MS = 1800;
+  const steps = [...document.querySelectorAll('section[id^="paso-"]')];
+
+  // El almacenamiento puede estar bloqueado; el manual funciona igual, sin recordar el avance.
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } };
+  const save = ids => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); } catch { /* sin almacenamiento */ } };
+
+  const stored = load();
+  const saved = Array.isArray(stored) ? stored : [];
+  for (const step of steps) {
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    label.className = 'done';
+    box.type = 'checkbox';
+    box.id = `listo-${step.id}`;
+    box.checked = saved.includes(step.id);
+    box.addEventListener('change', () => { save(doneIds()); render(); writeStore(PENDING_KEY, true); syncProgress(); });
+    label.append(box, DONE_LABEL);
+    step.append(label);
+  }
+
+  const showStar = (name, isDone) => {
+    const star = document.getElementById(`logro-${name}`);
+    star.classList.toggle('ok', isDone);
+    star.querySelector('.oculto').textContent = isDone ? ': conseguida' : ': pendiente';
+  };
+  const showQuizStars = best => {
+    showStar('quiz', best >= MINIMO);
+    showStar('perfecto', best === QUESTIONS.length);
+  };
+  const doneIds = () => steps.filter(s => s.querySelector('.done input').checked).map(s => s.id);
+  const render = () => {
+    const ids = doneIds();
+    document.getElementById('avance').value = ids.length;
+    showStar('pasos', ids.length === steps.length);
+    document.getElementById('cuenta').textContent = `${ids.length} de ${steps.length} pasos listos`;
+    for (const step of steps) document.querySelector(`.toc a[href="#${step.id}"]`).classList.toggle('ok', ids.includes(step.id));
+  };
+  render();
+
+  const notice = document.getElementById('aviso-copia');
+  const copy = async (code, button) => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copiado';
+      notice.textContent = 'Comando copiado';
+    } catch {
+      getSelection().selectAllChildren(code);
+      button.textContent = 'Ctrl + C';
+      notice.textContent = 'Comando seleccionado. Pulsa Ctrl + C para copiarlo';
+    }
+    setTimeout(() => { button.textContent = 'Copiar'; notice.textContent = ''; }, COPIED_MS);
+  };
+  for (const [index, block] of document.querySelectorAll('.cmd').entries()) {
+    const button = document.createElement('button');
+    const code = block.querySelector('code');
+    code.id = `comando-${index + 1}`;
+    button.type = 'button';
+    button.textContent = 'Copiar';
+    button.setAttribute('aria-describedby', code.id);
+    button.addEventListener('click', () => copy(code, button));
+    block.append(button);
+  }
+
+  // Solo en los manuales que piden el correo.
+  if (document.getElementById('correo')) {
+    // Solo caracteres seguros: el texto termina dentro de un comando de terminal.
+    const SAFE_EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
+    const emailInput = document.getElementById('correo');
+    const emailNotice = document.getElementById('correo-aviso');
+    const showEmail = () => {
+      const email = emailInput.value.trim();
+      const isSafe = SAFE_EMAIL.test(email);
+      document.getElementById('mail').textContent = isSafe ? email : 'tu_correo@ejemplo.com';
+      emailNotice.textContent = '';
+      return isSafe || !email;
+    };
+    emailInput.addEventListener('input', showEmail);
+    emailInput.addEventListener('change', () => {
+      if (!showEmail()) emailNotice.textContent = 'Revisa el correo: no se puede usar así en el comando.';
+    });
+    showEmail(); // El navegador puede restaurar el campo al recargar.
+  }
+
+  // --- Avance y quiz ---------------------------------------------------------
+  const SYNC_DELAY_MS = 1500;
+  const REQUEST_TIMEOUT_MS = 15000;
+  const API = 'https://manuales-aprender.cswni.workers.dev';
+  const SESSION_KEY = 'sesion'; // compartida por todos los manuales
+  const LOGIN_KEY = 'entrada';
+  const PENDING_KEY = `pendiente-${MANUAL}`; // hay pasos marcados sin enviar
+  const OWNER_KEY = `de-${MANUAL}`; // de quién es el avance guardado en esta computadora
+  const DRAFT_KEY = `borrador-${MANUAL}`;
+  const BEST_KEY = `quiz-${MANUAL}`;
+
+
+  const byId = id => document.getElementById(id);
+  const element = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const readStore = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const writeStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sin almacenamiento */ } };
+
+  // Llama al servicio. Una sesión caducada se cierra aquí para que la página ofrezca entrar de nuevo.
+  const request = async (method, path, data) => {
+    const token = session?.token;
+    const response = await fetch(API + path, {
+      method,
+      headers: { ...(data && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
+      body: data && JSON.stringify(data),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    }).catch(() => { throw new Error('No hay conexión con el servicio. Revisa tu internet e inténtalo de nuevo.'); });
+    const body = await response.json().catch(() => ({}));
+    if (response.status === 401 && token && session?.token === token) setSession(null);
+    if (!response.ok) throw new Error(body.error || 'Algo falló al guardar. Inténtalo de nuevo.');
+    return body;
+  };
+
+  const storedSession = readStore(SESSION_KEY);
+  let session = typeof storedSession?.token === 'string' && typeof storedSession.usuario === 'string' ? storedSession : null;
+  const notify = text => { byId('aviso').textContent = text; };
+  const work = extra => ({ manual: MANUAL, pasos: doneIds(), ...extra });
+
+  const renderSession = () => {
+    byId('saludo').replaceChildren(...(session
+      ? ['Conectado como ', element('strong', { textContent: session.usuario }), '.']
+      : signedOutGreeting));
+    const [usuario] = /^[\w-]+$/.exec(session?.usuario ?? '') ?? ['USUARIO'];
+    for (const span of document.querySelectorAll('.usuario')) span.textContent = usuario;
+    byId('entrar').textContent = session ? 'Salir' : 'Entrar con GitHub';
+    submit.textContent = session ? 'Enviar mis respuestas' : 'Entrar con GitHub para enviar';
+  };
+  const setSession = value => {
+    session = value;
+    writeStore(SESSION_KEY, value);
+    renderSession();
+  };
+
+  // La espera junta varios pasos marcados seguidos en una sola solicitud.
+  let queue = Promise.resolve();
+  let syncTimer;
+  let isRestored = false; // hasta leer lo guardado no se envía nada, para no pisarlo
+  const syncProgress = () => {
+    clearTimeout(syncTimer);
+    if (session) syncTimer = setTimeout(sendProgress, SYNC_DELAY_MS);
+  };
+  const pushProgress = async () => {
+    if (!session || !readStore(PENDING_KEY)) return;
+    if (!isRestored) await pullProgress();
+    if (isClosed()) return; // el servicio no guarda pasos de un nivel cerrado; quedan aquí hasta que se abra
+    writeStore(PENDING_KEY, false);
+    try {
+      await request('POST', '/progreso', work());
+    } catch (error) {
+      writeStore(PENDING_KEY, true);
+      throw error;
+    }
+    notify('Avance guardado.');
+  };
+  const sendProgress = () => {
+    queue = queue.then(pushProgress).catch(error => notify(error.message));
+    return queue;
+  };
+
+  const toHex = bytes => [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const startLogin = async target => {
+    const verificador = toHex(crypto.getRandomValues(new Uint8Array(32)));
+    const reto = toHex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verificador)));
+    try {
+      sessionStorage.setItem(LOGIN_KEY, JSON.stringify({ verificador, target }));
+    } catch {
+      notify('Tu navegador bloquea el almacenamiento, que hace falta para entrar.');
+      return;
+    }
+    location.assign(`${API}/entrar?${new URLSearchParams({ manual: MANUAL, reto })}`);
+  };
+
+  // Al volver de GitHub, la dirección trae un código de un solo uso. Se quita enseguida del historial.
+  const finishLogin = async () => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const codigo = params.get('codigo');
+    const outcome = params.get('entrada');
+    if (!codigo && !outcome) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    let pending = null;
+    try {
+      pending = JSON.parse(sessionStorage.getItem(LOGIN_KEY));
+      sessionStorage.removeItem(LOGIN_KEY);
+    } catch { /* sin almacenamiento */ }
+    if (outcome) {
+      notify(outcome === 'cancelada' ? 'No entraste. Puedes leer el manual e intentarlo cuando quieras.' : 'GitHub no respondió como esperábamos. Inténtalo de nuevo.');
+      return;
+    }
+    if (!pending) {
+      notify('No se pudo completar la entrada. Vuelve a pulsar Entrar con GitHub.');
+      return;
+    }
+    try {
+      const { sesion, usuario } = await request('POST', '/sesion', { codigo, verificador: pending.verificador });
+      setSession({ token: sesion, usuario });
+      if (pending.target === 'quiz') submit.scrollIntoView({ block: 'center' });
+    } catch (error) {
+      notify(error.message);
+    }
+  };
+
+  const clearLocal = () => {
+    for (const box of document.querySelectorAll('.done input')) box.checked = false;
+    save([]);
+    render();
+    for (const key of [BEST_KEY, DRAFT_KEY, PENDING_KEY, OWNER_KEY]) writeStore(key, null);
+    quizForm.reset();
+    result.replaceChildren();
+    showQuizStars(0);
+    for (const mark of quizForm.querySelectorAll('.mark')) mark.replaceChildren();
+  };
+
+  // Un nivel cerrado no muestra su contenido. Si el servicio no responde, el manual se puede leer igual.
+  const isClosed = () => document.body.classList.contains('cerrado');
+  const showDoor = isOpen => {
+    document.body.classList.toggle('cerrado', !isOpen);
+    byId('puerta').hidden = isOpen;
+    if (isOpen) return;
+    byId('puerta-texto').textContent = session
+      ? `Para abrirlo, aprueba el quiz del nivel ${PREVIOUS.nivel}: ${PREVIOUS.titulo}.`
+      : 'Entra con GitHub para comprobar si ya lo abriste, o vuelve al mapa y empieza por el primer nivel.';
+  };
+
+  // Lo guardado en la cuenta manda. Si aquí hay pasos sin enviar, se suman.
+  const pullProgress = async () => {
+    const { token } = session;
+    const { usuario, pasos, mejor, abierto } = await request('GET', `/progreso?manual=${MANUAL}`);
+    if (session?.token !== token) throw new Error('La sesión cambió. Vuelve a intentarlo.');
+    const owner = readStore(OWNER_KEY);
+    if (owner && owner !== usuario) clearLocal();
+    writeStore(OWNER_KEY, usuario);
+    showDoor(abierto !== false);
+    const isPending = readStore(PENDING_KEY);
+    for (const step of steps) {
+      const box = byId(`listo-${step.id}`);
+      box.checked = pasos.includes(step.id) || (isPending === true && box.checked);
+    }
+    save(doneIds());
+    render();
+    setSession({ token, usuario });
+    if (Number.isInteger(mejor)) showBest(mejor);
+    isRestored = true;
+  };
+  const restoreProgress = () => {
+    if (!session) return;
+    queue = queue.then(pullProgress).then(() => notify('Tu avance está al día.')).then(pushProgress)
+      .catch(error => {
+        notify(error.message);
+        if (!session) showDoor(!PREVIOUS); // la sesión caducó
+      });
+  };
+
+  // Deja la computadora limpia para la siguiente persona.
+  const signOut = async () => {
+    clearTimeout(syncTimer);
+    await queue;
+    let message = 'Saliste. Tu avance sigue guardado en tu cuenta.';
+    try {
+      if (isClosed() && readStore(PENDING_KEY)) throw new Error('Marcaste pasos en este nivel, pero está cerrado y no se pueden guardar.');
+      await pushProgress();
+      await request('POST', '/salir', {});
+    } catch (error) {
+      if (session && !confirm(`${error.message}\n\nSi sales ahora, puede perderse lo último que marcaste. ¿Salir de todos modos?`)) return;
+      message = 'Saliste.';
+    }
+    clearLocal();
+    isRestored = false;
+    setSession(null);
+    showDoor(!PREVIOUS);
+    notify(message);
+  };
+
+  const shuffle = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+  const quizForm = byId('preguntas');
+  for (const [index, question] of QUESTIONS.entries()) {
+    const options = shuffle(Object.entries(question.opciones)).map(([value, text]) => element('label', { className: 'opt' },
+      element('input', { type: 'radio', name: question.id, value, required: true }), element('span', { textContent: text })));
+    const fieldset = element('fieldset', { id: `pregunta-${question.id}` },
+      element('legend', { textContent: `Situación ${index + 1}` }),
+      element('p', { className: 'read', textContent: question.leer }),
+      ...(question.codigo ? [element('pre', { textContent: question.codigo, tabIndex: 0 })] : []),
+      element('p', { className: 'ask', textContent: question.pregunta }),
+      ...options,
+      element('div', { className: 'mark', id: `correccion-${question.id}` }));
+    fieldset.setAttribute('aria-describedby', `correccion-${question.id}`);
+    quizForm.append(fieldset);
+  }
+  const submit = element('button', { className: 'go', textContent: 'Enviar mis respuestas' });
+  const result = element('div', { id: 'resultado', tabIndex: -1 });
+  result.setAttribute('role', 'status');
+  quizForm.append(element('p', { textContent: 'Al enviar, tu usuario de GitHub y tu resultado se publican en el canal de Slack del curso.' }), submit, result);
+
+  const showBest = best => {
+    writeStore(BEST_KEY, best);
+    showQuizStars(best);
+    if (!result.querySelector('.score')) result.replaceChildren(element('p', { textContent: `Tu mejor resultado hasta ahora: ${best} de ${QUESTIONS.length}.` }));
+  };
+  const storedBest = readStore(BEST_KEY);
+  showQuizStars(storedBest ?? 0);
+  if (Number.isInteger(storedBest)) showBest(storedBest);
+
+  // El borrador conserva las respuestas mientras la persona entra con GitHub.
+  const answers = () => Object.fromEntries(new FormData(quizForm));
+  const draft = readStore(DRAFT_KEY) ?? {};
+  for (const input of quizForm.querySelectorAll('input')) input.checked = draft[input.name] === input.value;
+
+  const showMarks = wrongIds => {
+    for (const { id, releer } of QUESTIONS) {
+      const mark = quizForm.querySelector(`#pregunta-${id} .mark`);
+      mark.replaceChildren(...(wrongIds.includes(id)
+        ? ['Todavía no. Vuelve a leer: ', element('a', { href: releer.enlace, textContent: releer.texto })]
+        : ['Correcto ✓']));
+    }
+  };
+  const clearMark = event => { event.target.closest('fieldset')?.querySelector('.mark').replaceChildren(); };
+  quizForm.addEventListener('change', event => { clearMark(event); writeStore(DRAFT_KEY, answers()); });
+
+  const nextText = () => {
+    if (!NEXT) return 'Superaste el último nivel del curso. Vuelve al mapa a ver despegar tu cohete.';
+    return NEXT.mundo
+      ? `Superaste este mundo. En el mapa se despeja la niebla y descubres ${NEXT.mundo}.`
+      : `Superaste el nivel. Ya está abierto el nivel ${NEXT.nivel}: ${NEXT.titulo}.`;
+  };
+  const showResult = data => {
+    showMarks(data.fallos);
+    showQuizStars(data.mejor);
+    result.replaceChildren(
+      element('p', { className: 'score', textContent: `${data.aciertos} de ${data.total}` }),
+      element('p', { textContent: data.aprobado
+        ? APROBADO
+        : `Aún no llegas a ${MINIMO}. Relee las partes señaladas arriba, cambia esas respuestas y envía de nuevo.` }),
+      element('p', { textContent: `${data.enviado ? 'Tu resultado se guardó y se envió a Slack.' : 'Tu resultado se guardó, pero no se pudo enviar a Slack.'} Mejor resultado: ${data.mejor} de ${data.total}.` }),
+      ...(data.aprobado ? [element('p', {}, element('strong', { textContent: nextText() })),
+        element('a', { className: 'go enlace', href: '../../#manuales', textContent: 'Volver al mapa' })] : []));
+    result.focus();
+  };
+
+  quizForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!session) {
+      startLogin('quiz');
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    try {
+      clearTimeout(syncTimer);
+      await queue;
+      if (!isRestored) await pullProgress();
+      const data = await request('POST', '/resultados', work({ respuestas: answers() }));
+      writeStore(BEST_KEY, data.mejor);
+      writeStore(PENDING_KEY, false);
+      showResult(data);
+    } catch (error) {
+      result.replaceChildren(element('p', { className: 'note', textContent: error.message }));
+      result.focus();
+    } finally {
+      submit.disabled = false;
+      renderSession();
+    }
+  });
+
+  const signedOutGreeting = [...byId('saludo').childNodes];
+  byId('entrar').addEventListener('click', () => (session ? signOut() : startLogin('inicio')));
+  renderSession();
+  // Si alguien entra o sale en otra pestaña, esta se pone al día.
+  addEventListener('storage', event => { if (event.key === SESSION_KEY) location.reload(); });
+  // «Atrás» puede traer la página tal como estaba, con la cuenta de quien ya salió.
+  addEventListener('pageshow', event => { if (event.persisted && readStore(SESSION_KEY)?.token !== session?.token) location.reload(); });
+  finishLogin().then(() => {
+    if (!session) showDoor(!PREVIOUS);
+    restoreProgress();
+  });
+}
+</script>
+<script type="module" src="../../interactivos/cargar.js"></script>
+</body>
+</html>

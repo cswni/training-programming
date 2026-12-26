@@ -26,6 +26,7 @@ p,ul,ol{margin:0;max-width:66ch}li+li{margin-top:6px}a{color:inherit;text-underl
 .top{position:relative;isolation:isolate;overflow:clip;background:var(--cielo);padding-bottom:150px}
 .valle{--cielo:light-dark(#c3e9f3,#12263f);--lejos:light-dark(#8fcfa6,#1d4a43);--suelo:light-dark(#6cc08b,#1f5a45)}.selva{--cielo:light-dark(#ffdcae,#2a1c38);--lejos:light-dark(#5aa877,#1c4238);--suelo:light-dark(#2f7d55,#163c30)}
 .islas{--cielo:light-dark(#d3f1f0,#0e2440);--lejos:light-dark(#8fd0d6,#17405c);--suelo:light-dark(#3fa7b8,#12506a)}.nubes{--cielo:light-dark(#abcbf6,#1a1a44);--lejos:light-dark(#c9dcfa,#2a2a63);--suelo:light-dark(#dbe8fd,#34357a)}
+.cuevas{--cielo:light-dark(#dcd3ee,#1c1730);--lejos:light-dark(#b8a9d6,#2d2549);--suelo:light-dark(#9886bd,#3a3060)}.observatorio{--cielo:light-dark(#ffd9d0,#1d1238);--lejos:light-dark(#e9a9bd,#4a2a5e);--suelo:light-dark(#f0bf9c,#5b3a63)}
 .paisaje{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:130px}
 [hidden]{display:none!important}
 .logros{list-style:none;padding:0;margin:14px 0 22px;font-size:16px}.logros li{display:flex;gap:9px;align-items:center;margin:0;padding-block:3px}.logros svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:1.800;stroke-linejoin:round}.logros .ok svg{fill:#ffc629;stroke:light-dark(#8f6500,#ffc629)}
@@ -67,6 +68,7 @@ code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.9
 .senal b{position:absolute;box-shadow:0 0 0 2px #fff}.senal:is(.izquierda,.derecha) b{top:50%;translate:0 -50%}.senal:is(.arriba,.abajo) b{left:50%;translate:-50%}
 .izquierda b{right:calc(100% + 5px)}.derecha b{left:calc(100% + 5px)}.arriba b{bottom:calc(100% + 5px)}.abajo b{top:calc(100% + 5px)}
 .captura ol{list-style:none;padding:0;margin:14px 0 10px;counter-reset:senal}.captura li{position:relative;padding-left:37px;counter-increment:senal}.captura li::before{content:counter(senal);position:absolute;left:0;top:1px}.captura li+li{margin-top:8px}
+.tabla{overflow-x:auto;max-width:760px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;border-bottom-width:2px}td code{background:var(--tint);padding:1px 5px;border-radius:4px;white-space:nowrap}
 details{max-width:760px;border-bottom:1px solid var(--line)}
 summary{padding:14px 0;font-weight:700;cursor:pointer}
 details>*:not(summary){margin-bottom:14px}
@@ -90,11 +92,12 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 @media(max-width:860px){.hero,.body{grid-template-columns:minmax(0,1fr)}.toc{position:static}.body{padding-top:32px}}
 @media(max-width:480px){.cmd{display:block}.cmd button{width:100%;border-left:0;border-top:1px solid #e6f5ec33;border-radius:0 0 8px 8px}}
 </style>
+
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="top selva">
-<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#mundo-2">Selva Pitón, nivel 9</a></div></header>
+<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#mundo-3">Selva Pitón, nivel 16</a></div></header>
 <svg class="paisaje" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C120 20 240 10 360 60s240 40 360-14 240-46 360 4 240 40 360-10v110H0z" fill="var(--lejos)"/><path d="M0 116c200-30 380-24 560-6s420 14 880-10v60H0z" fill="var(--suelo)"/></svg>
 <div class="in hero">
 <div>
@@ -272,19 +275,19 @@ git push</code></pre></div>
 </main>
 </div>
 <div id="aviso-copia" class="skip" role="status"></div>
-<footer><div class="in"><a href="../primer-programa-python/">Anterior: Primer programa en Python</a> · <a href="../listas-y-funciones/">Siguiente: Listas y funciones</a> · <a href="../../#manuales">Mapa del curso</a></div></footer>
+<footer><div class="in"><a href="../estilos-de-nombres/">Anterior: Estilos de nombres</a> · <a href="../listas-y-funciones/">Siguiente: Listas y funciones</a> · <a href="../../#manuales">Mapa del curso</a></div></footer>
 <script>
 {
   const { slug: MANUAL, anterior: PREVIOUS, siguiente: NEXT, minimo: MINIMO, aprobado: APROBADO, listo: DONE_LABEL, preguntas: QUESTIONS } = {
   "slug": "decisiones-y-bucles",
   "anterior": {
-    "slug": "primer-programa-python",
-    "nivel": 8,
-    "titulo": "Escribe tu primer programa en Python"
+    "slug": "estilos-de-nombres",
+    "nivel": 15,
+    "titulo": "Distingue los estilos de nombres: camel, Pascal, snake y kebab"
   },
   "siguiente": {
     "slug": "listas-y-funciones",
-    "nivel": 10,
+    "nivel": 17,
     "titulo": "Organiza tu código con listas y funciones"
   },
   "minimo": 7,
@@ -739,7 +742,7 @@ git push</code></pre></div>
   const nextText = () => {
     if (!NEXT) return 'Superaste el último nivel del curso. Vuelve al mapa a ver despegar tu cohete.';
     return NEXT.mundo
-      ? `Superaste este mundo. En el mapa se despeja la niebla y se abre ${NEXT.mundo}.`
+      ? `Superaste este mundo. En el mapa se despeja la niebla y descubres ${NEXT.mundo}.`
       : `Superaste el nivel. Ya está abierto el nivel ${NEXT.nivel}: ${NEXT.titulo}.`;
   };
   const showResult = data => {
@@ -794,5 +797,6 @@ git push</code></pre></div>
   });
 }
 </script>
+
 </body>
 </html>

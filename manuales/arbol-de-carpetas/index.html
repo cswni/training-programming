@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Árbol de carpetas</title>
+<meta name="description" content="Cómo se organizan las carpetas en Linux y en un proyecto, qué son las rutas y para qué sirven los dotfiles, con un árbol interactivo.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2b23'/%3E%3Cpath d='M8 10l6 6-6 6M17 22h8' fill='none' stroke='%23ffc629' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Familjen+Grotesk:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1d18);--ink:light-dark(#0c2b23,#e6f5ec);--soft:light-dark(#40594f,#a9c4b7);
+--field:light-dark(#93dfb4,#14483a);--line:light-dark(#0c2b2326,#e6f5ec2b);--tint:light-dark(#e9f7ef,#12332a);
+--warn:light-dark(#ffe9a8,#4a3a08);--key:#ffc629;--dark:#0c2b23;--focus:light-dark(#b3261e,#ffc629)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Familjen Grotesk",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,4.8vw,54px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:20px}
+p,ul,ol{margin:0;max-width:66ch}li+li{margin-top:6px}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.in{max-width:1180px;margin-inline:auto;padding-inline:max(5vw,18px)}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:var(--bg);padding:10px;z-index:9}
+.top{position:relative;isolation:isolate;overflow:clip;background:var(--cielo);padding-bottom:150px}
+.valle{--cielo:light-dark(#c3e9f3,#12263f);--lejos:light-dark(#8fcfa6,#1d4a43);--suelo:light-dark(#6cc08b,#1f5a45)}.selva{--cielo:light-dark(#ffdcae,#2a1c38);--lejos:light-dark(#5aa877,#1c4238);--suelo:light-dark(#2f7d55,#163c30)}
+.islas{--cielo:light-dark(#d3f1f0,#0e2440);--lejos:light-dark(#8fd0d6,#17405c);--suelo:light-dark(#3fa7b8,#12506a)}.nubes{--cielo:light-dark(#abcbf6,#1a1a44);--lejos:light-dark(#c9dcfa,#2a2a63);--suelo:light-dark(#dbe8fd,#34357a)}
+.cuevas{--cielo:light-dark(#dcd3ee,#1c1730);--lejos:light-dark(#b8a9d6,#2d2549);--suelo:light-dark(#9886bd,#3a3060)}.observatorio{--cielo:light-dark(#ffd9d0,#1d1238);--lejos:light-dark(#e9a9bd,#4a2a5e);--suelo:light-dark(#f0bf9c,#5b3a63)}
+.paisaje{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:130px}
+[hidden]{display:none!important}
+.logros{list-style:none;padding:0;margin:14px 0 22px;font-size:16px}.logros li{display:flex;gap:9px;align-items:center;margin:0;padding-block:3px}.logros svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:1.800;stroke-linejoin:round}.logros .ok svg{fill:#ffc629;stroke:light-dark(#8f6500,#ffc629)}
+.cerrado :is(.toc,main>section,.fuentes){display:none!important}.cerrado .body{grid-template-columns:minmax(0,1fr)}
+#puerta{background:var(--tint);border-radius:14px;padding:clamp(22px,4vw,44px);margin-bottom:28px}#puerta>*+*{margin-top:14px}#puerta svg{width:52px}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.enlace{display:inline-block;text-decoration:none}
+header .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:12px}
+header a{padding-block:10px}.brand{font-weight:700;font-size:20px;text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-top:20px}
+.hero p{font-size:19px;margin-top:18px}
+.hero svg{display:block;width:100%;height:auto}
+.body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:48px 72px}
+.toc{position:sticky;top:24px;align-self:start}
+.toc ol{list-style:none;padding:0;margin-top:10px}
+.toc li+li{margin:0}.toc a{display:block;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.toc a:hover{text-decoration:underline}.toc a.ok::after{content:" ✓";font-weight:700}
+progress{width:100%;height:10px;accent-color:light-dark(#1c7a4f,#ffc629)}
+main>section{padding-bottom:52px}main>section>*+*{margin-top:16px}
+.cmd{position:relative;max-width:760px;background:var(--dark);color:#e6f5ec;border-radius:8px;display:flex;align-items:stretch}
+pre{margin:0;overflow-x:auto;font:16px/1.55 ui-monospace,"DejaVu Sans Mono",Consolas,monospace}
+.cmd pre{flex:1;padding:16px}
+.cmd button{flex:none;min-width:88px;min-height:44px;border:0;border-left:1px solid #e6f5ec33;background:none;color:var(--key);font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;border-radius:0 8px 8px 0}
+.cmd button:hover{background:#ffffff14}
+.out{max-width:760px;border:1px solid var(--line);border-radius:8px;padding:12px 16px 14px}
+.out b{display:block;font-size:15px;color:var(--soft)}.out pre{font-size:15px}
+code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}
+:is(p,li,summary) code{background:var(--tint);padding:1px 5px;border-radius:4px}
+.note{background:var(--warn);padding:16px 18px;border-radius:8px;max-width:760px}
+.mail{background:var(--tint);padding:18px;border-radius:8px;max-width:760px}
+.mail label{font-weight:700;display:block}
+.mail input{display:block;width:100%;max-width:420px;min-height:46px;margin-block:8px;padding:8px 12px;font:16px "Atkinson Hyperlegible",system-ui,sans-serif;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
+.mail small{font-size:15px;color:var(--soft)}
+.done{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:light-dark(#1c7a4f,#ffc629)}
+.captura{margin:0;max-width:940px}.marco{overflow-x:auto;padding:29px;background:var(--tint);border-radius:12px}.lienzo{position:relative;min-width:600px}.lienzo.corto{min-width:420px}
+.lienzo img{display:block;width:100%;height:auto;border-radius:6px;outline:1px solid var(--line)}
+.senal{position:absolute;outline:3px solid #d0321f;border-radius:5px}.senal b,.captura li::before{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#c22e1c;color:#fff;font:700 15px/1 "Atkinson Hyperlegible",system-ui,sans-serif}
+.senal b{position:absolute;box-shadow:0 0 0 2px #fff}.senal:is(.izquierda,.derecha) b{top:50%;translate:0 -50%}.senal:is(.arriba,.abajo) b{left:50%;translate:-50%}
+.izquierda b{right:calc(100% + 5px)}.derecha b{left:calc(100% + 5px)}.arriba b{bottom:calc(100% + 5px)}.abajo b{top:calc(100% + 5px)}
+.captura ol{list-style:none;padding:0;margin:14px 0 10px;counter-reset:senal}.captura li{position:relative;padding-left:37px;counter-increment:senal}.captura li::before{content:counter(senal);position:absolute;left:0;top:1px}.captura li+li{margin-top:8px}
+.tabla{overflow-x:auto;max-width:760px}table{border-collapse:collapse;width:100%;font-size:16px}th,td{text-align:left;padding:9px 14px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}th{font-weight:700;border-bottom-width:2px}td code{background:var(--tint);padding:1px 5px;border-radius:4px;white-space:nowrap}
+details{max-width:760px;border-bottom:1px solid var(--line)}
+summary{padding:14px 0;font-weight:700;cursor:pointer}
+details>*:not(summary){margin-bottom:14px}
+#cuenta-github{margin-bottom:52px}#cuenta-github>*+*{margin-top:14px}#cuenta-github small{display:block}#aviso:empty{display:none}
+.go{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:light-dark(#0c2b23,#ffc629);color:light-dark(#fff,#0c2b23);font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
+.go:hover{filter:brightness(1.15)}.go:disabled{opacity:.6;cursor:wait}
+#repaso{background:var(--tint);border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:52px}
+#quiz{background:var(--tint);border-radius:14px;padding:clamp(20px,4vw,44px);margin-bottom:52px}
+#preguntas>*+.go,#resultado>*+*{margin-top:14px}#resultado{margin-top:26px}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0}
+legend{float:left;width:100%;padding:0;margin-bottom:14px;font:700 21px/1.2 "Familjen Grotesk",system-ui,sans-serif}
+legend~*{clear:both}
+.read{font-size:19px;line-height:1.65;max-width:62ch;margin-bottom:12px}
+fieldset pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);color:#e6f5ec;border-radius:8px;padding:14px 16px;margin-bottom:14px;max-width:760px}
+.ask{font-weight:700;margin-bottom:6px}
+.opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:8px;cursor:pointer;max-width:66ch}
+.opt:hover,.opt:has(:checked){background:var(--bg)}.opt input{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:light-dark(#1c7a4f,#ffc629)}
+.mark{margin-top:8px;font-weight:700}.mark:not(:empty){background:var(--bg);padding:12px 14px;border-radius:8px;max-width:760px}
+.score{font:700 clamp(32px,4vw,46px)/1.1 "Familjen Grotesk",system-ui,sans-serif}
+footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
+@media(max-width:860px){.hero,.body{grid-template-columns:minmax(0,1fr)}.toc{position:static}.body{padding-top:32px}}
+@media(max-width:480px){.cmd{display:block}.cmd button{width:100%;border-left:0;border-top:1px solid #e6f5ec33;border-radius:0 0 8px 8px}}
+</style>
+<link rel="stylesheet" href="../../interactivos/interactivos.css">
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<div class="top cuevas">
+<header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#mundo-2">Cuevas del Binario, nivel 8</a></div></header>
+<svg class="paisaje" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90C120 20 240 10 360 60s240 40 360-14 240-46 360 4 240 40 360-10v110H0z" fill="var(--lejos)"/><path d="M0 116c200-30 380-24 560-6s420 14 880-10v60H0z" fill="var(--suelo)"/></svg>
+<div class="in hero">
+<div>
+<h1>Entiende el árbol de carpetas y los archivos ocultos</h1>
+<p>Al terminar, sabrás leer cualquier ruta y dónde guardar cada archivo de un proyecto.</p>
+<p>La idea: todas las carpetas de tu computadora forman un <strong>árbol</strong>. Hay una raíz y de ella salen ramas. Cada archivo es una hoja y tiene un solo camino para llegar a él.</p>
+</div>
+<svg viewBox="0 0 400 300" role="img" aria-label="Una carpeta principal de la que cuelgan otras carpetas y un archivo oculto"><symbol id="carpeta" viewBox="0 0 100 80"><path d="M2 8a5 5 0 0 1 5-5h26l8 9h50a5 5 0 0 1 5 5v55H2z" fill="#d99a00"/><path d="M2 28h90a6 6 0 0 1 6 7l-5 38a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#ffc629"/></symbol><symbol id="hoja" viewBox="0 0 80 100"><path d="M4 4a4 4 0 0 1 4-4h46l22 22v74a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#f4f8f5"/><path d="M54 0l22 22H58a4 4 0 0 1-4-4z" fill="#b4cfc1"/></symbol>
+<path d="M200 118v52M200 144H80v26M200 144h120v26" fill="none" stroke="#e8472b" stroke-width="9"/><use href="#carpeta" x="135" y="20" width="130" height="104"/><use href="#carpeta" x="28" y="170" width="104" height="83"/><use href="#carpeta" x="148" y="170" width="104" height="83"/><g opacity=".75"><use href="#hoja" x="278" y="160" width="84" height="105"/></g><text x="320" y="226" font-family="ui-monospace,DejaVu Sans Mono,Consolas,monospace" font-size="17" font-weight="700" text-anchor="middle" fill="#0c2b23">.config</text>
+</svg>
+</div></div>
+<div class="in body">
+<nav class="toc" aria-label="Pasos del manual">
+<label for="avance"><strong id="cuenta">0 de 6 pasos listos</strong></label>
+<progress id="avance" max="6" value="0"></progress>
+<ul class="logros" aria-label="Estrellas de este nivel">
+<li id="logro-pasos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Todos los pasos listos<span class="oculto"></span></span></li>
+<li id="logro-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Quiz aprobado<span class="oculto"></span></span></li>
+<li id="logro-perfecto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Quiz sin errores<span class="oculto"></span></span></li>
+</ul>
+<ol>
+<li><a href="#repaso">Repaso</a></li>
+<li><a href="#paso-1">1. Un árbol al revés</a></li>
+<li><a href="#paso-2">2. Rutas</a></li>
+<li><a href="#paso-3">3. Explora un proyecto</a></li>
+<li><a href="#paso-4">4. Los dotfiles</a></li>
+<li><a href="#paso-5">5. Ordena un proyecto</a></li>
+<li><a href="#paso-6">6. Práctica</a></li>
+<li><a href="#quiz">Quiz de lectura</a></li>
+</ol>
+</nav>
+<main id="contenido">
+<div id="puerta" hidden>
+<svg viewBox="0 0 80 100" aria-hidden="true"><path d="M20 48V32a20 20 0 0 1 40 0v16" fill="none" stroke="currentColor" stroke-width="10"/><rect x="8" y="44" width="64" height="50" rx="9" fill="#ffc629"/><circle cx="40" cy="64" r="7" fill="#0c2b23"/><path d="M37 66h6l3 16H34z" fill="#0c2b23"/></svg>
+<h2>Este nivel está cerrado</h2><p id="puerta-texto"></p>
+<p><a id="puerta-enlace" class="go enlace" href="../../#manuales">Ver el mapa</a></p>
+</div>
+<div id="cuenta-github" class="mail">
+<p id="saludo"><strong>Entra con GitHub para guardar tu avance y hacer el quiz.</strong> ¿Aún no tienes cuenta? <a href="https://github.com/signup" target="_blank" rel="noopener">Créala gratis</a>.</p>
+<button id="entrar" type="button" class="go">Entrar con GitHub</button>
+<p id="aviso" role="status"></p>
+<small>Solo leemos tu perfil público. Se guardan tu usuario, los pasos que marcas y tus respuestas. El resultado del quiz se publica en el canal de Slack del curso, donde lo ven los demás.</small>
+</div>
+<section id="repaso">
+<h2>Repaso</h2>
+<ul>
+<li><code>ls</code> muestra lo que hay en una carpeta y <code>ls -a</code> incluye lo oculto. Está en <a href="../terminal-basica/#paso-2">Terminal básica</a>.</li>
+<li>Los archivos <code>.env</code> y <code>.gitignore</code> empiezan por un punto. Los viste en <a href="../gitignore-y-secretos/">.gitignore y secretos</a>.</li>
+</ul>
+</section>
+<section id="paso-1">
+<h2>1. Un árbol al revés</h2>
+<p>En Linux, la raíz se escribe <code>/</code> y está arriba. Todo cuelga de ella:</p>
+<div class="marco" tabindex="0" role="group" aria-label="Diagrama"><div class="lienzo"><svg class="diagrama" viewBox="0 0 760 330" role="img" aria-label="Árbol con la raíz arriba y cuatro carpetas debajo; de home salen dos personas"><symbol id="carpeta" viewBox="0 0 100 80"><path d="M2 8a5 5 0 0 1 5-5h26l8 9h50a5 5 0 0 1 5 5v55H2z" fill="#d99a00"/><path d="M2 28h90a6 6 0 0 1 6 7l-5 38a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#ffc629"/></symbol><g class="caja llave" data-p="raiz"><rect x="320" y="10" width="120" height="60" rx="12"/><text x="380" y="45.5">/ raíz</text></g><g class="caja coral" data-p="home"><rect x="30" y="125" width="150" height="84" rx="12"/><use href="#carpeta" x="82" y="129.5" width="46" height="46"/><text x="105" y="199.5">home</text></g><g class="caja menta" data-p="etc"><rect x="215" y="125" width="150" height="84" rx="12"/><use href="#carpeta" x="267" y="129.5" width="46" height="46"/><text x="290" y="199.5">etc</text></g><g class="caja cielo" data-p="usr"><rect x="400" y="125" width="150" height="84" rx="12"/><use href="#carpeta" x="452" y="129.5" width="46" height="46"/><text x="475" y="199.5">usr</text></g><g class="caja papel" data-p="tmp"><rect x="585" y="125" width="150" height="84" rx="12"/><use href="#carpeta" x="637" y="129.5" width="46" height="46"/><text x="660" y="199.5">tmp</text></g><g class="caja coral" data-p="ana"><rect x="10" y="260" width="90" height="50" rx="12"/><text x="55" y="290.5">ana</text></g><g class="caja coral" data-p="luis"><rect x="115" y="260" width="90" height="50" rx="12"/><text x="160" y="290.5">luis</text></g><g class="flecha" data-p="raiz>home"><path d="M315.5 69.8L194.5 125.7"/><path class="punta" d="M184.5 130.3L191.6 119.3L197.4 132.1z"/></g><g class="flecha" data-p="raiz>etc"><path d="M342.5 75L342.5 109"/><path class="punta" d="M342.5 120L335.5 109.0L349.5 109.0z"/></g><g class="flecha" data-p="raiz>usr"><path d="M420 75L420 109"/><path class="punta" d="M420 120L413.0 109.0L427.0 109.0z"/></g><g class="flecha" data-p="raiz>tmp"><path d="M444.6 69.3L570.4 126.4"/><path class="punta" d="M580.4 130.9L567.5 132.8L573.3 120.0z"/></g><g class="flecha" data-p="home>ana"><path d="M65 214L65 244"/><path class="punta" d="M65 255L58.0 244.0L72.0 244.0z"/></g><g class="flecha" data-p="home>luis"><path d="M147.5 214L147.5 244"/><path class="punta" d="M147.5 255L140.5 244.0L154.5 244.0z"/></g></svg></div></div>
+<ul>
+<li><code>/home</code> guarda las carpetas personales. La tuya se abrevia <code>~</code>.</li>
+<li><code>/etc</code> guarda la configuración de todo el sistema.</li>
+<li><code>/usr</code> guarda los programas instalados.</li>
+<li><code>/tmp</code> guarda cosas temporales que pueden borrarse solas.</li>
+</ul>
+<p>Trabaja siempre dentro de tu carpeta personal. Las demás son del sistema.</p>
+</section>
+<section id="paso-2">
+<h2>2. Dos formas de dar una dirección</h2>
+<p>Una <strong>ruta</strong> es el camino hasta un archivo. Hay dos formas de escribirla:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table><thead><tr><th>Ruta</th><th>Empieza en</th><th>Ejemplo</th></tr></thead><tbody><tr><td>Absoluta</td><td>la raíz <code>/</code> o tu carpeta <code>~</code></td><td><code>/home/ana/programas/hola.py</code></td></tr>
+<tr><td>Relativa</td><td>la carpeta donde estás</td><td><code>programas/hola.py</code></td></tr></tbody></table></div>
+<p>La absoluta funciona desde cualquier sitio, como una dirección postal completa. La relativa es más corta, como decir «la segunda puerta a la derecha»: depende de dónde estés.</p>
+<p>Dos atajos aparecen mucho en las rutas relativas:</p>
+<ul>
+<li><code>.</code> es la carpeta donde estás.</li>
+<li><code>..</code> es la carpeta que contiene a esta.</li>
+</ul>
+</section>
+<section id="paso-3">
+<h2>3. Explora un proyecto</h2>
+<p>Este es un proyecto de ejemplo. Abre las carpetas y pulsa los archivos. Después muestra los ocultos y mira qué aparece:</p>
+<div class="juego" data-juego="carpetas"><h3>El proyecto «recetas»</h3><p>Esta parte necesita JavaScript.</p><script type="application/json">{"filas":[["recetas/","es la raíz del proyecto. Todo lo suyo está aquí dentro."],["recetas/src/","guarda el código del programa. El nombre viene de source, «fuente» en inglés."],["recetas/src/principal.py","es el archivo que se ejecuta primero."],["recetas/src/ingredientes.py","tiene una parte del programa: solo lo que trata de ingredientes."],["recetas/pruebas/","guarda código que comprueba que el programa funciona."],["recetas/pruebas/prueba_ingredientes.py","comprueba el archivo ingredientes.py."],["recetas/docs/","guarda explicaciones más largas que el README."],["recetas/docs/como-instalar.md","explica la instalación paso a paso."],["recetas/datos/","guarda la información que usa el programa."],["recetas/datos/recetas.json","es una lista de recetas de ejemplo."],["recetas/README.md","presenta el proyecto a quien llega por primera vez."],["recetas/.git/","guarda la historia del proyecto. Lo crea y lo cuida Git: no lo toques."],["recetas/.gitignore","dice a Git qué archivos no debe guardar."],["recetas/.env","tiene claves y ajustes de tu computadora. Nunca se sube a GitHub."],["recetas/.editorconfig","indica al editor cuántos espacios usar en cada línea."]]}</script></div>
+</section>
+<section id="paso-4">
+<h2>4. Los archivos con punto</h2>
+<p>Un nombre que empieza por punto queda <strong>oculto</strong>. En inglés se llaman <em lang="en">dotfiles</em>. No son peligrosos ni secretos: están ocultos porque se tocan poco y estorbarían en la lista.</p>
+<p>Casi todos guardan configuración:</p>
+<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table><thead><tr><th>Archivo</th><th>Para qué sirve</th></tr></thead><tbody><tr><td><code>~/.bashrc</code></td><td>ajustes de tu terminal, como atajos y colores</td></tr>
+<tr><td><code>~/.gitconfig</code></td><td>tu nombre y tu correo para los commits</td></tr>
+<tr><td><code>~/.ssh/</code></td><td>tus llaves SSH</td></tr>
+<tr><td><code>~/.config/</code></td><td>la configuración de muchos programas</td></tr>
+<tr><td><code>~/.cache/</code></td><td>copias temporales para ir más rápido</td></tr></tbody></table></div>
+<p>Muchas personas guardan sus dotfiles en un repositorio para llevarse sus ajustes a otra computadora. Si lo haces, revisa antes que no haya claves dentro.</p>
+<p class="note">Oculto no significa protegido. Cualquiera que use tu cuenta puede ver esos archivos con <code>ls -a</code>.</p>
+</section>
+<section id="paso-5">
+<h2>5. Ordena un proyecto</h2>
+<p>No existe una única forma correcta, pero estas costumbres ayudan a cualquiera que abra tu proyecto:</p>
+<ul>
+<li>Una carpeta por proyecto, con un <code>README.md</code> en la raíz.</li>
+<li>Agrupa por tema: lo que cambia junto vive junto.</li>
+<li>Pocas capas. Si para abrir un archivo cruzas seis carpetas, sobran.</li>
+<li>Crea una carpeta cuando la necesites, no antes. Un proyecto de tres archivos no necesita ninguna.</li>
+<li>Los nombres <code>cosas</code>, <code>varios</code> o <code>nuevo2</code> no dicen nada. Mejor <code>facturas</code> o <code>imagenes</code>.</li>
+</ul>
+<div class="juego" data-juego="clasifica"><h3>¿Dónde guardarías cada archivo?</h3><p>Esta parte necesita JavaScript.</p><script type="application/json">{"opciones":["raíz","src","docs","datos","no se sube"],"filas":[["README.md","raíz","Es la presentación: debe verse al abrir el proyecto."],["calcular_total.py","src","Es código del programa."],["manual-de-uso.md","docs","Es una explicación larga para las personas."],["paises.json","datos","Es información que el programa lee."],[".env","no se sube","Contiene claves. Se queda en tu computadora."],[".gitignore","raíz","Git lo busca en la raíz del proyecto."]]}</script></div>
+</section>
+<section id="paso-6">
+<h2>6. Practica con un árbol tuyo</h2>
+<p>Crea un proyecto pequeño desde la terminal. La opción <code>-p</code> crea también las carpetas intermedias, y <code>touch</code> crea archivos vacíos:</p>
+<div class="cmd"><pre><code>mkdir -p ~/practica/recetas/src ~/practica/recetas/docs
+cd ~/practica/recetas
+touch README.md src/principal.py docs/ideas.md .editorconfig</code></pre></div>
+<p>Compara las dos listas:</p>
+<div class="cmd"><pre><code>ls
+ls -a</code></pre></div>
+<p>Para ver el árbol dibujado, instala <code>tree</code>:</p>
+<div class="cmd"><pre><code>sudo apt install tree
+tree -a</code></pre></div>
+<div class="out"><b>Deberías ver algo parecido a esto</b><pre>.
+├── docs
+│   └── ideas.md
+├── .editorconfig
+├── README.md
+└── src
+    └── principal.py</pre></div>
+</section>
+<section id="quiz">
+<h2>Quiz de lectura</h2>
+<p>Son seis situaciones cortas. <strong>Lee cada una completa antes de elegir</strong>: a veces la respuesta depende de una sola palabra o de una línea de la terminal.</p>
+<p>No hay límite de tiempo y puedes volver al manual cuando quieras. Se aprueba con cinco aciertos. Si fallas, te diremos qué parte releer.</p>
+<form id="preguntas"></form>
+</section>
+<p class="fuentes">Fuentes: el <a href="https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html" target="_blank" rel="noopener">estándar de jerarquía de archivos de Linux</a> y la <a href="https://specifications.freedesktop.org/basedir-spec/latest/" target="_blank" rel="noopener">especificación de carpetas de configuración</a>, ambos en inglés, consultados en diciembre de 2026.</p>
+</main>
+</div>
+<div id="aviso-copia" class="skip" role="status"></div>
+<footer><div class="in"><a href="../gitignore-y-secretos/">Anterior: .gitignore y secretos</a> · <a href="../tipos-de-aplicaciones/">Siguiente: Tipos de aplicaciones</a> · <a href="../../#manuales">Mapa del curso</a></div></footer>
+<script>
+{
+  const { slug: MANUAL, anterior: PREVIOUS, siguiente: NEXT, minimo: MINIMO, aprobado: APROBADO, listo: DONE_LABEL, preguntas: QUESTIONS } = {
+  "slug": "arbol-de-carpetas",
+  "anterior": {
+    "slug": "gitignore-y-secretos",
+    "nivel": 7,
+    "titulo": "Protege tus secretos con .gitignore"
+  },
+  "siguiente": {
+    "slug": "tipos-de-aplicaciones",
+    "nivel": 9,
+    "titulo": "Conoce los tipos de aplicaciones"
+  },
+  "minimo": 5,
+  "aprobado": "Aprobaste. Leíste con atención y ya no te perderás entre carpetas.",
+  "listo": "Ya lo leí",
+  "preguntas": [
+    {
+      "id": "raiz",
+      "leer": "Ana guarda sus trabajos en su carpeta personal. Un amigo le propone crear la carpeta directamente dentro de /etc.",
+      "pregunta": "¿Es buena idea?",
+      "opciones": {
+        "a": "Sí. Allí todos los programas la encontrarán.",
+        "b": "No. /etc es para la configuración del sistema; lo suyo va en su carpeta personal.",
+        "c": "Da igual, porque todo cuelga de la misma raíz."
+      },
+      "releer": {
+        "enlace": "#paso-1",
+        "texto": "Paso 1"
+      }
+    },
+    {
+      "id": "relativa",
+      "leer": "Estás en /home/ana/programas y escribes esta orden:",
+      "codigo": "cat ../notas/ideas.txt",
+      "pregunta": "¿Qué archivo se abre?",
+      "opciones": {
+        "a": "/home/ana/notas/ideas.txt",
+        "b": "/home/ana/programas/notas/ideas.txt",
+        "c": "/notas/ideas.txt"
+      },
+      "releer": {
+        "enlace": "#paso-2",
+        "texto": "Paso 2"
+      }
+    },
+    {
+      "id": "copia",
+      "leer": "Un manual dice: «ejecuta python3 src/principal.py». Luis lo hace desde su carpeta personal y la terminal responde que el archivo no existe. El archivo sí está en el proyecto.",
+      "pregunta": "¿Qué falló?",
+      "opciones": {
+        "a": "La ruta es absoluta y le falta la barra inicial.",
+        "b": "Python no sabe leer carpetas.",
+        "c": "La ruta es relativa y Luis no está en la carpeta del proyecto."
+      },
+      "releer": {
+        "enlace": "#paso-2",
+        "texto": "Paso 2"
+      }
+    },
+    {
+      "id": "oculto",
+      "leer": "Marta guarda una contraseña en un archivo llamado .clave. Como no aparece al ejecutar ls, piensa que nadie más puede verla.",
+      "pregunta": "¿Tiene razón?",
+      "opciones": {
+        "a": "Sí. El punto cifra el contenido.",
+        "b": "No. El punto solo lo quita de la lista normal; con ls -a aparece.",
+        "c": "Sí, mientras no use la carpeta .config."
+      },
+      "releer": {
+        "enlace": "#paso-4",
+        "texto": "Paso 4"
+      }
+    },
+    {
+      "id": "orden",
+      "leer": "Un proyecto tiene tres archivos de código y un README. Pedro crea ocho carpetas vacías «para cuando crezca».",
+      "pregunta": "¿Qué le recomendarías?",
+      "opciones": {
+        "a": "Borrarlas y crear cada carpeta cuando haga falta.",
+        "b": "Agregar más, para que el proyecto se vea profesional.",
+        "c": "Mover el README a una de ellas."
+      },
+      "releer": {
+        "enlace": "#paso-5",
+        "texto": "Paso 5"
+      }
+    },
+    {
+      "id": "git",
+      "leer": "Al mostrar los archivos ocultos de un proyecto aparece la carpeta .git. Sofía quiere borrarla para ganar espacio.",
+      "pregunta": "¿Qué pasaría?",
+      "opciones": {
+        "a": "Nada: es una copia temporal.",
+        "b": "Se borraría también el código.",
+        "c": "El proyecto perdería toda su historia de commits en esa computadora."
+      },
+      "releer": {
+        "enlace": "#paso-3",
+        "texto": "Paso 3"
+      }
+    }
+  ]
+};
+  const STORAGE_KEY = `manual-${MANUAL}`;
+  const COPIED_MS = 1800;
+  const steps = [...document.querySelectorAll('section[id^="paso-"]')];
+
+  // El almacenamiento puede estar bloqueado; el manual funciona igual, sin recordar el avance.
+  const load = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch { return []; } };
+  const save = ids => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(ids)); } catch { /* sin almacenamiento */ } };
+
+  const stored = load();
+  const saved = Array.isArray(stored) ? stored : [];
+  for (const step of steps) {
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    label.className = 'done';
+    box.type = 'checkbox';
+    box.id = `listo-${step.id}`;
+    box.checked = saved.includes(step.id);
+    box.addEventListener('change', () => { save(doneIds()); render(); writeStore(PENDING_KEY, true); syncProgress(); });
+    label.append(box, DONE_LABEL);
+    step.append(label);
+  }
+
+  const showStar = (name, isDone) => {
+    const star = document.getElementById(`logro-${name}`);
+    star.classList.toggle('ok', isDone);
+    star.querySelector('.oculto').textContent = isDone ? ': conseguida' : ': pendiente';
+  };
+  const showQuizStars = best => {
+    showStar('quiz', best >= MINIMO);
+    showStar('perfecto', best === QUESTIONS.length);
+  };
+  const doneIds = () => steps.filter(s => s.querySelector('.done input').checked).map(s => s.id);
+  const render = () => {
+    const ids = doneIds();
+    document.getElementById('avance').value = ids.length;
+    showStar('pasos', ids.length === steps.length);
+    document.getElementById('cuenta').textContent = `${ids.length} de ${steps.length} pasos listos`;
+    for (const step of steps) document.querySelector(`.toc a[href="#${step.id}"]`).classList.toggle('ok', ids.includes(step.id));
+  };
+  render();
+
+  const notice = document.getElementById('aviso-copia');
+  const copy = async (code, button) => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      button.textContent = 'Copiado';
+      notice.textContent = 'Comando copiado';
+    } catch {
+      getSelection().selectAllChildren(code);
+      button.textContent = 'Ctrl + C';
+      notice.textContent = 'Comando seleccionado. Pulsa Ctrl + C para copiarlo';
+    }
+    setTimeout(() => { button.textContent = 'Copiar'; notice.textContent = ''; }, COPIED_MS);
+  };
+  for (const [index, block] of document.querySelectorAll('.cmd').entries()) {
+    const button = document.createElement('button');
+    const code = block.querySelector('code');
+    code.id = `comando-${index + 1}`;
+    button.type = 'button';
+    button.textContent = 'Copiar';
+    button.setAttribute('aria-describedby', code.id);
+    button.addEventListener('click', () => copy(code, button));
+    block.append(button);
+  }
+
+  // Solo en los manuales que piden el correo.
+  if (document.getElementById('correo')) {
+    // Solo caracteres seguros: el texto termina dentro de un comando de terminal.
+    const SAFE_EMAIL = /^[\w.+-]+@[\w-]+(\.[\w-]+)+$/;
+    const emailInput = document.getElementById('correo');
+    const emailNotice = document.getElementById('correo-aviso');
+    const showEmail = () => {
+      const email = emailInput.value.trim();
+      const isSafe = SAFE_EMAIL.test(email);
+      document.getElementById('mail').textContent = isSafe ? email : 'tu_correo@ejemplo.com';
+      emailNotice.textContent = '';
+      return isSafe || !email;
+    };
+    emailInput.addEventListener('input', showEmail);
+    emailInput.addEventListener('change', () => {
+      if (!showEmail()) emailNotice.textContent = 'Revisa el correo: no se puede usar así en el comando.';
+    });
+    showEmail(); // El navegador puede restaurar el campo al recargar.
+  }
+
+  // --- Avance y quiz ---------------------------------------------------------
+  const SYNC_DELAY_MS = 1500;
+  const REQUEST_TIMEOUT_MS = 15000;
+  const API = 'https://manuales-aprender.cswni.workers.dev';
+  const SESSION_KEY = 'sesion'; // compartida por todos los manuales
+  const LOGIN_KEY = 'entrada';
+  const PENDING_KEY = `pendiente-${MANUAL}`; // hay pasos marcados sin enviar
+  const OWNER_KEY = `de-${MANUAL}`; // de quién es el avance guardado en esta computadora
+  const DRAFT_KEY = `borrador-${MANUAL}`;
+  const BEST_KEY = `quiz-${MANUAL}`;
+
+
+  const byId = id => document.getElementById(id);
+  const element = (tag, props = {}, ...children) => {
+    const node = Object.assign(document.createElement(tag), props);
+    node.append(...children);
+    return node;
+  };
+  const readStore = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const writeStore = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* sin almacenamiento */ } };
+
+  // Llama al servicio. Una sesión caducada se cierra aquí para que la página ofrezca entrar de nuevo.
+  const request = async (method, path, data) => {
+    const token = session?.token;
+    const response = await fetch(API + path, {
+      method,
+      headers: { ...(data && { 'Content-Type': 'application/json' }), ...(token && { Authorization: `Bearer ${token}` }) },
+      body: data && JSON.stringify(data),
+      signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+    }).catch(() => { throw new Error('No hay conexión con el servicio. Revisa tu internet e inténtalo de nuevo.'); });
+    const body = await response.json().catch(() => ({}));
+    if (response.status === 401 && token && session?.token === token) setSession(null);
+    if (!response.ok) throw new Error(body.error || 'Algo falló al guardar. Inténtalo de nuevo.');
+    return body;
+  };
+
+  const storedSession = readStore(SESSION_KEY);
+  let session = typeof storedSession?.token === 'string' && typeof storedSession.usuario === 'string' ? storedSession : null;
+  const notify = text => { byId('aviso').textContent = text; };
+  const work = extra => ({ manual: MANUAL, pasos: doneIds(), ...extra });
+
+  const renderSession = () => {
+    byId('saludo').replaceChildren(...(session
+      ? ['Conectado como ', element('strong', { textContent: session.usuario }), '.']
+      : signedOutGreeting));
+    const [usuario] = /^[\w-]+$/.exec(session?.usuario ?? '') ?? ['USUARIO'];
+    for (const span of document.querySelectorAll('.usuario')) span.textContent = usuario;
+    byId('entrar').textContent = session ? 'Salir' : 'Entrar con GitHub';
+    submit.textContent = session ? 'Enviar mis respuestas' : 'Entrar con GitHub para enviar';
+  };
+  const setSession = value => {
+    session = value;
+    writeStore(SESSION_KEY, value);
+    renderSession();
+  };
+
+  // La espera junta varios pasos marcados seguidos en una sola solicitud.
+  let queue = Promise.resolve();
+  let syncTimer;
+  let isRestored = false; // hasta leer lo guardado no se envía nada, para no pisarlo
+  const syncProgress = () => {
+    clearTimeout(syncTimer);
+    if (session) syncTimer = setTimeout(sendProgress, SYNC_DELAY_MS);
+  };
+  const pushProgress = async () => {
+    if (!session || !readStore(PENDING_KEY)) return;
+    if (!isRestored) await pullProgress();
+    if (isClosed()) return; // el servicio no guarda pasos de un nivel cerrado; quedan aquí hasta que se abra
+    writeStore(PENDING_KEY, false);
+    try {
+      await request('POST', '/progreso', work());
+    } catch (error) {
+      writeStore(PENDING_KEY, true);
+      throw error;
+    }
+    notify('Avance guardado.');
+  };
+  const sendProgress = () => {
+    queue = queue.then(pushProgress).catch(error => notify(error.message));
+    return queue;
+  };
+
+  const toHex = bytes => [...new Uint8Array(bytes)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  const startLogin = async target => {
+    const verificador = toHex(crypto.getRandomValues(new Uint8Array(32)));
+    const reto = toHex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(verificador)));
+    try {
+      sessionStorage.setItem(LOGIN_KEY, JSON.stringify({ verificador, target }));
+    } catch {
+      notify('Tu navegador bloquea el almacenamiento, que hace falta para entrar.');
+      return;
+    }
+    location.assign(`${API}/entrar?${new URLSearchParams({ manual: MANUAL, reto })}`);
+  };
+
+  // Al volver de GitHub, la dirección trae un código de un solo uso. Se quita enseguida del historial.
+  const finishLogin = async () => {
+    const params = new URLSearchParams(location.hash.slice(1));
+    const codigo = params.get('codigo');
+    const outcome = params.get('entrada');
+    if (!codigo && !outcome) return;
+    history.replaceState(null, '', location.pathname + location.search);
+    let pending = null;
+    try {
+      pending = JSON.parse(sessionStorage.getItem(LOGIN_KEY));
+      sessionStorage.removeItem(LOGIN_KEY);
+    } catch { /* sin almacenamiento */ }
+    if (outcome) {
+      notify(outcome === 'cancelada' ? 'No entraste. Puedes leer el manual e intentarlo cuando quieras.' : 'GitHub no respondió como esperábamos. Inténtalo de nuevo.');
+      return;
+    }
+    if (!pending) {
+      notify('No se pudo completar la entrada. Vuelve a pulsar Entrar con GitHub.');
+      return;
+    }
+    try {
+      const { sesion, usuario } = await request('POST', '/sesion', { codigo, verificador: pending.verificador });
+      setSession({ token: sesion, usuario });
+      if (pending.target === 'quiz') submit.scrollIntoView({ block: 'center' });
+    } catch (error) {
+      notify(error.message);
+    }
+  };
+
+  const clearLocal = () => {
+    for (const box of document.querySelectorAll('.done input')) box.checked = false;
+    save([]);
+    render();
+    for (const key of [BEST_KEY, DRAFT_KEY, PENDING_KEY, OWNER_KEY]) writeStore(key, null);
+    quizForm.reset();
+    result.replaceChildren();
+    showQuizStars(0);
+    for (const mark of quizForm.querySelectorAll('.mark')) mark.replaceChildren();
+  };
+
+  // Un nivel cerrado no muestra su contenido. Si el servicio no responde, el manual se puede leer igual.
+  const isClosed = () => document.body.classList.contains('cerrado');
+  const showDoor = isOpen => {
+    document.body.classList.toggle('cerrado', !isOpen);
+    byId('puerta').hidden = isOpen;
+    if (isOpen) return;
+    byId('puerta-texto').textContent = session
+      ? `Para abrirlo, aprueba el quiz del nivel ${PREVIOUS.nivel}: ${PREVIOUS.titulo}.`
+      : 'Entra con GitHub para comprobar si ya lo abriste, o vuelve al mapa y empieza por el primer nivel.';
+  };
+
+  // Lo guardado en la cuenta manda. Si aquí hay pasos sin enviar, se suman.
+  const pullProgress = async () => {
+    const { token } = session;
+    const { usuario, pasos, mejor, abierto } = await request('GET', `/progreso?manual=${MANUAL}`);
+    if (session?.token !== token) throw new Error('La sesión cambió. Vuelve a intentarlo.');
+    const owner = readStore(OWNER_KEY);
+    if (owner && owner !== usuario) clearLocal();
+    writeStore(OWNER_KEY, usuario);
+    showDoor(abierto !== false);
+    const isPending = readStore(PENDING_KEY);
+    for (const step of steps) {
+      const box = byId(`listo-${step.id}`);
+      box.checked = pasos.includes(step.id) || (isPending === true && box.checked);
+    }
+    save(doneIds());
+    render();
+    setSession({ token, usuario });
+    if (Number.isInteger(mejor)) showBest(mejor);
+    isRestored = true;
+  };
+  const restoreProgress = () => {
+    if (!session) return;
+    queue = queue.then(pullProgress).then(() => notify('Tu avance está al día.')).then(pushProgress)
+      .catch(error => {
+        notify(error.message);
+        if (!session) showDoor(!PREVIOUS); // la sesión caducó
+      });
+  };
+
+  // Deja la computadora limpia para la siguiente persona.
+  const signOut = async () => {
+    clearTimeout(syncTimer);
+    await queue;
+    let message = 'Saliste. Tu avance sigue guardado en tu cuenta.';
+    try {
+      if (isClosed() && readStore(PENDING_KEY)) throw new Error('Marcaste pasos en este nivel, pero está cerrado y no se pueden guardar.');
+      await pushProgress();
+      await request('POST', '/salir', {});
+    } catch (error) {
+      if (session && !confirm(`${error.message}\n\nSi sales ahora, puede perderse lo último que marcaste. ¿Salir de todos modos?`)) return;
+      message = 'Saliste.';
+    }
+    clearLocal();
+    isRestored = false;
+    setSession(null);
+    showDoor(!PREVIOUS);
+    notify(message);
+  };
+
+  const shuffle = list => list.map(item => [Math.random(), item]).sort((a, b) => a[0] - b[0]).map(([, item]) => item);
+  const quizForm = byId('preguntas');
+  for (const [index, question] of QUESTIONS.entries()) {
+    const options = shuffle(Object.entries(question.opciones)).map(([value, text]) => element('label', { className: 'opt' },
+      element('input', { type: 'radio', name: question.id, value, required: true }), element('span', { textContent: text })));
+    const fieldset = element('fieldset', { id: `pregunta-${question.id}` },
+      element('legend', { textContent: `Situación ${index + 1}` }),
+      element('p', { className: 'read', textContent: question.leer }),
+      ...(question.codigo ? [element('pre', { textContent: question.codigo, tabIndex: 0 })] : []),
+      element('p', { className: 'ask', textContent: question.pregunta }),
+      ...options,
+      element('div', { className: 'mark', id: `correccion-${question.id}` }));
+    fieldset.setAttribute('aria-describedby', `correccion-${question.id}`);
+    quizForm.append(fieldset);
+  }
+  const submit = element('button', { className: 'go', textContent: 'Enviar mis respuestas' });
+  const result = element('div', { id: 'resultado', tabIndex: -1 });
+  result.setAttribute('role', 'status');
+  quizForm.append(element('p', { textContent: 'Al enviar, tu usuario de GitHub y tu resultado se publican en el canal de Slack del curso.' }), submit, result);
+
+  const showBest = best => {
+    writeStore(BEST_KEY, best);
+    showQuizStars(best);
+    if (!result.querySelector('.score')) result.replaceChildren(element('p', { textContent: `Tu mejor resultado hasta ahora: ${best} de ${QUESTIONS.length}.` }));
+  };
+  const storedBest = readStore(BEST_KEY);
+  showQuizStars(storedBest ?? 0);
+  if (Number.isInteger(storedBest)) showBest(storedBest);
+
+  // El borrador conserva las respuestas mientras la persona entra con GitHub.
+  const answers = () => Object.fromEntries(new FormData(quizForm));
+  const draft = readStore(DRAFT_KEY) ?? {};
+  for (const input of quizForm.querySelectorAll('input')) input.checked = draft[input.name] === input.value;
+
+  const showMarks = wrongIds => {
+    for (const { id, releer } of QUESTIONS) {
+      const mark = quizForm.querySelector(`#pregunta-${id} .mark`);
+      mark.replaceChildren(...(wrongIds.includes(id)
+        ? ['Todavía no. Vuelve a leer: ', element('a', { href: releer.enlace, textContent: releer.texto })]
+        : ['Correcto ✓']));
+    }
+  };
+  const clearMark = event => { event.target.closest('fieldset')?.querySelector('.mark').replaceChildren(); };
+  quizForm.addEventListener('change', event => { clearMark(event); writeStore(DRAFT_KEY, answers()); });
+
+  const nextText = () => {
+    if (!NEXT) return 'Superaste el último nivel del curso. Vuelve al mapa a ver despegar tu cohete.';
+    return NEXT.mundo
+      ? `Superaste este mundo. En el mapa se despeja la niebla y descubres ${NEXT.mundo}.`
+      : `Superaste el nivel. Ya está abierto el nivel ${NEXT.nivel}: ${NEXT.titulo}.`;
+  };
+  const showResult = data => {
+    showMarks(data.fallos);
+    showQuizStars(data.mejor);
+    result.replaceChildren(
+      element('p', { className: 'score', textContent: `${data.aciertos} de ${data.total}` }),
+      element('p', { textContent: data.aprobado
+        ? APROBADO
+        : `Aún no llegas a ${MINIMO}. Relee las partes señaladas arriba, cambia esas respuestas y envía de nuevo.` }),
+      element('p', { textContent: `${data.enviado ? 'Tu resultado se guardó y se envió a Slack.' : 'Tu resultado se guardó, pero no se pudo enviar a Slack.'} Mejor resultado: ${data.mejor} de ${data.total}.` }),
+      ...(data.aprobado ? [element('p', {}, element('strong', { textContent: nextText() })),
+        element('a', { className: 'go enlace', href: '../../#manuales', textContent: 'Volver al mapa' })] : []));
+    result.focus();
+  };
+
+  quizForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (!session) {
+      startLogin('quiz');
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = 'Enviando…';
+    try {
+      clearTimeout(syncTimer);
+      await queue;
+      if (!isRestored) await pullProgress();
+      const data = await request('POST', '/resultados', work({ respuestas: answers() }));
+      writeStore(BEST_KEY, data.mejor);
+      writeStore(PENDING_KEY, false);
+      showResult(data);
+    } catch (error) {
+      result.replaceChildren(element('p', { className: 'note', textContent: error.message }));
+      result.focus();
+    } finally {
+      submit.disabled = false;
+      renderSession();
+    }
+  });
+
+  const signedOutGreeting = [...byId('saludo').childNodes];
+  byId('entrar').addEventListener('click', () => (session ? signOut() : startLogin('inicio')));
+  renderSession();
+  // Si alguien entra o sale en otra pestaña, esta se pone al día.
+  addEventListener('storage', event => { if (event.key === SESSION_KEY) location.reload(); });
+  // «Atrás» puede traer la página tal como estaba, con la cuenta de quien ya salió.
+  addEventListener('pageshow', event => { if (event.persisted && readStore(SESSION_KEY)?.token !== session?.token) location.reload(); });
+  finishLogin().then(() => {
+    if (!session) showDoor(!PREVIOUS);
+    restoreProgress();
+  });
+}
+</script>
+<script type="module" src="../../interactivos/cargar.js"></script>
+</body>
+</html>

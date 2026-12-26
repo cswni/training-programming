@@ -1,4 +1,6 @@
 // Convierte el texto de contenido/*.md en HTML. Admite solo lo que usan los manuales.
+import { diagram } from './diagrama.mjs';
+
 const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;' };
 export const escapeHtml = text => text.replace(/[&<>]/g, char => ESCAPES[char]);
 const fillFields = html => html
@@ -42,7 +44,46 @@ ${signs.map(({ text }) => `<li>${inline(text)}</li>`).join('\n')}
 </ol><a href="${url}" target="_blank" rel="noopener">Abrir la imagen en grande</a></figcaption></figure>`;
 }
 
+const board = svg => `<div class="marco" tabindex="0" role="group" aria-label="Diagrama"><div class="lienzo">${svg}</div></div>`;
+
+// Un diagrama que se recorre paso a paso. Sin JavaScript se leen todos los pasos en una lista.
+function tour(info, body) {
+  const [drawing, steps] = body.split('\n---\n');
+  const { svg, parts } = diagram(info, drawing.split('\n'));
+  const items = steps.split('\n').map(line => {
+    const at = line.indexOf(' | ');
+    const ids = line.slice(0, at).split(' ');
+    const unknown = ids.find(id => !parts.has(id));
+    if (at < 0 || unknown) throw new Error(`Paso mal escrito (${unknown}): ${line}`);
+    return `<li data-partes="${escapeHtml(ids.join(' '))}">${inline(line.slice(at + 3))}</li>`;
+  });
+  return `<div class="recorrido" data-recorrido>${board(svg)}<ol>\n${items.join('\n')}\n</ol></div>`;
+}
+
+// Los datos de una pieza interactiva: «clave: a, b» y filas «a | b | c».
+function widget(info, body) {
+  const [, name, title] = info.match(/^([a-z-]+) \| (.+)$/) ?? [];
+  if (!name) throw new Error(`Interactivo mal escrito: ${info}`);
+  const lines = body.split('\n').filter(Boolean);
+  const rows = lines.filter(line => line.includes(' | ')).map(line => line.split(' | '));
+  const lists = lines.filter(line => !line.includes(' | ')).map(line => [line.slice(0, line.indexOf(': ')), line.slice(line.indexOf(': ') + 2).split(', ')]);
+  const data = { ...Object.fromEntries(lists), filas: rows };
+  if (name === 'clasifica') for (const [item, answer, why] of rows) if (!why || !data.opciones.includes(answer)) throw new Error(`Clasifica: revisa «${item}»`);
+  return `<div class="juego" data-juego="${name}"><h3>${inline(title)}</h3><p>Esta parte necesita JavaScript.</p><script type="application/json">${JSON.stringify(data).replaceAll('<', '\\u003c')}</script></div>`;
+}
+
+function table(lines) {
+  const cells = line => line.replace(/^\| | \|$/g, '').split(' | ');
+  const row = (line, tag) => `<tr>${cells(line).map(cell => `<${tag}>${inline(cell)}</${tag}>`).join('')}</tr>`;
+  const width = cells(lines[0]).length;
+  if (lines.some(line => cells(line).length !== width)) throw new Error(`Tabla con filas desiguales: ${lines[0]}`);
+  return `<div class="tabla" tabindex="0" role="group" aria-label="Tabla"><table><thead>${row(lines[0], 'th')}</thead><tbody>${lines.slice(1).map(line => row(line, 'td')).join('\n')}</tbody></table></div>`;
+}
+
 function fence(info, body, slug) {
+  if (info.startsWith('diagrama ')) return board(diagram(info.slice(9), body.split('\n')).svg);
+  if (info.startsWith('recorrido ')) return tour(info.slice(10), body);
+  if (info.startsWith('interactivo ')) return widget(info.slice(12), body);
   if (info.startsWith('captura ')) return capture(info, body, slug);
   if (info === '') return `<div class="cmd"><pre><code>${fillFields(escapeHtml(body))}</code></pre></div>`;
   const label = info.match(/^salida (.+)$/)?.[1];
@@ -79,6 +120,7 @@ export function render(block, slug) {
   if (block.type === 'fence') return fence(block.info, block.body, slug);
   const { lines } = block;
   if (lines[0] === '{{pedir-correo}}') return EMAIL_FIELD;
+  if (lines.every(line => line.startsWith('| '))) return table(lines);
   if (lines.every(line => line.startsWith('- '))) return list('ul', lines.map(line => line.slice(2)));
   if (lines.every(line => /^\d+\. /.test(line))) return list('ol', lines.map(line => line.replace(/^\d+\. /, '')), parseInt(lines[0], 10));
   if (lines.every(line => line.startsWith('> '))) return `<p class="note">${inline(lines.map(line => line.slice(2)).join(' '))}</p>`;

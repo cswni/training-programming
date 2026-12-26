@@ -2,12 +2,15 @@
 .valle{--cielo:light-dark(#c3e9f3,#12263f);--lejos:light-dark(#8fcfa6,#1d4a43);--suelo:light-dark(#6cc08b,#1f5a45);--suelo2:light-dark(#52ab74,#184a38);--camino:light-dark(#f6e2ab,#c4a566);--orilla:light-dark(#a98a4a,#0f3126);--hoja:light-dark(#2f9a62,#2b7a57);--hoja2:light-dark(#1f7d4d,#1c5f43);--tono:#ffc629}
 .selva{--cielo:light-dark(#ffdcae,#2a1c38);--lejos:light-dark(#5aa877,#1c4238);--suelo:light-dark(#2f7d55,#163c30);--suelo2:light-dark(#266a47,#113126);--camino:light-dark(#eccd8c,#b18d57);--orilla:light-dark(#174d34,#0a231b);--hoja:light-dark(#53b56c,#2f7d50);--hoja2:light-dark(#3b9a57,#22623e);--tono:#ff9b80}
 .islas{--cielo:light-dark(#d3f1f0,#0e2440);--lejos:light-dark(#8fd0d6,#17405c);--suelo:light-dark(#3fa7b8,#12506a);--suelo2:light-dark(#6cc4d0,#1b6582);--camino:light-dark(#d89f62,#96703f);--orilla:light-dark(#7a4f28,#4d351c);--hoja:light-dark(#5fc287,#2f7d5c);--hoja2:light-dark(#3f9f69,#226349);--tono:#93dfb4}
+.cuevas{--cielo:light-dark(#dcd3ee,#1c1730);--lejos:light-dark(#b8a9d6,#2d2549);--suelo:light-dark(#9886bd,#3a3060);--suelo2:light-dark(#8572ac,#2e2650);--camino:light-dark(#f3eaff,#a894d6);--orilla:light-dark(#4b3b70,#120e22);--hoja:#4fb585;--hoja2:#3f9f69;--tono:#cdbcf5}
+.observatorio{--cielo:light-dark(#ffd9d0,#1d1238);--lejos:light-dark(#e9a9bd,#4a2a5e);--suelo:light-dark(#f0bf9c,#5b3a63);--suelo2:light-dark(#e6ab85,#4d3057);--camino:light-dark(#fff3df,#d8a6c4);--orilla:light-dark(#a8644f,#2a1836);--hoja:#4fb585;--hoja2:#3f9f69;--tono:#f7b3cf}
 .nubes.mundo{--cielo:light-dark(#abcbf6,#1a1a44);--lejos:light-dark(#c9dcfa,#2a2a63);--suelo:light-dark(#dbe8fd,#34357a);--suelo2:light-dark(#c3d8fa,#2b2c69);--camino:light-dark(#ffc629,#ffc629);--orilla:light-dark(#fff,#1a1a44);--hoja:#4fb585;--hoja2:#3f9f69;--tono:#9fd3f0}
 .mundo{--piedra:light-dark(#c9d6cf,#7f988d);--piedra2:light-dark(#a7bab0,#657c72);--tronco:light-dark(#8a5a33,#5f4026);--nube:light-dark(#fff,#4b5578);--nube2:light-dark(#dcebf3,#3b4465);--ventana:light-dark(#9fd3f0,#ffe08a);--haz:light-dark(0,.35);--portal:#0c2b23;
 position:relative;isolation:isolate;overflow:clip;padding:0;background:var(--cielo);--horizonte:235px}
 .mundo>svg{position:absolute;left:0;width:100%}.mundo .lejos{top:calc(var(--horizonte) - 95px);height:150px}.mundo .suelo{top:var(--horizonte);height:calc(100% - var(--horizonte))}
 .astro{position:absolute;top:44px;right:max(9%,40px);width:84px;height:84px;border-radius:50%;background:light-dark(#ffc629,#f1f4e4);box-shadow:light-dark(inset 0 0 #0000,inset -20px -8px 0 #c3cbb8)}
 .selva .astro{right:34%;top:120px;background:light-dark(#ff9b80,#f1f4e4)}
+.cuevas .astro,.cuevas .cielo-nubes{display:none}.cuevas.mundo{--piedra:light-dark(#b3a3d1,#584a86);--piedra2:light-dark(#8f7cb5,#43376c)}
 .tablero{position:relative;height:680px;max-width:1440px;margin-inline:auto;--e:1}.tablero.alto{height:760px}
 .cosa,.salida,.nivel{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%)}
 .cosa{width:calc(var(--w)*var(--e)*1px);transform:translate(-50%,-100%);z-index:var(--y);overflow:visible}
@@ -74,6 +77,8 @@ position:relative;isolation:isolate;overflow:clip;padding:0;background:var(--cie
 .arbol,.palmera,.pino{animation:mecer 6s ease-in-out infinite alternate;transform-origin:50% 100%}.barco,.ballena{animation:flotar 4s ease-in-out infinite alternate}.globo{animation:flotar 6s ease-in-out infinite alternate}
 .piton{animation:asomar 5s ease-in-out infinite alternate}.olas{animation:ola 5s ease-in-out infinite alternate}
 .completo .salida [href="#m-cohete"]{animation:despegar 7s cubic-bezier(.6,0,.8,.4) infinite}
+.cuevas .orilla{stroke-width:30}.cuevas .senda,.cuevas .hecho{stroke-width:18;stroke-dasharray:14 6;stroke-linecap:butt}.observatorio .senda,.observatorio .hecho{stroke-width:14;stroke-dasharray:26 14}
+.murcielago,.satelite{animation:flotar 3s ease-in-out infinite alternate}.planeta{animation:flotar 7s ease-in-out infinite alternate}.fuego{animation:brillo .9s ease-in-out infinite var(--marcha,running)}
 @keyframes deriva{to{transform:translateX(90px)}}
 @keyframes llamar{50%{transform:translateY(-7px)}}
 @keyframes brillo{50%{opacity:.65}}
@@ -95,4 +100,4 @@ position:relative;isolation:isolate;overflow:clip;padding:0;background:var(--cie
 .cielo-nubes svg:nth-child(n){top:190px}.base{width:158px}.niebla svg{width:120%}.bit{width:52px}
 .nivel-dentro{grid-template-columns:minmax(0,1fr)}.nivel-dibujo svg{max-height:150px}.nivel-datos{padding:22px}
 }
-@media(prefers-reduced-motion:reduce){.cursor,.haz,.luz,.puertas,.mundo *,#nivel,#hallazgo,.bit use{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion:reduce){.cursor,.fuego,.haz,.luz,.puertas,.mundo *,#nivel,#hallazgo,.bit use{animation:none!important;transition:none!important}}

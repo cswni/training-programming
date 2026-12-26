@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Una hoja con un diagrama de flujo dibujado a lápiz">
+<path d="M50 24h230v252H50z" fill="#f4f8f5"/><path d="M165 76v32M165 178v36M213 143h34v70" fill="none" stroke="#0c2b23" stroke-width="7"/><rect x="118" y="44" width="94" height="34" rx="8" fill="#9fd3f0"/><path d="M165 106l50 37-50 37-50-37z" fill="#ffc629"/><rect x="84" y="214" width="100" height="36" rx="8" fill="#93dfb4"/><rect x="204" y="214" width="62" height="36" rx="8" fill="#ff9b80"/><text x="165" y="155" font-family="ui-monospace,DejaVu Sans Mono,Consolas,monospace" font-size="30" font-weight="700" text-anchor="middle" fill="#0c2b23">?</text><use href="#lapiz" x="236" y="40" width="150" height="150"/>
+</svg>

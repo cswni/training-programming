@@ -20,8 +20,8 @@ const order = stages.flatMap(({ manuales }) => manuales);
 const manuals = new Map(order.map(slug => [slug, readManual(slug, read(`contenido/${slug}.md`))]));
 
 // Agrega al dibujo solo las piezas compartidas que usa.
-function drawing(path) {
-  const svg = read(path).trim();
+const drawing = path => withParts(read(path).trim(), path);
+function withParts(svg, path) {
   const used = [...new Set([...svg.matchAll(/href="#([\w-]+)"/g)].map(([, id]) => id))];
   const symbols = used.map(id => {
     const symbol = parts.match(new RegExp(`<symbol id="${id}"[^]*?</symbol>`))?.[0];
@@ -59,7 +59,7 @@ function manualPage(manual) {
   const next = neighbor(order[at + 1]);
   const data = {
     slug: manual.slug, anterior: neighbor(order[at - 1]), siguiente: next && { ...next, mundo: stageOf(next.slug) === stage ? undefined : `${stageOf(next.slug).articulo} ${stageOf(next.slug).mundo}` },
-    minimo: minimum(manual), aprobado: manual.aprobado, listo: manual.tipo === 'tour' ? 'Ya lo vi' : 'Paso listo',
+    minimo: minimum(manual), aprobado: manual.aprobado, listo: { tour: 'Ya lo vi', lectura: 'Ya lo leí' }[manual.tipo] ?? 'Paso listo',
     preguntas: manual.preguntas.map(({ id, leer, codigo, pregunta, opciones, review }) => ({ id, leer, codigo, pregunta, opciones, releer: reviewLink(manual, review) })),
   };
   const values = {
@@ -81,6 +81,10 @@ function manualPage(manual) {
     PIE: footer(manual.slug),
     DATOS: JSON.stringify(data, null, 2).replaceAll('<', '\\u003c'),
   };
+  const isRich = /data-(juego|recorrido)|class="diagrama"/.test(values.SECCIONES);
+  values.SECCIONES = values.SECCIONES.replace(/<svg class="diagrama"[^]*?<\/svg>/g, svg => withParts(svg, manual.slug));
+  values.ESTILOS = isRich ? '<link rel="stylesheet" href="../../interactivos/interactivos.css">' : '';
+  values.PIEZAS = isRich ? '<script type="module" src="../../interactivos/cargar.js"></script>' : '';
   return template.replace(/@@(\w+)@@/g, (_, name) => {
     if (!(name in values)) throw new Error(`Falta el valor ${name}`);
     return values[name];

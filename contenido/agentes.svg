@@ -1,0 +1,3 @@
+<svg viewBox="0 0 400 300" role="img" aria-label="Un robot con una llave inglesa, un libro y un candado alrededor">
+<circle cx="200" cy="150" r="118" fill="none" stroke="#ffc629" stroke-width="10" stroke-dasharray="4 22" stroke-linecap="round"/><use href="#robot" x="130" y="60" width="140" height="180"/><use href="#llave-inglesa" x="12" y="30" width="100" height="100"/><use href="#libro" x="292" y="36" width="96" height="86"/><use href="#candado" x="24" y="186" width="72" height="90"/><use href="#ventana" x="290" y="190" width="100" height="80"/>
+</svg>
