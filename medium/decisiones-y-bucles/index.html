@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Haz que tu programa decida y repita</title>
+  <meta name="description" content="Cómo usar if, while y for en Python para crear un juego de adivinar el número, paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/decisiones-y-bucles/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Haz que tu programa decida y repita">
+  <meta property="og:description" content="Cómo usar if, while y for en Python para crear un juego de adivinar el número, paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/decisiones-y-bucles/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Haz que tu programa decida y repita</h1>
+      <p class="subtitle">Cómo usar if, while y for en Python para crear un juego de adivinar el número, paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/decisiones-y-bucles/portada.png" alt="Un camino que se divide en dos y otro que da la vuelta">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 3: Programar con Python (Selva Pitón).</figcaption>
+    </figure>
+    <p>Al terminar, tendrás un juego: la computadora piensa un número y tú lo adivinas con pistas.</p>
+    <p>La idea: hasta ahora tus programas iban siempre en línea recta. Con una <strong>condición</strong> pueden elegir entre dos caminos. Con un <strong>bucle</strong> pueden repetir una parte.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li><code>input</code> entrega texto e <code>int</code> lo convierte en número. Está en <a href="https://cswni.github.io/training-programming/manuales/primer-programa-python/#paso-5">Primer programa en Python</a>.</li>
+<li>El signo <code>=</code> guarda un dato en una variable. Está en el <a href="https://cswni.github.io/training-programming/manuales/primer-programa-python/#paso-3">paso 3</a> de ese manual.</li>
+</ul>
+    <p>Entra en tu proyecto y ábrelo:</p>
+    <pre><code>cd ~/programas
+code .</code></pre>
+    <h2>1. Decide con if</h2>
+    <p>Crea un archivo <code>edad.py</code>:</p>
+    <pre><code># edad.py
+edad = int(input(&quot;¿Cuántos años tienes? &quot;))
+if edad &gt;= 18:
+    print(&quot;Puedes votar.&quot;)
+else:
+    print(&quot;Todavía no puedes votar.&quot;)
+print(&quot;Gracias por responder.&quot;)</code></pre>
+    <p>Ejecútalo dos veces con <code>python3 edad.py</code>: una con <code>20</code> y otra con <code>15</code>.</p>
+    <p>Léelo como una frase: <strong>si</strong> la edad es mayor o igual que 18, muestra el primer mensaje; <strong>si no</strong>, el segundo. El agradecimiento aparece siempre.</p>
+    <blockquote><p><strong>El espacio del principio importa.</strong> Las cuatro posiciones hacia dentro indican qué líneas pertenecen al <code>if</code>. La última línea no tiene ese espacio, por eso no depende de la condición. El editor lo pone al pulsar Tab.</p></blockquote>
+    <h2>2. Compara valores</h2>
+    <ul>
+<li><code>==</code> pregunta si dos valores son iguales.</li>
+<li><code>!=</code> pregunta si son distintos.</li>
+<li><code>&lt;</code> y <code>&gt;</code> preguntan si es menor o mayor.</li>
+<li><code>&lt;=</code> y <code>&gt;=</code> incluyen el valor igual.</li>
+</ul>
+    <p>Ojo con la diferencia: <code>edad = 18</code> <strong>guarda</strong> un dato y <code>edad == 18</code> <strong>hace una pregunta</strong>.</p>
+    <p>Para más de dos caminos se usa <code>elif</code>, que significa «si no, pero si…»:</p>
+    <pre><code># nota.py
+nota = int(input(&quot;¿Qué nota sacaste, de 0 a 10? &quot;))
+if nota &gt;= 9:
+    print(&quot;Excelente&quot;)
+elif nota &gt;= 6:
+    print(&quot;Aprobado&quot;)
+else:
+    print(&quot;A repasar&quot;)</code></pre>
+    <p>Python comprueba de arriba abajo y se queda con el <strong>primer</strong> camino que se cumple. Con un 10 muestra solo <code>Excelente</code>, aunque 10 también sea mayor que 6.</p>
+    <h2>3. Repite con while</h2>
+    <p><code>while</code> significa «mientras». Repite un bloque mientras la condición se cumpla:</p>
+    <pre><code># cuenta_atras.py
+numero = 3
+while numero &gt; 0:
+    print(numero)
+    numero = numero - 1
+print(&quot;¡Despegue!&quot;)</code></pre>
+    <p><strong>Deberías ver:</strong></p>
+    <pre><code>3
+2
+1
+¡Despegue!</code></pre>
+    <p>Síguelo con papel y lápiz. En cada vuelta, <code>numero</code> baja en uno. Cuando llega a 0, la condición ya no se cumple y el programa continúa.</p>
+    <blockquote><p><strong>Si olvidas la línea que resta, no termina nunca.</strong> Se llama bucle infinito. Detenlo con <strong>Ctrl + C</strong>.</p></blockquote>
+    <h2>4. Crea el juego</h2>
+    <p>Junta las dos ideas en <code>adivina.py</code>. Escríbelo sin copiarlo, para ir entendiendo cada línea:</p>
+    <pre><code># adivina.py
+import random
+
+secreto = random.randint(1, 20)
+intentos = 0
+respuesta = 0
+
+print(&quot;Pensé un número del 1 al 20.&quot;)
+while respuesta != secreto:
+    respuesta = int(input(&quot;¿Cuál es? &quot;))
+    intentos = intentos + 1
+    if respuesta &lt; secreto:
+        print(&quot;Es más alto.&quot;)
+    elif respuesta &gt; secreto:
+        print(&quot;Es más bajo.&quot;)
+
+print(f&quot;¡Acertaste en {intentos} intentos!&quot;)</code></pre>
+    <ul>
+<li><code>import random</code> trae una herramienta que ya viene con Python.</li>
+<li><code>random.randint(1, 20)</code> elige un número al azar entre 1 y 20, ambos incluidos.</li>
+<li>El <code>if</code> está dentro del <code>while</code>, por eso las líneas que dependen del <code>if</code> tienen el doble de espacio.</li>
+</ul>
+    <p>Juega varias veces. ¿Cuál es la mejor estrategia? Prueba a empezar por el 10.</p>
+    <h2>5. Repite un número fijo de veces</h2>
+    <p>Cuando sabes cuántas veces repetir, <code>for</code> es más cómodo:</p>
+    <pre><code># tabla.py
+numero = int(input(&quot;¿Qué tabla quieres ver? &quot;))
+for i in range(1, 11):
+    print(f&quot;{numero} x {i} = {numero * i}&quot;)</code></pre>
+    <p><code>range(1, 11)</code> va del 1 al 10. El último número <strong>no se incluye</strong>, algo que confunde a todo el mundo al principio.</p>
+    <h2>6. Guarda tu trabajo</h2>
+    <pre><code>git status
+git add adivina.py edad.py nota.py cuenta_atras.py tabla.py
+git commit -m &quot;Agrega un juego de adivinar y ejemplos de bucles&quot;
+git push</code></pre>
+    <h2>Si algo falla</h2>
+    <h3>IndentationError</h3>
+    <p>Hay un espacio de más o de menos al principio de una línea. Compara la línea que señala el mensaje con las de su mismo bloque.</p>
+    <h3>SyntaxError: expected &#x27;:&#x27;</h3>
+    <p>Falta el signo <code>:</code> al final de un <code>if</code>, <code>elif</code>, <code>else</code>, <code>while</code> o <code>for</code>.</p>
+    <h3>SyntaxError: invalid syntax. Maybe you meant &#x27;==&#x27;</h3>
+    <p>Escribiste <code>=</code> donde querías comparar. Usa <code>==</code>.</p>
+    <h3>El programa no termina</h3>
+    <p>Es un bucle infinito. Pulsa <strong>Ctrl + C</strong> y busca qué línea debería cambiar la condición.</p>
+    <h2>Buenas costumbres</h2>
+    <ul>
+<li>Prueba cada camino: si hay un <code>if</code> con tres opciones, ejecuta el programa tres veces.</li>
+<li>Prueba también los límites. En una condición con 18, prueba 17, 18 y 19.</li>
+<li>Si no entiendes un bucle, síguelo en papel y anota cuánto vale cada variable en cada vuelta.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/decisiones-y-bucles/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/estilos-de-nombres/">Distingue los estilos de nombres: camel, Pascal, snake y kebab</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/listas-y-funciones/">Organiza tu código con listas y funciones</a> →</p>
+    <p><em>Fuente: <a href="https://docs.python.org/es/3/tutorial/controlflow.html">tutorial oficial de Python sobre control de flujo, en español</a>, consultado en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

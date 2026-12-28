@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Guarda los datos de tu programa en un archivo</title>
+  <meta name="description" content="Cómo leer y escribir archivos JSON en Python para que tu programa de tareas recuerde los datos al cerrarse, paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/guardar-en-archivos/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Guarda los datos de tu programa en un archivo">
+  <meta property="og:description" content="Cómo leer y escribir archivos JSON en Python para que tu programa de tareas recuerde los datos al cerrarse, paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/guardar-en-archivos/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Guarda los datos de tu programa en un archivo</h1>
+      <p class="subtitle">Cómo leer y escribir archivos JSON en Python para que tu programa de tareas recuerde los datos al cerrarse, paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/guardar-en-archivos/portada.png" alt="Una lista que pasa del programa a un archivo">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 3: Programar con Python (Selva Pitón).</figcaption>
+    </figure>
+    <p>Al terminar, tu programa de tareas recordará lo que anotaste, aunque apagues la computadora.</p>
+    <p>La idea: la memoria es una <strong>pizarra</strong> que se borra al terminar el programa. Un archivo es un <strong>cuaderno</strong>. Al salir hay que copiar la pizarra en el cuaderno y, al empezar, leerlo.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li><code>tareas.py</code> guarda sus datos en una lista que desaparece al salir. Está en <a href="https://cswni.github.io/training-programming/manuales/listas-y-funciones/#paso-5">Listas y funciones</a>.</li>
+<li><code>&gt;</code> en la terminal reemplaza todo el contenido de un archivo. Python tiene un modo que hace lo mismo. Está en <a href="https://cswni.medium.com/m%C3%B3dulo-1-bases-manual-01-53aa8ef0201b">Terminal básica</a>.</li>
+<li><code>.gitignore</code> excluye archivos que no deben subirse. Está en <a href="https://cswni.github.io/training-programming/manuales/gitignore-y-secretos/#paso-2">.gitignore y secretos</a>.</li>
+</ul>
+    <pre><code>cd ~/programas
+code .</code></pre>
+    <h2>1. Escribe en un archivo</h2>
+    <p>Crea <code>prueba.py</code>:</p>
+    <pre><code># prueba.py
+with open(&quot;diario.txt&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as archivo:
+    archivo.write(&quot;Hoy aprendí a guardar datos\n&quot;)</code></pre>
+    <p>Ejecútalo y mira el resultado en la terminal con <code>cat diario.txt</code>.</p>
+    <ul>
+<li><code>open</code> abre el archivo. La <code>&quot;w&quot;</code> viene de <em>write</em>, escribir.</li>
+<li><code>encoding=&quot;utf-8&quot;</code> hace que los acentos y la ñ se guarden bien.</li>
+<li><code>with</code> cierra el archivo al terminar el bloque, aunque haya un error.</li>
+</ul>
+    <blockquote><p><strong>El modo <code>&quot;w&quot;</code> borra lo que había.</strong> Es como el signo <code>&gt;</code> de la terminal. Para agregar al final se usa <code>&quot;a&quot;</code>, como <code>&gt;&gt;</code>.</p></blockquote>
+    <h2>2. Lee un archivo</h2>
+    <pre><code>with open(&quot;diario.txt&quot;, encoding=&quot;utf-8&quot;) as archivo:
+    texto = archivo.read()
+print(texto)</code></pre>
+    <p>Sin indicar el modo, <code>open</code> solo lee. Si el archivo no existe, Python se detiene con <code>FileNotFoundError</code>.</p>
+    <h2>3. Conoce el formato JSON</h2>
+    <p>Un archivo solo guarda texto, y tú tienes una lista. <strong>JSON</strong> es una forma de escribir listas y otros datos como texto. Lo entienden casi todos los lenguajes. Cambia el contenido de <code>prueba.py</code>:</p>
+    <pre><code># prueba.py
+import json
+
+tareas = [&quot;Leer&quot;, &quot;Practicar&quot;]
+with open(&quot;prueba.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as archivo:
+    json.dump(tareas, archivo, ensure_ascii=False, indent=2)
+
+with open(&quot;prueba.json&quot;, encoding=&quot;utf-8&quot;) as archivo:
+    leidas = json.load(archivo)
+print(leidas[0])</code></pre>
+    <ul>
+<li><code>json.dump</code> escribe la lista en el archivo.</li>
+<li><code>json.load</code> la lee y te devuelve una lista de verdad, no un texto.</li>
+<li><code>ensure_ascii=False</code> conserva los acentos e <code>indent=2</code> lo deja fácil de leer.</li>
+</ul>
+    <p>Mira el archivo con <code>cat prueba.json</code>. Se parece mucho a una lista de Python.</p>
+    <h2>4. Agrega memoria a tus tareas</h2>
+    <p>Abre <code>tareas.py</code>. Pon esto al principio, debajo del comentario con el nombre:</p>
+    <pre><code>import json
+from pathlib import Path
+
+ARCHIVO = Path(&quot;tareas.json&quot;)
+
+
+def cargar():
+    if not ARCHIVO.exists():
+        return []
+    with open(ARCHIVO, encoding=&quot;utf-8&quot;) as archivo:
+        return json.load(archivo)
+
+
+def guardar(tareas):
+    with open(ARCHIVO, &quot;w&quot;, encoding=&quot;utf-8&quot;) as archivo:
+        json.dump(tareas, archivo, ensure_ascii=False, indent=2)</code></pre>
+    <p><code>cargar</code> pregunta primero si el archivo existe. La primera vez no existirá, así que devuelve una lista vacía en lugar de fallar.</p>
+    <p>Ahora haz tres cambios en el resto del programa:</p>
+    <ol>
+<li>Cambia <code>tareas = []</code> por <code>tareas = cargar()</code>.</li>
+<li>Agrega <code>guardar(tareas)</code> debajo de <code>agregar(tareas)</code>, dentro del mismo <code>elif</code>.</li>
+<li>Agrega <code>guardar(tareas)</code> debajo de <code>completar(tareas)</code>, dentro del mismo <code>elif</code>.</li>
+</ol>
+    <p><strong>Así debe quedar el final del programa:</strong></p>
+    <pre><code>    if opcion == &quot;1&quot;:
+        mostrar(tareas)
+    elif opcion == &quot;2&quot;:
+        agregar(tareas)
+        guardar(tareas)
+    elif opcion == &quot;3&quot;:
+        completar(tareas)
+        guardar(tareas)</code></pre>
+    <p>Se guarda después de cada cambio y no solo al salir. Así no se pierde nada si el programa se cierra de golpe.</p>
+    <h2>5. Comprueba que recuerda</h2>
+    <ol>
+<li>Ejecuta <code>python3 tareas.py</code>, agrega dos tareas y sal.</li>
+<li>Mira el archivo con <code>cat tareas.json</code>.</li>
+<li>Ejecuta el programa otra vez y elige <strong>Ver</strong>.</li>
+</ol>
+    <p>Si las tareas siguen ahí, lo lograste. Prueba también el caso contrario: borra el archivo con <code>rm tareas.json</code> y comprueba que el programa empieza vacío y sin errores. Después agrega una tarea, para que el archivo vuelva a existir, y sal.</p>
+    <h2>6. Decide qué subir</h2>
+    <p>El programa es para todos, pero tus tareas son tuyas. Exclúyelas:</p>
+    <pre><code>rm prueba.py diario.txt prueba.json
+echo &quot;tareas.json&quot; &gt;&gt; .gitignore
+git status</code></pre>
+    <p>Comprueba que <code>tareas.json</code> no aparece. Fíjate en que se usó <code>&gt;&gt;</code>: con un solo <code>&gt;</code> habrías borrado las reglas anteriores.</p>
+    <pre><code>git add .gitignore tareas.py
+git commit -m &quot;Guarda las tareas en un archivo JSON&quot;
+git push</code></pre>
+    <h2>Si algo falla</h2>
+    <h3>FileNotFoundError</h3>
+    <p>El archivo no existe en la carpeta desde la que ejecutas el programa. Comprueba dónde estás con <code>pwd</code>.</p>
+    <h3>json.decoder.JSONDecodeError</h3>
+    <p>El archivo está vacío o tiene algo que no es JSON. Suele pasar al editarlo a mano. Si no te importa perder los datos, bórralo y empieza de nuevo.</p>
+    <h3>Los acentos aparecen como símbolos raros</h3>
+    <p>Falta <code>encoding=&quot;utf-8&quot;</code> al leer o al escribir.</p>
+    <h3>Las tareas no se guardan</h3>
+    <p>Comprueba que <code>guardar(tareas)</code> está dentro del <code>elif</code>, con el mismo espacio que la línea de arriba.</p>
+    <h2>Buenas costumbres</h2>
+    <ul>
+<li>Prueba siempre el caso de la primera vez, cuando todavía no hay datos.</li>
+<li>Separa el código de los datos: el código se comparte y los datos no.</li>
+<li>Haz una copia de un archivo importante antes de que un programa nuevo lo modifique.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/guardar-en-archivos/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/buenos-nombres/">Pon buenos nombres a tus variables y archivos</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/bases-de-datos/">Entiende las bases de datos y haz tus primeras consultas</a> →</p>
+    <p><em>Fuente: <a href="https://docs.python.org/es/3/tutorial/inputoutput.html#reading-and-writing-files">tutorial oficial de Python sobre archivos y JSON, en español</a>, consultado en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

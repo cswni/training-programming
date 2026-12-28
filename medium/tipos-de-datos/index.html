@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Conoce los tipos de datos y no los confundas</title>
+  <meta name="description" content="Textos, enteros, decimales, booleanos, listas y valores vacíos en Python, cómo convertirlos y por qué &quot;5&quot; más 5 falla, con un laboratorio interactivo.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/tipos-de-datos/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Conoce los tipos de datos y no los confundas">
+  <meta property="og:description" content="Textos, enteros, decimales, booleanos, listas y valores vacíos en Python, cómo convertirlos y por qué &quot;5&quot; más 5 falla, con un laboratorio interactivo.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/tipos-de-datos/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Conoce los tipos de datos y no los confundas</h1>
+      <p class="subtitle">Textos, enteros, decimales, booleanos, listas y valores vacíos en Python, cómo convertirlos y por qué &quot;5&quot; más 5 falla, con un laboratorio interactivo.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/tipos-de-datos/portada.png" alt="Cuatro cajas con etiquetas: un texto, un entero, un decimal y un valor verdadero">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 3: Programar con Python (Selva Pitón).</figcaption>
+    </figure>
+    <p>Al terminar, sabrás qué tipo tiene cada dato y evitarás uno de los errores más comunes al empezar.</p>
+    <p>La idea: cada dato tiene un <strong>tipo</strong>. El tipo dice qué es y qué se puede hacer con él. Dos números se suman; un nombre se pone en mayúsculas. No tiene sentido al revés.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li><code>input</code> entrega siempre un texto e <code>int</code> lo convierte en número. Está en <a href="https://cswni.github.io/training-programming/manuales/primer-programa-python/#paso-5">Primer programa en Python</a>.</li>
+<li>Verdadero y falso son los dos valores de la lógica. Están en <a href="https://cswni.github.io/training-programming/manuales/logica-booleana/#paso-1">Lógica booleana</a>.</li>
+</ul>
+    <h2>1. Los tipos básicos</h2>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tipos-de-datos/diagrama-1.png" alt="Cinco tipos básicos con un ejemplo de cada uno">
+  <figcaption>Cinco tipos básicos con un ejemplo de cada uno</figcaption>
+</figure>
+    <ul>
+<li><strong>Texto</strong> — En Python: <code>str</code> · Para qué: palabras, frases, códigos · Ejemplos: <code>&quot;Ana&quot;</code>, <code>&quot;505-1234&quot;</code></li>
+<li><strong>Entero</strong> — En Python: <code>int</code> · Para qué: contar cosas · Ejemplos: <code>25</code>, <code>-3</code>, <code>0</code></li>
+<li><strong>Decimal</strong> — En Python: <code>float</code> · Para qué: medir · Ejemplos: <code>3.5</code>, <code>-0.1</code></li>
+<li><strong>Booleano</strong> — En Python: <code>bool</code> · Para qué: sí o no · Ejemplos: <code>True</code>, <code>False</code></li>
+<li><strong>Vacío</strong> — En Python: <code>None</code> · Para qué: todavía no hay dato · Ejemplos: <code>None</code></li>
+</ul>
+    <p>Fíjate en tres detalles:</p>
+    <ul>
+<li>El texto va <strong>entre comillas</strong>. Sin ellas, Python cree que es el nombre de una variable.</li>
+<li>Los decimales llevan <strong>punto</strong>, no coma: <code>3.5</code>.</li>
+<li><code>True</code>, <code>False</code> y <code>None</code> empiezan en mayúscula.</li>
+</ul>
+    <h2>2. ¿Qué tipo es?</h2>
+    <p>Escribe un valor como lo harías en Python y mira qué entiende. Prueba con <code>25</code>, <code>&quot;25&quot;</code>, <code>25.0</code>, <code>True</code> y <code>true</code>:</p>
+    <blockquote><p>🧩 <strong>Simulador interactivo — Detector de tipos:</strong> Medium no permite ejecutar simuladores interactivos directamente. <a href="https://cswni.github.io/training-programming/manuales/tipos-de-datos/#paso-2">Pruébalo gratis en la versión web de este manual</a>.</p></blockquote>
+    <p>En tus programas puedes preguntarlo con <code>type</code>:</p>
+    <pre><code>python3 -c &#x27;print(type(&quot;25&quot;), type(25), type(25.0))&#x27;</code></pre>
+    <p><strong>La respuesta:</strong></p>
+    <pre><code>&lt;class &#x27;str&#x27;&gt; &lt;class &#x27;int&#x27;&gt; &lt;class &#x27;float&#x27;&gt;</code></pre>
+    <h2>3. Mezclar tipos</h2>
+    <p>El mismo signo hace cosas distintas según el tipo. Con números, <code>+</code> suma. Con textos, los <strong>pega</strong>. Elige dos valores y descubre qué pasa:</p>
+    <blockquote><p>🧩 <strong>Simulador interactivo — Laboratorio de sumas:</strong> Medium no permite ejecutar simuladores interactivos directamente. <a href="https://cswni.github.io/training-programming/manuales/tipos-de-datos/#paso-3">Pruébalo gratis en la versión web de este manual</a>.</p></blockquote>
+    <p>Cuando Python no sabe qué hacer, no adivina: se detiene con un <code>TypeError</code>. Es una buena noticia. Otros lenguajes siguen adelante: en JavaScript, <code>&quot;5&quot; + 5</code> da <code>&quot;55&quot;</code>, y el error aparece mucho después.</p>
+    <h2>4. Convertir de un tipo a otro</h2>
+    <p>Para cambiar el tipo se usa su nombre como función. Sigue el camino de una edad escrita en el teclado:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tipos-de-datos/recorrido-1.png" alt="Una edad entra como texto, se convierte en número, se suma y se vuelve texto para mostrarla">
+  <figcaption>Una edad entra como texto, se convierte en número, se suma y se vuelve texto para mostrarla</figcaption>
+</figure>
+    <ol>
+<li>La persona escribe 25. <code>input</code> lo entrega como <strong>texto</strong>: <code>&quot;25&quot;</code>.</li>
+<li><code>int(&quot;25&quot;)</code> crea un <strong>entero</strong>: <code>25</code>. Ahora ya se puede sumar.</li>
+<li>El programa calcula <code>25 + 10</code> y obtiene <code>35</code>.</li>
+<li>Para pegarlo a una frase hay que volver a <strong>texto</strong> con <code>str(35)</code>. Las cadenas con <code>f&quot;...&quot;</code> lo hacen por ti.</li>
+</ol>
+    <ul>
+<li><strong><code>int(&quot;25&quot;)</code></strong> — Resultado: <code>25</code> · Cuidado: falla con <code>&quot;veinte&quot;</code> y con <code>&quot;25.5&quot;</code></li>
+<li><strong><code>float(&quot;3.5&quot;)</code></strong> — Resultado: <code>3.5</code> · Cuidado: falla con coma: <code>&quot;3,5&quot;</code></li>
+<li><strong><code>str(25)</code></strong> — Resultado: <code>&quot;25&quot;</code> · Cuidado: siempre funciona</li>
+<li><strong><code>int(3.9)</code></strong> — Resultado: <code>3</code> · Cuidado: corta los decimales, no redondea</li>
+<li><strong><code>bool(&quot;False&quot;)</code></strong> — Resultado: <code>True</code> · Cuidado: cualquier texto que no esté vacío es verdadero</li>
+</ul>
+    <h2>5. Elige el tipo correcto</h2>
+    <p>Una pregunta resuelve casi todas las dudas: <strong>¿tiene sentido hacer cuentas con él?</strong> Si no, es un texto, aunque esté hecho de cifras.</p>
+    <h3>Ejercicio rápido: ¿Qué tipo le darías?</h3>
+    <ul>
+<li><strong>Un número de teléfono</strong> → <em>Texto</em>. Nadie suma teléfonos. Además, como número perdería los ceros de delante.</li>
+<li><strong>Cuántas tareas quedan</strong> → <em>Entero</em>. Se cuentan y no hay media tarea.</li>
+<li><strong>La estatura en metros</strong> → <em>Decimal</em>. Es una medida, como 1.68.</li>
+<li><strong>Si la tarea está terminada</strong> → <em>Booleano</em>. Solo puede ser sí o no.</li>
+<li><strong>Un código postal</strong> → <em>Texto</em>. Son cifras, pero identifican un lugar. No se hacen cuentas con él.</li>
+<li><strong>La temperatura con un decimal</strong> → <em>Decimal</em>. Es una medida y puede ser negativa.</li>
+<li><strong>Si el usuario aceptó las condiciones</strong> → <em>Booleano</em>. Aceptó o no aceptó.</li>
+<li><strong>La edad en años cumplidos</strong> → <em>Entero</em>. Se cuentan años completos.</li>
+</ul>
+    <blockquote><p>💡 <em>Puedes practicar este ejercicio de forma interactiva en la <a href="https://cswni.github.io/training-programming/manuales/tipos-de-datos/#paso-5">web del curso</a>.</em></p></blockquote>
+    <blockquote><p>Los decimales guardan muchos valores de forma aproximada. En Python, <code>0.1 + 0.2</code> da <code>0.30000000000000004</code>. Para dinero conviene guardar los centavos como entero: <code>1050</code> en lugar de <code>10.50</code>.</p></blockquote>
+    <h2>6. Tipos que guardan varios datos</h2>
+    <p>Algunos tipos son como cajas con otras cosas dentro. Los usarás pronto; por ahora basta con reconocerlos:</p>
+    <ul>
+<li><strong>Lista</strong> — En Python: <code>list</code> · Se ve así: <code>[&quot;pan&quot;, &quot;leche&quot;]</code> · Para qué: varias cosas en orden</li>
+<li><strong>Diccionario</strong> — En Python: <code>dict</code> · Se ve así: <code>{&quot;nombre&quot;: &quot;Ana&quot;, &quot;edad&quot;: 25}</code> · Para qué: datos con nombre</li>
+<li><strong>Tupla</strong> — En Python: <code>tuple</code> · Se ve así: <code>(4, 7)</code> · Para qué: un grupo que no cambia</li>
+<li><strong>Conjunto</strong> — En Python: <code>set</code> · Se ve así: <code>{&quot;rojo&quot;, &quot;azul&quot;}</code> · Para qué: cosas sin repetir</li>
+</ul>
+    <p>No todos los lenguajes tratan los tipos igual. En Python una variable puede guardar un número y después un texto: es de <strong>tipado dinámico</strong>. En Java o C debes declarar el tipo antes y no cambia: es <strong>tipado estático</strong>.</p>
+    <h2>7. Compruébalo en tu computadora</h2>
+    <p>Abre Python en modo interactivo. Cada línea responde al momento:</p>
+    <pre><code>python3</code></pre>
+    <p>Escribe estas líneas una por una. Antes de pulsar Enter, di en voz alta qué esperas:</p>
+    <pre><code>&quot;5&quot; + &quot;5&quot;
+5 + 5
+&quot;ja&quot; * 3
+int(&quot;12&quot;) + 1
+type(7 / 2)
+0.1 + 0.2
+&quot;5&quot; + 5</code></pre>
+    <p><strong>Las respuestas, en orden:</strong></p>
+    <pre><code>&#x27;55&#x27;
+10
+&#x27;jajaja&#x27;
+13
+&lt;class &#x27;float&#x27;&gt;
+0.30000000000000004</code></pre>
+    <p>La última termina en un error. Lee su última línea: nombra los dos tipos que no se pudieron unir. Para salir, escribe <code>exit()</code>.</p>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 6 preguntas</strong> (se aprueba con 5 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/tipos-de-datos/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/primer-programa-python/">Escribe tu primer programa en Python</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/estilos-de-nombres/">Distingue los estilos de nombres: camel, Pascal, snake y kebab</a> →</p>
+    <p><em>Fuente: documentación de Python sobre los <a href="https://docs.python.org/es/3/library/stdtypes.html">tipos integrados</a>, consultada en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

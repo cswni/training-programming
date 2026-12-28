@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Conoce GitHub y muévete por sus repositorios</title>
+  <meta name="description" content="Un recorrido con imágenes por GitHub: la barra superior, la portada de un repositorio, los archivos, el historial, los issues, los pull requests, Actions y los perfiles.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/tour-github/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Conoce GitHub y muévete por sus repositorios">
+  <meta property="og:description" content="Un recorrido con imágenes por GitHub: la barra superior, la portada de un repositorio, los archivos, el historial, los issues, los pull requests, Actions y los perfiles.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/tour-github/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Conoce GitHub y muévete por sus repositorios</h1>
+      <p class="subtitle">Un recorrido con imágenes por GitHub: la barra superior, la portada de un repositorio, los archivos, el historial, los issues, los pull requests, Actions y los perfiles.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/portada.png" alt="Una página web con un sendero marcado por tres señales numeradas y una lupa">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 1: Bases (Valle de la Terminal).</figcaption>
+    </figure>
+    <p>Al terminar, abrirás cualquier repositorio y sabrás dónde mirar.</p>
+    <p>La idea: esto es un <strong>paseo</strong>, no una práctica. No vas a escribir comandos ni a cambiar nada. Usamos como ejemplo el repositorio de este mismo curso.</p>
+    <p>Cada imagen tiene números. Busca el mismo número en la lista de abajo para saber qué es.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li>Una carpeta guarda archivos y otras carpetas. Lo viste en <a href="https://cswni.medium.com/m%C3%B3dulo-1-bases-manual-01-53aa8ef0201b">Terminal básica</a>. Un repositorio se ve igual, pero en una página web.</li>
+</ul>
+    <h2>1. Qué es GitHub</h2>
+    <p><strong>Git</strong> es un programa de tu computadora que guarda la historia de un proyecto. <strong>GitHub</strong> es un sitio web donde se publican esos proyectos para compartirlos y trabajar en grupo. Se parecen en el nombre, pero son cosas distintas.</p>
+    <p>Cinco palabras aparecen por todas partes:</p>
+    <ul>
+<li><strong>Repositorio</strong>: la carpeta de un proyecto, con todos sus archivos y su historia.</li>
+<li><strong>Commit</strong>: un cambio guardado, con autor, fecha y una nota que lo explica.</li>
+<li><strong>Rama</strong> (<em>branch</em>): una versión paralela del proyecto. La principal suele llamarse <code>main</code>.</li>
+<li><strong>Issue</strong>: una nota sobre algo pendiente, como un error o una idea.</li>
+<li><strong>Pull request</strong>: una propuesta para incorporar cambios a la versión principal.</li>
+</ul>
+    <p>La barra de arriba te acompaña en todas las páginas cuando entras con tu cuenta. GitHub está en inglés, así que aquí tienes qué significa cada botón:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-1.png" alt="Parte derecha de la barra superior de GitHub, con el menú de crear abierto">
+  <figcaption>Parte derecha de la barra superior de GitHub, con el menú de crear abierto</figcaption>
+</figure>
+    <ol>
+<li><strong>Buscar</strong> (<em>Search</em>): encuentra repositorios, personas y código. La tecla <code>/</code> te lleva aquí.</li>
+<li><strong>Crear</strong> (<em>+</em>): abre el menú que ves desplegado.</li>
+<li><strong>New repository</strong>: empieza un proyecto nuevo. Lo usarás en otro manual.</li>
+<li><strong>Tus accesos</strong>: los issues, los pull requests y los repositorios que tienen que ver contigo.</li>
+<li><strong>Notificaciones</strong>: el punto azul avisa de que hay novedades sin leer.</li>
+<li><strong>Tu foto</strong>: abre tu perfil, tus repositorios y la configuración de tu cuenta.</li>
+</ol>
+    <blockquote><p>Los botones cambian un poco si no has entrado con tu cuenta. Un repositorio público se puede leer igual.</p></blockquote>
+    <h2>2. La portada de un repositorio</h2>
+    <p>La dirección ya dice mucho: <code>github.com/cswni/training-programming</code> significa «el repositorio <code>training-programming</code> de la cuenta <code>cswni</code>».</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-2.png" alt="Portada del repositorio training-programming en GitHub">
+  <figcaption>Portada del repositorio training-programming en GitHub</figcaption>
+</figure>
+    <ol>
+<li><strong>Dueño y nombre</strong>: quién lo publica y cómo se llama. Pulsa el dueño para ver su perfil.</li>
+<li><strong>Pestañas</strong>: las secciones del repositorio. <em>Code</em> es la de los archivos.</li>
+<li><strong>Public</strong>: cualquiera puede verlo. Si dijera <em>Private</em>, solo lo verían las personas invitadas.</li>
+<li><strong>Rama</strong>: qué versión estás mirando. Aquí es <code>main</code>.</li>
+<li><strong>Último commit</strong>: quién hizo el cambio más reciente, qué nota escribió y cuándo.</li>
+<li><strong>Archivos y carpetas</strong>: a la derecha de cada uno está el último cambio que lo tocó.</li>
+<li><strong>About</strong>: de qué trata el proyecto, su sitio web y cuántas personas lo siguen.</li>
+</ol>
+    <p>Debajo de los archivos, GitHub muestra el <strong>README</strong>: la presentación del proyecto. Léelo siempre primero.</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-3.png" alt="El README del repositorio, debajo de la lista de archivos">
+  <figcaption>El README del repositorio, debajo de la lista de archivos</figcaption>
+</figure>
+    <ol>
+<li><strong>README</strong>: sale del archivo <code>README.md</code>. GitHub lo muestra ya con formato.</li>
+<li><strong>Sitio web</strong>: muchos proyectos ponen aquí el enlace para probarlos.</li>
+<li><strong>Contenido</strong>: un buen README explica qué hay y por dónde empezar.</li>
+</ol>
+    <h2>3. Mira un archivo por dentro</h2>
+    <p>Al pulsar un archivo ves su contenido, con las líneas numeradas. Este es <code>orden.json</code>, que está dentro de la carpeta <code>contenido</code>:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-4.png" alt="Un archivo abierto en GitHub, con el árbol de carpetas a la izquierda">
+  <figcaption>Un archivo abierto en GitHub, con el árbol de carpetas a la izquierda</figcaption>
+</figure>
+    <ol>
+<li><strong>Árbol de archivos</strong>: salta a otro archivo sin volver atrás.</li>
+<li><strong>Go to file</strong>: busca un archivo por su nombre. La tecla <code>T</code> te lleva aquí.</li>
+<li><strong>Ruta</strong>: en qué carpeta estás. Pulsa una parte para subir a ella.</li>
+<li><strong>History</strong>: todos los cambios de este archivo, uno por uno.</li>
+<li><strong>Blame</strong>: quién cambió cada línea y en qué commit.</li>
+<li><strong>Raw, copiar y descargar</strong>: el texto puro del archivo, para copiarlo o guardarlo.</li>
+<li><strong>Editar</strong>: el lápiz permite cambiarlo desde la web. Hoy solo míralo.</li>
+</ol>
+    <blockquote><p>En un repositorio ajeno, el lápiz no cambia el original. GitHub crea una copia en tu cuenta para que propongas el cambio.</p></blockquote>
+    <h2>4. Viaja por el historial</h2>
+    <p>En la portada, junto al último commit, hay un reloj con el texto <em>Commits</em>. Ese enlace abre la historia completa, de lo más nuevo a lo más viejo:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-5.png" alt="Lista de commits de la rama main">
+  <figcaption>Lista de commits de la rama main</figcaption>
+</figure>
+    <ol>
+<li><strong>Rama</strong>: la historia que ves es la de esta rama.</li>
+<li><strong>Nota del commit</strong>: qué cambió, en una frase. Púlsala para ver el detalle.</li>
+<li><strong>Autor y momento</strong>: la marca verde indica que las revisiones automáticas salieron bien.</li>
+<li><strong>Verified</strong>: GitHub comprobó la firma del autor.</li>
+<li><strong>Identificador</strong>: el código único de ese commit, abreviado.</li>
+</ol>
+    <p>Al abrir un commit ves exactamente qué cambió. Esta vista se llama <em>diff</em>:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-6.png" alt="Detalle de un commit con una línea agregada">
+  <figcaption>Detalle de un commit con una línea agregada</figcaption>
+</figure>
+    <ol>
+<li><strong>Qué commit es</strong>: su identificador.</li>
+<li><strong>La nota</strong> que escribió el autor.</li>
+<li><strong>Resumen</strong>: un archivo cambió y se agregó una línea (<em>+1</em>).</li>
+<li><strong>Antes</strong>: cómo estaba el archivo.</li>
+<li><strong>Después</strong>: en verde y con <code>+</code>, lo que se agregó. Lo borrado saldría en rojo y con <code>-</code>.</li>
+</ol>
+    <h2>5. Llévate el proyecto</h2>
+    <p>El botón verde <em>Code</em> muestra las formas de copiar el repositorio a tu computadora:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-7.png" alt="Menú del botón Code con las opciones para copiar el repositorio">
+  <figcaption>Menú del botón Code con las opciones para copiar el repositorio</figcaption>
+</figure>
+    <ol>
+<li><strong>Code</strong>: abre este menú.</li>
+<li><strong>Forma de conectarte</strong>: HTTPS, SSH o la herramienta GitHub CLI. En el próximo manual prepararás SSH.</li>
+<li><strong>Dirección</strong>: lo que se usa para <em>clonar</em>, es decir, copiar el proyecto con toda su historia.</li>
+<li><strong>Copiar</strong>: guarda la dirección en el portapapeles.</li>
+<li><strong>Download ZIP</strong>: descarga los archivos sin la historia. Sirve para echar un vistazo.</li>
+<li><strong>Fork</strong>: crea tu propia copia del repositorio dentro de GitHub.</li>
+</ol>
+    <p><em>Clone</em> y <em>fork</em> se confunden mucho. <strong>Clonar</strong> lleva el proyecto a tu computadora. Un <strong>fork</strong> lo copia a tu cuenta de GitHub.</p>
+    <h2>6. Conversaciones: issues y pull requests</h2>
+    <p>La pestaña <em>Issues</em> reúne lo pendiente: errores, ideas y preguntas.</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-8.png" alt="Pestaña Issues del repositorio, sin resultados">
+  <figcaption>Pestaña Issues del repositorio, sin resultados</figcaption>
+</figure>
+    <ol>
+<li><strong>Issues</strong>: la línea naranja indica en qué pestaña estás.</li>
+<li><strong>Filtro</strong>: <code>state:open</code> significa que solo se muestran los abiertos.</li>
+<li><strong>Abiertos y cerrados</strong>: <em>Open</em> está pendiente y <em>Closed</em> ya se resolvió.</li>
+<li><strong>Labels</strong>: etiquetas de color para clasificar, como <em>bug</em> (error).</li>
+<li><strong>New issue</strong>: escribe una nota nueva.</li>
+</ol>
+    <p>La pestaña <em>Pull requests</em> reúne las propuestas de cambio:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-9.png" alt="Pestaña Pull requests del repositorio, sin resultados">
+  <figcaption>Pestaña Pull requests del repositorio, sin resultados</figcaption>
+</figure>
+    <ol>
+<li><strong>New pull request</strong>: propone unir una rama con otra.</li>
+<li><strong>Abiertos y cerrados</strong>: un pull request se cierra cuando se une o cuando se descarta.</li>
+<li><strong>Reviews</strong>: filtra según lo que dijeron quienes revisan el cambio.</li>
+</ol>
+    <p>Aquí las dos listas están vacías porque el proyecto es nuevo. En un proyecto grande verás cientos: antes de escribir uno, busca si alguien ya lo hizo.</p>
+    <h2>7. Las demás pestañas</h2>
+    <p><em>Actions</em> muestra las tareas automáticas. En este repositorio, una publica el sitio y otra avisa cuando hay un manual nuevo:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-10.png" alt="Pestaña Actions con las últimas tareas automáticas">
+  <figcaption>Pestaña Actions con las últimas tareas automáticas</figcaption>
+</figure>
+    <ol>
+<li><strong>Workflows</strong>: las tareas automáticas que tiene el proyecto.</li>
+<li><strong>Resultado</strong>: verde es que salió bien. Una equis roja es que falló.</li>
+<li><strong>Qué la puso en marcha</strong>: el commit que la inició y su rama.</li>
+<li><strong>Cuándo y cuánto tardó</strong>.</li>
+</ol>
+    <p><em>Insights</em> resume la actividad:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-11.png" alt="Pestaña Insights con el resumen de la última semana">
+  <figcaption>Pestaña Insights con el resumen de la última semana</figcaption>
+</figure>
+    <ol>
+<li><strong>Pulse</strong>: el resumen de un periodo.</li>
+<li><strong>Contributors</strong>: quién participa y cuánto.</li>
+<li><strong>Summary</strong>: commits de la semana, contados en una frase.</li>
+<li><strong>Top committers</strong>: quién hizo más commits.</li>
+</ol>
+    <p>El resto, en una línea cada una:</p>
+    <ul>
+<li><strong>Agents</strong>: tareas encargadas a asistentes de inteligencia artificial.</li>
+<li><strong>Projects</strong>: tableros para organizar el trabajo.</li>
+<li><strong>Wiki</strong>: páginas de documentación.</li>
+<li><strong>Security and quality</strong>: avisos sobre fallos de seguridad y calidad del código.</li>
+<li><strong>Settings</strong>: la configuración. Solo aparece si puedes administrar el repositorio.</li>
+</ul>
+    <p>No todos los repositorios usan todas las pestañas. Es normal que falte alguna o que esté vacía.</p>
+    <h2>8. Personas y comunidad</h2>
+    <p>Detrás de cada repositorio hay una persona o una organización. Al pulsar su nombre llegas a su perfil:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-12.png" alt="Perfil público de la cuenta cswni en GitHub">
+  <figcaption>Perfil público de la cuenta cswni en GitHub</figcaption>
+</figure>
+    <ol>
+<li><strong>Nombre y usuario</strong>: el usuario es lo que aparece en las direcciones.</li>
+<li><strong>Repositories</strong>: todos sus repositorios públicos.</li>
+<li><strong>Pinned</strong>: los proyectos que eligió destacar.</li>
+<li><strong>Contribuciones</strong>: cada cuadro es un día. Más oscuro significa más actividad.</li>
+<li><strong>Follow</strong>: seguir a esa persona para ver lo que publica.</li>
+</ol>
+    <p>En la portada de cada repositorio hay tres botones para participar:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tour-github/captura-13.png" alt="Botones Watch, Fork y Star de un repositorio">
+  <figcaption>Botones Watch, Fork y Star de un repositorio</figcaption>
+</figure>
+    <ol>
+<li><strong>Watch</strong>: recibir avisos de lo que pasa en el proyecto.</li>
+<li><strong>Fork</strong>: copiarlo a tu cuenta.</li>
+<li><strong>Star</strong>: guardarlo como favorito. También es una forma de dar las gracias.</li>
+</ol>
+    <p>Fin del paseo. Si quieres seguir mirando, abre <a href="https://github.com/cswni/training-programming">el repositorio de este curso</a> y busca en él lo que viste aquí.</p>
+    <h2>Si algo falla</h2>
+    <h3>Aparece una página 404</h3>
+    <p>La dirección está mal escrita, el repositorio se borró o es privado. GitHub no aclara cuál de las tres: así no revela que existe un repositorio privado.</p>
+    <h3>No veo la pestaña Settings</h3>
+    <p>Es normal en un repositorio ajeno. Solo la ven quienes pueden administrarlo.</p>
+    <h3>Mi pantalla no se ve igual que las imágenes</h3>
+    <p>GitHub cambia su diseño a menudo. En una ventana estrecha, además, algunas pestañas se guardan en un menú de tres puntos. Guíate por los nombres, no por la posición.</p>
+    <h3>Estoy en un archivo y no sé volver</h3>
+    <p>Pulsa el nombre del repositorio, arriba a la izquierda. Siempre te lleva a la portada.</p>
+    <h2>Mira con cuidado</h2>
+    <ul>
+<li>Lo que publicas en un repositorio público lo ve cualquiera, también la historia de cambios.</li>
+<li>Antes de descargar un proyecto, mira quién lo publica, cuándo cambió por última vez y qué dice el README.</li>
+<li>Que algo esté en GitHub no significa que sea seguro. Cualquiera puede publicar.</li>
+<li>Nunca escribas contraseñas ni claves en un issue o en un comentario.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/tour-github/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.medium.com/m%C3%B3dulo-1-bases-manual-01-53aa8ef0201b">Aprende a usar la terminal de Linux</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/llaves-ssh-github/">Crea y configura tus llaves SSH en GitHub</a> →</p>
+    <p><em>Fuentes: documentación de GitHub sobre <a href="https://docs.github.com/es/repositories/creating-and-managing-repositories/about-repositories">los repositorios</a> y <a href="https://docs.github.com/es/get-started/start-your-journey/about-github-and-git">GitHub y Git</a>. Las capturas son del <a href="https://github.com/cswni/training-programming">repositorio de este curso</a>, tomadas en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

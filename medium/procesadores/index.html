@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Descubre cómo funciona un procesador: ARM, x86, RISC y CISC</title>
+  <meta name="description" content="Qué hace una CPU, en qué se diferencian ARM, x86 y RISC-V, y qué significan RISC y CISC, con una CPU de juguete para ejecutar paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/procesadores/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Descubre cómo funciona un procesador: ARM, x86, RISC y CISC">
+  <meta property="og:description" content="Qué hace una CPU, en qué se diferencian ARM, x86 y RISC-V, y qué significan RISC y CISC, con una CPU de juguete para ejecutar paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/procesadores/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Descubre cómo funciona un procesador: ARM, x86, RISC y CISC</h1>
+      <p class="subtitle">Qué hace una CPU, en qué se diferencian ARM, x86 y RISC-V, y qué significan RISC y CISC, con una CPU de juguete para ejecutar paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/procesadores/portada.png" alt="Un procesador grande rodeado de sus conexiones">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 2: Fundamentos de computación (Cuevas del Binario).</figcaption>
+    </figure>
+    <p>Al terminar, sabrás qué procesador tienes y por qué a veces hay que elegir entre <code>amd64</code> y <code>arm64</code> al descargar un programa.</p>
+    <p>La idea: el <strong>procesador</strong>, o CPU, sigue instrucciones muy sencillas: copia este número, súmalo a este otro, guárdalo. Parece listo porque hace miles de millones por segundo.</p>
+    <h2>1. Las piezas que trabajan juntas</h2>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/procesadores/diagrama-1.png" alt="La CPU con sus registros habla con la memoria, y la memoria con el disco">
+  <figcaption>La CPU con sus registros habla con la memoria, y la memoria con el disco</figcaption>
+</figure>
+    <ul>
+<li>El <strong>disco</strong> guarda todo, incluso apagado. Es grande y lento.</li>
+<li>La <strong>memoria</strong> tiene lo que usas ahora. Es rápida y se vacía al apagar.</li>
+<li>Los <strong>registros</strong> son unas pocas casillas dentro de la CPU. Son lo más rápido y lo más pequeño.</li>
+</ul>
+    <p>Es como cocinar: el disco es la despensa, la memoria es la mesa y los registros son tus manos.</p>
+    <h2>2. Buscar, entender, ejecutar</h2>
+    <p>La CPU repite siempre el mismo ciclo. Recórrelo:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/procesadores/recorrido-1.png" alt="Ciclo de la CPU: buscar la instrucción, decodificarla, ejecutarla y guardar el resultado">
+  <figcaption>Ciclo de la CPU: buscar la instrucción, decodificarla, ejecutarla y guardar el resultado</figcaption>
+</figure>
+    <ol>
+<li><strong>Buscar</strong>: la CPU lee de la memoria la próxima instrucción. Son solo números en binario.</li>
+<li><strong>Entender</strong>: averigua qué pide ese número. ¿Sumar? ¿Copiar? ¿Saltar a otra parte?</li>
+<li><strong>Ejecutar</strong>: hace la operación con los datos de sus registros.</li>
+<li><strong>Guardar</strong>: deja el resultado en un registro o en la memoria, y vuelve a empezar.</li>
+</ol>
+    <p>Un <strong>reloj</strong> marca el ritmo. Un procesador de 3 GHz tiene un reloj que late tres mil millones de veces por segundo. Además, casi todos tienen varios <strong>núcleos</strong>: varias CPU que trabajan a la vez.</p>
+    <h2>3. Dos filosofías: RISC y CISC</h2>
+    <p>Cada procesador entiende una lista concreta de instrucciones. Esa lista se llama <strong>arquitectura</strong> o juego de instrucciones. Hay dos formas de diseñarla:</p>
+    <ul>
+<li><strong>Instrucciones</strong> — RISC: pocas y sencillas · CISC: muchas, algunas hacen varias cosas</li>
+<li><strong>Para sumar algo de la memoria</strong> — RISC: primero se copia a un registro · CISC: puede sumarlo directamente</li>
+<li><strong>El programa</strong> — RISC: más instrucciones · CISC: menos instrucciones</li>
+<li><strong>Ejemplos</strong> — RISC: ARM, RISC-V · CISC: x86</li>
+</ul>
+    <p>Suma 5 y 3 con cada estilo y cuenta los pasos:</p>
+    <blockquote><p>🧩 <strong>Simulador interactivo — Una CPU de juguete:</strong> Medium no permite ejecutar simuladores interactivos directamente. <a href="https://cswni.github.io/training-programming/manuales/procesadores/#paso-3">Pruébalo gratis en la versión web de este manual</a>.</p></blockquote>
+    <p>Menos instrucciones no significa más rápido: una instrucción compleja puede tardar más que dos sencillas. Hoy la frontera es borrosa. Los procesadores x86 modernos parten por dentro sus instrucciones complejas en otras más pequeñas.</p>
+    <h2>4. ¿Quién usa cada una?</h2>
+    <ul>
+<li><strong>x86 de 64 bits</strong> — También se llama: <code>x86_64</code>, <code>amd64</code>, <code>x64</code> · Dónde está: la mayoría de las computadoras con Intel o AMD</li>
+<li><strong>ARM de 64 bits</strong> — También se llama: <code>aarch64</code>, <code>arm64</code> · Dónde está: casi todos los teléfonos, Raspberry Pi, las Mac con chip de Apple, muchos servidores</li>
+<li><strong>RISC-V</strong> — También se llama: <code>riscv64</code> · Dónde está: placas y aparatos pequeños; sus especificaciones son abiertas</li>
+</ul>
+    <p>El nombre <code>amd64</code> confunde: vale también para los procesadores <strong>Intel</strong>. Se llama así porque AMD creó esa versión de 64 bits.</p>
+    <p>ARM se hizo popular en los teléfonos porque sus diseños suelen gastar poca energía. El consumo depende del diseño completo, no solo de la arquitectura.</p>
+    <h2>5. Por qué te importa</h2>
+    <p>Un programa ya preparado para una arquitectura <strong>no funciona directamente en otra</strong>. Es como un libro en un idioma que no lees. Hay tres salidas:</p>
+    <ul>
+<li><strong>Descargar la versión correcta.</strong> Muchas páginas ofrecen <code>amd64</code> y <code>arm64</code>.</li>
+<li><strong>Traducir sobre la marcha.</strong> Algunos sistemas lo hacen, con más trabajo para la máquina.</li>
+<li><strong>Usar un lenguaje interpretado.</strong> Tu archivo de Python es el mismo en todas partes. Lo que cambia es el programa <code>python3</code> que lo lee.</li>
+</ul>
+    <h3>Ejercicio rápido: ¿Qué versión descargarías?</h3>
+    <ul>
+<li><strong>Una portátil con procesador Intel</strong> → <em>amd64</em>. Aunque sea Intel, la versión de 64 bits se llama amd64.</li>
+<li><strong>Una Raspberry Pi con sistema de 64 bits</strong> → <em>arm64</em>. Las Raspberry Pi usan procesadores ARM.</li>
+<li><strong>Una computadora de escritorio con AMD Ryzen</strong> → <em>amd64</em>. Es x86 de 64 bits.</li>
+<li><strong>Una Mac con chip M de Apple</strong> → <em>arm64</em>. Los chips de Apple usan la arquitectura ARM.</li>
+<li><strong>Un equipo donde uname -m responde x86_64</strong> → <em>amd64</em>. x86_64 y amd64 son dos nombres de lo mismo.</li>
+</ul>
+    <blockquote><p>💡 <em>Puedes practicar este ejercicio de forma interactiva en la <a href="https://cswni.github.io/training-programming/manuales/procesadores/#paso-5">web del curso</a>.</em></p></blockquote>
+    <h2>6. Averigua el tuyo</h2>
+    <p>Pregunta a tu computadora:</p>
+    <pre><code>uname -m
+lscpu
+nproc</code></pre>
+    <p><strong>Un ejemplo de la primera y la última respuesta:</strong></p>
+    <pre><code>x86_64
+8</code></pre>
+    <p><code>uname -m</code> dice la arquitectura. <code>lscpu</code> da el modelo y más detalles. <code>nproc</code> cuenta cuántas tareas puede atender a la vez.</p>
+    <p>Anota tu arquitectura. La próxima vez que una página te ofrezca varias descargas, sabrás cuál es la tuya.</p>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 6 preguntas</strong> (se aprueba con 5 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/procesadores/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/logica-booleana/">Aprende lógica booleana con compuertas y circuitos</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/algoritmos-y-pseudocodigo/">Piensa antes de programar: algoritmos y pseudocódigo</a> →</p>
+    <p><em>Fuentes, en inglés: <a href="https://www.arm.com/architecture/cpu">arquitectura de CPU de Arm</a> y <a href="https://riscv.org/about/">RISC-V International</a>, consultadas en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

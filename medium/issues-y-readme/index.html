@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Organiza tu proyecto con issues y un buen README</title>
+  <meta name="description" content="Cómo escribir un README útil, anotar tareas con issues de GitHub y cerrarlas desde un pull request, paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/issues-y-readme/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Organiza tu proyecto con issues y un buen README">
+  <meta property="og:description" content="Cómo escribir un README útil, anotar tareas con issues de GitHub y cerrarlas desde un pull request, paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/issues-y-readme/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Organiza tu proyecto con issues y un buen README</h1>
+      <p class="subtitle">Cómo escribir un README útil, anotar tareas con issues de GitHub y cerrarlas desde un pull request, paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/issues-y-readme/portada.png" alt="Un README junto a tres notas con tareas">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 4: Trabajar en equipo (Archipiélago de las Ramas).</figcaption>
+    </figure>
+    <p>Al terminar, tu repositorio <code>programas</code> tendrá una portada clara y una lista de tareas conectada con el código.</p>
+    <p>La idea: un proyecto no es solo código. El <strong>README</strong> responde a quien llega por primera vez. Los <strong>issues</strong> son notas con las tareas y los errores pendientes. Escribir bien ahorra más tiempo que escribir rápido.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li>Un pull request propone unir una rama a <code>main</code>. Está en <a href="https://cswni.github.io/training-programming/manuales/ramas-y-pull-requests/#paso-5">Ramas y pull requests</a>.</li>
+<li>Una buena petición de ayuda dice qué hiciste, qué esperabas y qué pasó. Está en <a href="https://cswni.github.io/training-programming/manuales/leer-errores/#paso-5">Leer errores</a>. Un buen issue dice lo mismo.</li>
+</ul>
+    <h2>1. Mira tu proyecto con otros ojos</h2>
+    <p>Abre tu repositorio <code>programas</code> en GitHub e imagina que lo ves por primera vez. Intenta responder:</p>
+    <ol>
+<li>¿Qué hace?</li>
+<li>¿Qué necesito para usarlo?</li>
+<li>¿Qué orden escribo para probarlo?</li>
+</ol>
+    <p>Si la página no responde, eso es lo que falta escribir.</p>
+    <h2>2. Escribe el README</h2>
+    <p>Trabaja en una rama, como siempre:</p>
+    <pre><code>cd ~/programas
+git switch main
+git pull
+git switch -c agrega-readme
+code README.md</code></pre>
+    <p>Escribe el tuyo a partir de este ejemplo:</p>
+    <pre><code># Mis programas
+
+Programas pequeños que hice mientras aprendía Python.
+
+## Qué necesitas
+
+- Python 3
+
+## Cómo se usan
+
+Descarga el proyecto y entra en la carpeta. Después ejecuta el que quieras:
+
+- `python3 tareas.py`: lista de tareas que se guarda sola.
+- `python3 adivina.py`: juego de adivinar un número.
+
+## Qué falta
+
+Mira los issues de este repositorio.</code></pre>
+    <p>Este formato se llama <strong>Markdown</strong>: <code>#</code> crea un título, <code>##</code> un subtítulo, <code>-</code> una lista y los acentos graves marcan el código. En el editor, <strong>Ctrl + Shift + V</strong> muestra cómo quedará.</p>
+    <blockquote><p><strong>Prueba tus propias instrucciones.</strong> Cópialas y síguelas al pie de la letra. Si falta un paso, lo descubrirás tú y no quien te lea.</p></blockquote>
+    <h2>3. Une el README</h2>
+    <pre><code>git add README.md
+git commit -m &quot;Agrega un README con instrucciones&quot;
+git push -u origin agrega-readme</code></pre>
+    <p>Abre el pull request, revísalo, únelo y actualiza tu computadora:</p>
+    <pre><code>git switch main
+git pull
+git branch -d agrega-readme</code></pre>
+    <h2>4. Crea un issue</h2>
+    <p>El programa de tareas tiene un fallo real. Provócalo: ejecuta <code>python3 tareas.py</code>, agrega una tarea, elige <strong>Completar</strong> y responde <code>uno</code> en lugar de <code>1</code>. Termina con un <code>ValueError</code>.</p>
+    <ol>
+<li>En GitHub, abre la pestaña <strong>Issues</strong> y pulsa <strong>New issue</strong>.</li>
+<li>En el título escribe: <code>El programa se cierra si escribo una letra al completar</code>.</li>
+<li>En la descripción, cuenta lo necesario para repetirlo:</li>
+</ol>
+    <pre><code>**Qué hice:** elegí Completar y respondí &quot;uno&quot;.
+**Qué esperaba:** un aviso para escribir un número.
+**Qué pasó:** el programa se cerró con ValueError: invalid literal for int().</code></pre>
+    <ol>
+<li>Pulsa <strong>Create</strong>. Fíjate en el número que recibe, por ejemplo <strong>#3</strong>.</li>
+</ol>
+    <h2>5. Resuelve el issue</h2>
+    <pre><code>git switch -c valida-numero
+code tareas.py</code></pre>
+    <p>En la función <code>completar</code>, reemplaza la línea que lee el número por estas:</p>
+    <pre><code>    respuesta = input(&quot;¿Qué número terminaste? &quot;)
+    if not respuesta.isdigit():
+        print(&quot;Escribe un número, por ejemplo 1.&quot;)
+        return
+    numero = int(respuesta)</code></pre>
+    <p><code>isdigit</code> pregunta si el texto contiene solo cifras. Si no es así, la función avisa y termina ahí con <code>return</code>, antes de llegar a <code>int</code>.</p>
+    <p>Repite los pasos del issue para comprobar que ya no falla. Después guarda y sube:</p>
+    <pre><code>git add tareas.py
+git commit -m &quot;Avisa si la respuesta no es un número&quot;
+git push -u origin valida-numero</code></pre>
+    <h2>6. Conecta el pull request con el issue</h2>
+    <p>Abre el pull request y escribe esto en la descripción, con <strong>tu</strong> número de issue:</p>
+    <pre><code>Closes #3</code></pre>
+    <p>Al unirlo, GitHub cierra el issue solo y deja un enlace entre los dos. Dentro de un año, cualquiera podrá saber por qué cambió esa línea.</p>
+    <p>Une el pull request y actualiza tu computadora con <code>git switch main</code> y <code>git pull</code>.</p>
+    <h2>Si algo falla</h2>
+    <h3>El issue no se cerró</h3>
+    <p><code>Closes #3</code> debe estar en la descripción del pull request, con el signo <code>#</code> y el número correcto. Además, el pull request debe unirse a <code>main</code>. También puedes cerrarlo a mano.</p>
+    <h3>El README no se ve en la portada</h3>
+    <p>El archivo debe llamarse <code>README.md</code> y estar en la carpeta principal de <code>main</code>.</p>
+    <h3>Los títulos aparecen con el signo # a la vista</h3>
+    <p>Falta un espacio: se escribe <code># Título</code> y no <code>#Título</code>.</p>
+    <h3>No aparece la pestaña Issues</h3>
+    <p>Actívala en <strong>Settings</strong>, dentro de <strong>General</strong>, en el apartado <strong>Features</strong>.</p>
+    <h2>Buenas costumbres</h2>
+    <ul>
+<li>Un issue por tema. Si hay dos fallos, escribe dos.</li>
+<li>Actualiza el README en el mismo pull request que cambia el uso del programa.</li>
+<li>Escribe frases cortas y ejemplos que se puedan copiar.</li>
+<li>Agradece los issues de otras personas: te están regalando su tiempo.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/issues-y-readme/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/deshacer-cambios/">Deshaz cambios en Git sin perder tu trabajo</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/que-es-un-llm/">Entiende qué es la IA y cómo escribe un LLM</a> →</p>
+    <p><em>Fuentes: documentación de GitHub sobre <a href="https://docs.github.com/es/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes">archivos README</a> e <a href="https://docs.github.com/es/issues/tracking-your-work-with-issues">issues</a>, consultada en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

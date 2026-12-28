@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Haz tu página interactiva con JavaScript</title>
+  <meta name="description" content="Cómo agregar botones, una lista de tareas y memoria a una página web con JavaScript, comparándolo con Python, paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/javascript-basico/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Haz tu página interactiva con JavaScript">
+  <meta property="og:description" content="Cómo agregar botones, una lista de tareas y memoria a una página web con JavaScript, comparándolo con Python, paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/javascript-basico/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Haz tu página interactiva con JavaScript</h1>
+      <p class="subtitle">Cómo agregar botones, una lista de tareas y memoria a una página web con JavaScript, comparándolo con Python, paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/javascript-basico/portada.png" alt="Un cursor pulsa un botón y aparece una lista de tareas">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 6: Tu propia web (Ciudad de las Nubes).</figcaption>
+    </figure>
+    <p>Al terminar, tu página tendrá una lista de tareas que funciona y recuerda lo que anotas.</p>
+    <p>La idea: HTML es el contenido, CSS el aspecto y <strong>JavaScript</strong> el <strong>comportamiento</strong>. Es un lenguaje de programación, como Python, pero funciona dentro del navegador. Las ideas son las mismas; cambia la escritura.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li>Una variable guarda un dato, una lista guarda muchos y una función guarda instrucciones. Está en <a href="https://cswni.github.io/training-programming/manuales/listas-y-funciones/">Listas y funciones</a>.</li>
+<li>Tu programa en Python guardaba las tareas con JSON. Hoy harás lo mismo. Está en <a href="https://cswni.github.io/training-programming/manuales/guardar-en-archivos/#paso-3">Guardar en archivos</a>.</li>
+<li>Los cambios se hacen en una rama. Está en <a href="https://cswni.github.io/training-programming/manuales/ramas-y-pull-requests/#paso-2">Ramas y pull requests</a>.</li>
+</ul>
+    <pre><code>cd ~/mi-pagina
+git switch main
+git pull
+git switch -c lista-de-tareas
+code .</code></pre>
+    <h2>1. Compara los dos lenguajes</h2>
+    <p>Tú ya sabes leer esto:</p>
+    <p><strong>En Python:</strong></p>
+    <pre><code>nombre = &quot;Ana&quot;
+if nombre == &quot;Ana&quot;:
+    print(&quot;Hola&quot;)</code></pre>
+    <p><strong>Lo mismo en JavaScript:</strong></p>
+    <pre><code>const nombre = &quot;Ana&quot;;
+if (nombre === &quot;Ana&quot;) {
+  console.log(&quot;Hola&quot;);
+}</code></pre>
+    <ul>
+<li><code>const</code> crea una variable que no cambiará. Si va a cambiar, se usa <code>let</code>.</li>
+<li>La condición va entre paréntesis y se compara con <strong>tres</strong> signos igual.</li>
+<li>Las <strong>llaves</strong> marcan el bloque. En Python lo marcaba el espacio del principio.</li>
+<li><code>console.log</code> equivale a <code>print</code>, pero escribe en la <strong>consola</strong> del navegador.</li>
+</ul>
+    <p>Pruébalo: abre tu página, pulsa <strong>F12</strong>, elige <strong>Consola</strong>, escribe <code>console.log(&quot;Hola&quot;)</code> y pulsa Enter.</p>
+    <h2>2. Prepara el HTML</h2>
+    <p>En <code>index.html</code>, agrega esto antes de <code>&lt;/body&gt;</code>:</p>
+    <pre><code>  &lt;h2&gt;Mis tareas&lt;/h2&gt;
+  &lt;form id=&quot;formulario&quot;&gt;
+    &lt;label for=&quot;nueva&quot;&gt;Nueva tarea&lt;/label&gt;
+    &lt;input id=&quot;nueva&quot; required&gt;
+    &lt;button&gt;Agregar&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;ul id=&quot;lista&quot;&gt;&lt;/ul&gt;
+  &lt;script src=&quot;tareas.js&quot;&gt;&lt;/script&gt;</code></pre>
+    <p>Un <code>id</code> es un nombre único. JavaScript lo usará para encontrar cada elemento. La lista está vacía: la llenará el programa.</p>
+    <h2>3. Muestra las tareas</h2>
+    <p>Crea <code>tareas.js</code>:</p>
+    <pre><code>const formulario = document.getElementById(&quot;formulario&quot;);
+const nueva = document.getElementById(&quot;nueva&quot;);
+const lista = document.getElementById(&quot;lista&quot;);
+let tareas = [&quot;Leer&quot;, &quot;Practicar&quot;];
+
+function mostrar() {
+  lista.innerHTML = &quot;&quot;;
+  for (const tarea of tareas) {
+    const elemento = document.createElement(&quot;li&quot;);
+    elemento.textContent = tarea;
+    lista.append(elemento);
+  }
+}
+
+mostrar();</code></pre>
+    <p>Guarda y recarga la página. Deberías ver las dos tareas.</p>
+    <ul>
+<li><code>document.getElementById</code> busca un elemento por su <code>id</code>.</li>
+<li><code>mostrar</code> vacía la lista y la vuelve a llenar. Es la misma función que escribiste en Python.</li>
+<li><code>createElement</code> crea una etiqueta nueva y <code>append</code> la coloca.</li>
+</ul>
+    <blockquote><p><strong>Usa <code>textContent</code> para mostrar lo que escribe una persona.</strong> Lo trata siempre como texto. Con <code>innerHTML</code>, alguien podría escribir código y tu página lo ejecutaría.</p></blockquote>
+    <h2>4. Responde al usuario</h2>
+    <p>Agrega esto al final de <code>tareas.js</code>:</p>
+    <pre><code>formulario.addEventListener(&quot;submit&quot;, (evento) =&gt; {
+  evento.preventDefault();
+  tareas.push(nueva.value);
+  nueva.value = &quot;&quot;;
+  mostrar();
+});</code></pre>
+    <ul>
+<li><code>addEventListener</code> significa «cuando ocurra esto, haz aquello». Aquí, cuando se envíe el formulario.</li>
+<li><code>(evento) =&gt; { ... }</code> es una función sin nombre, escrita en el mismo lugar donde se usa.</li>
+<li><code>preventDefault</code> evita que la página se recargue, que es lo que hace un formulario normalmente.</li>
+<li><code>push</code> agrega al final, como <code>append</code> en Python.</li>
+<li><code>.value</code> siempre entrega <strong>texto</strong>, igual que <code>input</code> en Python. Para calcular, conviértelo: <code>Number(campo.value)</code>.</li>
+</ul>
+    <p>En Python, el programa preguntaba y esperaba. Aquí la persona decide cuándo actuar y tu código responde. Eso se llama <strong>evento</strong>.</p>
+    <h2>5. Completa y recuerda</h2>
+    <p>El navegador tiene un pequeño almacén llamado <code>localStorage</code>. Solo guarda texto, así que convertirás la lista en JSON, como hiciste en Python. Reemplaza todo <code>tareas.js</code> por la versión completa:</p>
+    <pre><code>// tareas.js
+const formulario = document.getElementById(&quot;formulario&quot;);
+const nueva = document.getElementById(&quot;nueva&quot;);
+const lista = document.getElementById(&quot;lista&quot;);
+let tareas = JSON.parse(localStorage.getItem(&quot;tareas&quot;)) || [];
+
+function guardar() {
+  localStorage.setItem(&quot;tareas&quot;, JSON.stringify(tareas));
+}
+
+function completar(posicion) {
+  tareas.splice(posicion, 1);
+  guardar();
+  mostrar();
+}
+
+function mostrar() {
+  lista.innerHTML = &quot;&quot;;
+  for (const [posicion, tarea] of tareas.entries()) {
+    const elemento = document.createElement(&quot;li&quot;);
+    const boton = document.createElement(&quot;button&quot;);
+    elemento.textContent = tarea + &quot; &quot;;
+    boton.textContent = &quot;Completar&quot;;
+    boton.addEventListener(&quot;click&quot;, () =&gt; completar(posicion));
+    elemento.append(boton);
+    lista.append(elemento);
+  }
+}
+
+formulario.addEventListener(&quot;submit&quot;, (evento) =&gt; {
+  evento.preventDefault();
+  tareas.push(nueva.value);
+  nueva.value = &quot;&quot;;
+  guardar();
+  mostrar();
+});
+
+mostrar();</code></pre>
+    <ul>
+<li><code>JSON.stringify</code> convierte la lista en texto y <code>JSON.parse</code> hace lo contrario.</li>
+<li><code>|| []</code> significa «y si no hay nada guardado, usa una lista vacía». Resuelve el mismo problema que <code>ARCHIVO.exists()</code> en Python.</li>
+<li><code>splice(posicion, 1)</code> quita un elemento.</li>
+</ul>
+    <p>Agrega tareas, recarga la página y comprueba que siguen ahí. Las guarda <strong>tu navegador</strong>: otra persona que visite la página verá su propia lista.</p>
+    <h2>6. Publica con un pull request</h2>
+    <pre><code>git status
+git add index.html tareas.js
+git commit -m &quot;Agrega una lista de tareas interactiva&quot;
+git push -u origin lista-de-tareas</code></pre>
+    <p>Abre el pull request, revisa <strong>Files changed</strong>, únelo y espera a que Pages publique. Después actualiza tu computadora:</p>
+    <pre><code>git switch main
+git pull</code></pre>
+    <h2>Si algo falla</h2>
+    <h3>No pasa nada al pulsar el botón</h3>
+    <p>Abre la consola con <strong>F12</strong> y lee el mensaje en rojo. A la derecha indica el archivo y la línea.</p>
+    <h3>formulario is null, o Cannot read properties of null</h3>
+    <p>JavaScript no encontró un elemento. El <code>id</code> no coincide, o la línea <code>&lt;script&gt;</code> está antes que el formulario. Debe ir al final, antes de <code>&lt;/body&gt;</code>.</p>
+    <h3>La página se recarga y la tarea desaparece</h3>
+    <p>Falta <code>evento.preventDefault()</code>.</p>
+    <h3>nueva is not defined, o tareas is not defined</h3>
+    <p>Hay un nombre mal escrito o falta la línea que crea la variable. Es el equivalente de <code>NameError</code> en Python.</p>
+    <h2>Buenas costumbres</h2>
+    <ul>
+<li>Ten la consola abierta mientras programas.</li>
+<li>Usa <code>const</code> y cambia a <code>let</code> solo cuando lo necesites.</li>
+<li>No guardes contraseñas en <code>localStorage</code>: cualquier código de la página puede leerlo.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/javascript-basico/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/publicar-en-pages/">Publica tu página en internet con GitHub Pages</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/proyecto-final/">Construye y publica tu propio proyecto</a> →</p>
+    <p><em>Fuente: <a href="https://developer.mozilla.org/es/docs/Web/JavaScript/Guide">JavaScript, en MDN en español</a>, consultado en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

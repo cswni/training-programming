@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Construye y publica tu propio proyecto</title>
+  <meta name="description" content="Cómo planear, construir en partes pequeñas, publicar y presentar un proyecto propio usando todo lo aprendido en el curso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/proyecto-final/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Construye y publica tu propio proyecto">
+  <meta property="og:description" content="Cómo planear, construir en partes pequeñas, publicar y presentar un proyecto propio usando todo lo aprendido en el curso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/proyecto-final/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Construye y publica tu propio proyecto</h1>
+      <p class="subtitle">Cómo planear, construir en partes pequeñas, publicar y presentar un proyecto propio usando todo lo aprendido en el curso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/proyecto-final/portada.png" alt="Una carpeta, una foto y una página unidas por un camino hasta una bandera">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 6: Tu propia web (Ciudad de las Nubes).</figcaption>
+    </figure>
+    <p>Al terminar, tendrás un proyecto propio en internet, hecho por ti de principio a fin.</p>
+    <p>La idea: hasta ahora seguiste instrucciones. Aquí <strong>tú decides</strong>. Este manual no te da el código; te da un camino para no perderte. Si te atascas, tienes diecisiete manuales a los que volver, y para eso están.</p>
+    <h2>Repaso</h2>
+    <p>Comprueba qué puedes hacer sin mirar. Si dudas en algo, vuelve a ese manual antes de empezar:</p>
+    <ul>
+<li>Crear una carpeta, entrar en ella y ver los archivos ocultos: <a href="https://cswni.medium.com/m%C3%B3dulo-1-bases-manual-01-53aa8ef0201b">Terminal básica</a>.</li>
+<li>Crear un repositorio y subirlo: <a href="https://cswni.github.io/training-programming/manuales/primer-repositorio-git/">Tu primer repositorio Git</a>.</li>
+<li>Excluir archivos que no deben subirse: <a href="https://cswni.github.io/training-programming/manuales/gitignore-y-secretos/">.gitignore y secretos</a>.</li>
+<li>Escribir una función y recorrer una lista: <a href="https://cswni.github.io/training-programming/manuales/listas-y-funciones/">Listas y funciones</a>.</li>
+<li>Proponer un cambio con una rama: <a href="https://cswni.github.io/training-programming/manuales/ramas-y-pull-requests/">Ramas y pull requests</a>.</li>
+<li>Publicar una página: <a href="https://cswni.github.io/training-programming/manuales/publicar-en-pages/">Publicar en Pages</a>.</li>
+</ul>
+    <h2>1. Elige una idea pequeña</h2>
+    <p>El error más común es elegir algo enorme. Busca una idea que ayude a una persona concreta con un problema concreto. Algunas para empezar:</p>
+    <ul>
+<li>Un recetario familiar con buscador.</li>
+<li>Una calculadora para repartir una cuenta entre amigos.</li>
+<li>Un juego de preguntas sobre un tema que conozcas.</li>
+<li>Un registro de gastos o de lecturas.</li>
+<li>La página de un negocio de tu barrio, con su permiso.</li>
+</ul>
+    <p>Escribe la tuya en <strong>una frase</strong>: «Una página que ayuda a [quién] a [qué]». Si necesitas dos frases, recórtala.</p>
+    <h2>2. Haz un plan</h2>
+    <p>Piensa en la versión más sencilla que ya sería útil. Anota solo lo imprescindible y deja lo demás para después:</p>
+    <pre><code>Idea: una página que ayuda a mis amigos a repartir una cuenta.
+
+Imprescindible:
+- Escribir el total.
+- Escribir cuántas personas son.
+- Ver cuánto paga cada una.
+
+Después:
+- Agregar propina.
+- Recordar la última cuenta.</code></pre>
+    <p>Dibuja la pantalla en papel. Cinco minutos de dibujo ahorran una hora de cambios.</p>
+    <h2>3. Prepara el repositorio</h2>
+    <p>Hazlo de memoria. Aquí tienes la lista para comprobar que no falta nada:</p>
+    <ol>
+<li>Una carpeta nueva con <code>git init</code>.</li>
+<li>Un <code>.gitignore</code>, aunque sea corto.</li>
+<li>Un <code>README.md</code> con tu frase y tu plan.</li>
+<li>El primer commit.</li>
+<li>Un repositorio público en GitHub, conectado y subido.</li>
+<li>Un issue por cada punto imprescindible.</li>
+</ol>
+    <p>Al crear los issues ya tienes tu lista de trabajo. Resuélvelos de uno en uno.</p>
+    <h2>4. Construye por partes</h2>
+    <p>Para cada issue, repite el mismo ciclo:</p>
+    <ol>
+<li>Ponte al día: <code>git switch main</code> y <code>git pull</code>.</li>
+<li>Crea una rama con un nombre claro.</li>
+<li>Haz lo mínimo para que funcione y <strong>pruébalo</strong>.</li>
+<li>Lee tu cambio con <code>git diff</code>.</li>
+<li>Haz el commit y sube la rama.</li>
+<li>Abre un pull request con <code>Closes #</code> y el número.</li>
+<li>Revísalo, únelo y vuelve al principio.</li>
+</ol>
+    <blockquote><p><strong>Que siempre haya algo que funcione.</strong> Es mejor una página fea que suma bien que una página preciosa a medio hacer. Primero que funcione y después que sea bonita.</p></blockquote>
+    <p>Si trabajas con otra persona, repartan los issues y revisen los pull requests del otro.</p>
+    <h2>5. Pruébalo como si no fuera tuyo</h2>
+    <p>Intenta romperlo:</p>
+    <ul>
+<li>Deja los campos vacíos.</li>
+<li>Escribe letras donde van números, y también un cero.</li>
+<li>Ábrelo en un teléfono.</li>
+<li>Úsalo solo con el teclado, con la tecla Tab.</li>
+<li>Pide a alguien que lo use <strong>sin explicarle nada</strong> y observa en silencio dónde se detiene.</li>
+</ul>
+    <p>Anota cada problema como un issue y decide cuáles arreglar antes de publicar. No tienen que ser todos.</p>
+    <h2>6. Publica y presenta</h2>
+    <ol>
+<li>Publica con GitHub Pages si es una página. Si es un programa de Python, comprueba que el README explica cómo ejecutarlo.</li>
+<li>Descarga tu repositorio en otra carpeta con <code>git clone</code> y sigue tu propio README. Si funciona ahí, funcionará para otros.</li>
+<li>Revisa que no haya secretos ni datos personales.</li>
+<li>Compártelo en el canal de Slack del curso con esta plantilla:</li>
+</ol>
+    <pre><code>Proyecto: Reparte la cuenta
+Qué hace: calcula cuánto paga cada persona.
+Pruébalo: https://...
+Código: https://github.com/...
+Lo más difícil fue: ...
+Me gustaría que opinaran sobre: ...</code></pre>
+    <p>Pide opiniones sobre algo concreto. Recibirás respuestas mucho más útiles que con un «¿qué les parece?».</p>
+    <h2>Si algo falla</h2>
+    <h3>No sé por dónde empezar</h3>
+    <p>Elige el issue más pequeño, aunque parezca insignificante. Mostrar un título en pantalla ya es empezar.</p>
+    <h3>El proyecto creció demasiado</h3>
+    <p>Vuelve al paso 2. Pasa a «Después» todo lo que no sea imprescindible. Terminar algo pequeño enseña más que abandonar algo grande.</p>
+    <h3>Llevo mucho rato atascado</h3>
+    <p>Aplica el método de <a href="https://cswni.github.io/training-programming/manuales/leer-errores/">Leer errores</a> y, si no basta, pregunta en el canal con la plantilla de su paso 5.</p>
+    <h3>Rompí algo que funcionaba</h3>
+    <p>Tienes el historial. Elige la orden adecuada en <a href="https://cswni.github.io/training-programming/manuales/deshacer-cambios/#cuidados">Deshacer cambios</a>.</p>
+    <h2>Y después</h2>
+    <ul>
+<li>Mejora tu proyecto con lo que te digan.</li>
+<li>Ayuda a alguien que empieza: explicar es la mejor forma de repasar.</li>
+<li>Lee código de otras personas en GitHub.</li>
+<li>Empieza otro proyecto. El segundo siempre es más fácil.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/proyecto-final/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/javascript-basico/">Haz tu página interactiva con JavaScript</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a></p>
+    <p><em>Fuentes: los manuales de este curso y la <a href="https://docs.github.com/es/get-started/using-github/github-flow">documentación de GitHub sobre GitHub Flow</a>, consultada en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

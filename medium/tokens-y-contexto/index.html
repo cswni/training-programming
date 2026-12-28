@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Comprende los tokens y la ventana de contexto</title>
+  <meta name="description" content="Qué son los tokens, por qué se cobra por ellos y qué pasa cuando se llena la ventana de contexto, con herramientas para experimentar.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/tokens-y-contexto/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Comprende los tokens y la ventana de contexto">
+  <meta property="og:description" content="Qué son los tokens, por qué se cobra por ellos y qué pasa cuando se llena la ventana de contexto, con herramientas para experimentar.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/tokens-y-contexto/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Comprende los tokens y la ventana de contexto</h1>
+      <p class="subtitle">Qué son los tokens, por qué se cobra por ellos y qué pasa cuando se llena la ventana de contexto, con herramientas para experimentar.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/tokens-y-contexto/portada.png" alt="Una frase cortada en trozos de colores que entran en una ventana">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 5: Inteligencia artificial (Observatorio de la IA).</figcaption>
+    </figure>
+    <p>Al terminar, entenderás por qué un chat «olvida» cosas y cómo evitarlo.</p>
+    <p>La idea: un modelo no lee letras ni palabras. Lee <strong>tokens</strong>, y solo puede ver una cantidad limitada a la vez. Esa cantidad es su <strong>ventana de contexto</strong>.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li>Un LLM escribe pieza a pieza. Está en <a href="https://cswni.github.io/training-programming/manuales/que-es-un-llm/#paso-2">Qué es un LLM</a>. Esas piezas son los tokens.</li>
+</ul>
+    <h2>1. Qué es un token</h2>
+    <p>Un <strong>token</strong> es un trozo de texto. Puede ser una palabra corta entera, una parte de una palabra larga, un signo o un espacio. Cada token tiene un número, y con esos números trabaja el modelo.</p>
+    <p>Escribe algo y mira un reparto aproximado. El punto <code>·</code> marca un espacio:</p>
+    <blockquote><p>🧩 <strong>Simulador interactivo — Corta un texto en trozos:</strong> Medium no permite ejecutar simuladores interactivos directamente. <a href="https://cswni.github.io/training-programming/manuales/tokens-y-contexto/#paso-1">Pruébalo gratis en la versión web de este manual</a>.</p></blockquote>
+    <p>Cada modelo reparte a su manera, así que el número exacto cambia. Prueba con una palabra larga, con números y con código, y compara.</p>
+    <blockquote><p>El modelo ve trozos, no letras. Por eso puede fallar en algo tan simple como contar las letras de una palabra.</p></blockquote>
+    <h2>2. Por qué importan</h2>
+    <ul>
+<li><strong>Precio.</strong> Los servicios para programadores suelen cobrar por token: los que envías y los que recibes. Los que recibes suelen costar más.</li>
+<li><strong>Velocidad.</strong> Una respuesta larga tarda más, porque se escribe token a token.</li>
+<li><strong>Espacio.</strong> Todo lo que el modelo tiene en cuenta debe caber en su ventana.</li>
+</ul>
+    <p>El idioma también influye. Un mismo texto suele ocupar más tokens en español que en inglés.</p>
+    <h2>3. La ventana de contexto</h2>
+    <p>La <strong>ventana de contexto</strong> es todo lo que el modelo puede ver al responder. Piensa en una mesa: solo cuenta lo que está encima. Ahí deben caber, a la vez:</p>
+    <ul>
+<li>las instrucciones de la aplicación,</li>
+<li>la conversación completa, con tus mensajes y sus respuestas,</li>
+<li>los documentos que agregaste,</li>
+<li>los resultados de las herramientas,</li>
+<li>y la respuesta que está escribiendo.</li>
+</ul>
+    <p>Llena esta ventana. Los tamaños son inventados:</p>
+    <blockquote><p>🧩 <strong>Simulador interactivo — ¿Cuánto cabe?:</strong> Medium no permite ejecutar simuladores interactivos directamente. <a href="https://cswni.github.io/training-programming/manuales/tokens-y-contexto/#paso-3">Pruébalo gratis en la versión web de este manual</a>.</p></blockquote>
+    <h2>4. El modelo relee todo cada vez</h2>
+    <p>El modelo no recuerda el mensaje anterior. En cada turno, la aplicación le envía <strong>la conversación entera</strong> otra vez:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/tokens-y-contexto/recorrido-1.png" alt="En cada turno se envía todo lo anterior más el mensaje nuevo">
+  <figcaption>En cada turno se envía todo lo anterior más el mensaje nuevo</figcaption>
+</figure>
+    <ol>
+<li><strong>Primer turno</strong>: se envía tu mensaje. El modelo escribe la respuesta 1.</li>
+<li><strong>Segundo turno</strong>: se envían el mensaje 1, la respuesta 1 y el mensaje 2. El modelo lo lee todo de nuevo.</li>
+<li>Contesta con la respuesta 2, que también formará parte del siguiente envío.</li>
+<li>Así, cada turno ocupa más. Una conversación larga cuesta más, tarda más y se acerca al límite.</li>
+</ol>
+    <h2>5. Más contexto no siempre es mejor</h2>
+    <p>Aunque quepa mucho, un modelo puede pasar por alto detalles cuando hay demasiado texto alrededor. Un buen contexto es <strong>suficiente y sin ruido</strong>:</p>
+    <ul>
+<li>Da el archivo o el párrafo que importa, no la carpeta entera.</li>
+<li>Una conversación por tema. Al cambiar de tema, abre otra.</li>
+<li>Repite lo esencial si la conversación es larga.</li>
+<li>Pide un resumen y empieza de nuevo con él.</li>
+</ul>
+    <p>Algunas aplicaciones resumen solas cuando se acerca el límite. Se llama <strong>compactar</strong>, y en ese paso se pierden detalles.</p>
+    <h3>Ejercicio rápido: ¿Ayuda o estorba?</h3>
+    <ul>
+<li><strong>El mensaje de error completo</strong> → <em>Ayuda</em>. Es justo la información que hace falta.</li>
+<li><strong>Tres versiones viejas del mismo archivo</strong> → <em>Estorba</em>. El modelo puede confundirse y usar la que no es.</li>
+<li><strong>Un ejemplo de cómo quieres la respuesta</strong> → <em>Ayuda</em>. Ahorra explicaciones y deja claro el formato.</li>
+<li><strong>La charla de ayer sobre otro proyecto</strong> → <em>Estorba</em>. Ocupa sitio y mezcla temas.</li>
+<li><strong>La versión de Python que usas</strong> → <em>Ayuda</em>. Es corto y cambia la respuesta.</li>
+</ul>
+    <blockquote><p>💡 <em>Puedes practicar este ejercicio de forma interactiva en la <a href="https://cswni.github.io/training-programming/manuales/tokens-y-contexto/#paso-5">web del curso</a>.</em></p></blockquote>
+    <h2>6. Practica: el presupuesto</h2>
+    <p>Abre el programa <code>tareas.py</code> que escribiste y cuenta cuánto ocupa:</p>
+    <pre><code>cd ~/programas
+wc -w -m tareas.py</code></pre>
+    <p>El primer número son las palabras y el segundo, los caracteres. Divide los caracteres entre 4: es una estimación muy gruesa de sus tokens. El código suele gastar más, por los signos y los espacios.</p>
+    <p>Con papel, responde: si una ventana tuviera 8 000 tokens, ¿cuántas veces cabría tu programa? ¿Y si además hay que dejar sitio para la respuesta?</p>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 6 preguntas</strong> (se aprueba con 5 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/tokens-y-contexto/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/que-es-un-llm/">Entiende qué es la IA y cómo escribe un LLM</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/prompts/">Escribe buenos prompts y pide lo que de verdad quieres</a> →</p>
+    <p><em>Fuentes, en inglés: <a href="https://platform.claude.com/docs/en/about-claude/glossary">glosario de Anthropic</a> y su guía sobre <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">ventanas de contexto</a>, consultadas en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

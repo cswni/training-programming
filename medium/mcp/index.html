@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Conecta la IA con todo gracias a MCP</title>
+  <meta name="description" content="Qué es el Model Context Protocol, cómo se hablan el anfitrión, el cliente y el servidor, y qué son sus herramientas, recursos y prompts.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/mcp/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Conecta la IA con todo gracias a MCP">
+  <meta property="og:description" content="Qué es el Model Context Protocol, cómo se hablan el anfitrión, el cliente y el servidor, y qué son sus herramientas, recursos y prompts.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/mcp/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Conecta la IA con todo gracias a MCP</h1>
+      <p class="subtitle">Qué es el Model Context Protocol, cómo se hablan el anfitrión, el cliente y el servidor, y qué son sus herramientas, recursos y prompts.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/mcp/portada.png" alt="Un enchufe central conecta un robot con una carpeta, una base de datos y la nube">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 5: Inteligencia artificial (Observatorio de la IA).</figcaption>
+    </figure>
+    <p>Al terminar, sabrás qué se conecta con qué cuando una aplicación dice «compatible con MCP».</p>
+    <p>La idea: <strong>MCP</strong> (<em>Model Context Protocol</em>) es un acuerdo abierto sobre cómo conectar aplicaciones de IA con datos y herramientas. Se suele comparar con el puerto USB-C: un mismo enchufe para aparatos muy distintos.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li>Un modelo pide usar una herramienta y un programa la ejecuta. Está en <a href="https://cswni.github.io/training-programming/manuales/agentes/#paso-2">Agentes de IA</a>.</li>
+<li>Un cliente pide y un servidor responde. Está en <a href="https://cswni.github.io/training-programming/manuales/tipos-de-aplicaciones/#paso-4">Tipos de aplicaciones</a>.</li>
+</ul>
+    <h2>1. El problema: demasiados cables</h2>
+    <p>Imagina tres aplicaciones de IA y cuatro servicios: archivos, calendario, base de datos y GitHub. Sin un acuerdo común, cada pareja necesita su propia conexión: 3 × 4 = <strong>12</strong> programas distintos.</p>
+    <p>Con un acuerdo común, cada aplicación aprende MCP una vez y cada servicio también: 3 + 4 = <strong>7</strong>.</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/mcp/diagrama-1.png" alt="Tres aplicaciones se conectan a MCP y MCP a cuatro servicios">
+  <figcaption>Tres aplicaciones se conectan a MCP y MCP a cuatro servicios</figcaption>
+</figure>
+    <p>Un <strong>protocolo</strong> es justo eso: un acuerdo sobre cómo hablar. La web también tiene uno, HTTP.</p>
+    <h2>2. Los tres participantes</h2>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/mcp/recorrido-1.png" alt="El anfitrión contiene un cliente por cada servidor">
+  <figcaption>El anfitrión contiene un cliente por cada servidor</figcaption>
+</figure>
+    <ol>
+<li>El <strong>anfitrión</strong> (<em>host</em>) es la aplicación de IA que usas: un chat, un editor de código. Coordina todo y habla con el modelo.</li>
+<li>Por cada conexión, el anfitrión crea un <strong>cliente</strong>. Es una pieza interna: no la ves.</li>
+<li>Un <strong>servidor</strong> es un programa que ofrece datos o acciones. Este corre en tu propia computadora y da acceso a una carpeta.</li>
+<li>Otro servidor puede estar lejos, en internet, y atender a mucha gente a la vez.</li>
+<li>Cada cliente habla con <strong>un solo</strong> servidor. Agregar otro servicio es agregar otra pareja.</li>
+</ol>
+    <p>Ojo con la palabra <strong>servidor</strong>: aquí no significa una computadora enorme. Puede ser un programa pequeño en tu portátil.</p>
+    <h2>3. Qué ofrece un servidor</h2>
+    <p>Un servidor MCP puede ofrecer tres tipos de cosas. Lo que cambia es <strong>quién decide</strong> usarlas:</p>
+    <ul>
+<li><strong><strong>Herramientas</strong> (<em>tools</em>)</strong> — Qué es: acciones · Quién decide: el modelo, con supervisión de la persona · Ejemplo: crear un evento</li>
+<li><strong><strong>Recursos</strong> (<em>resources</em>)</strong> — Qué es: datos para leer · Quién decide: la aplicación · Ejemplo: el contenido de un archivo</li>
+<li><strong><strong>Prompts</strong></strong> — Qué es: plantillas listas para usar · Quién decide: la persona · Ejemplo: «planear un viaje»</li>
+</ul>
+    <h3>Ejercicio rápido: ¿Qué ofrece el servidor?</h3>
+    <ul>
+<li><strong>Enviar un mensaje a un canal</strong> → <em>Herramienta</em>. Es una acción: algo cambia fuera de la IA.</li>
+<li><strong>El texto de un documento</strong> → <em>Recurso</em>. Son datos que se leen como contexto.</li>
+<li><strong>Una plantilla para revisar código que eliges en un menú</strong> → <em>Prompt</em>. Es una petición preparada que lanza la persona.</li>
+<li><strong>La lista de tablas de una base de datos</strong> → <em>Recurso</em>. Describe información. No hace nada.</li>
+<li><strong>Buscar vuelos entre dos ciudades</strong> → <em>Herramienta</em>. El modelo la llama con datos concretos y recibe un resultado.</li>
+</ul>
+    <blockquote><p>💡 <em>Puedes practicar este ejercicio de forma interactiva en la <a href="https://cswni.github.io/training-programming/manuales/mcp/#paso-3">web del curso</a>.</em></p></blockquote>
+    <p>Un servidor también puede <strong>pedirle algo a la persona</strong> a través del anfitrión, como un dato que falta o una confirmación.</p>
+    <h2>4. Cómo se hablan</h2>
+    <p>Los mensajes viajan en un formato llamado <strong>JSON-RPC</strong>. JSON ya lo conoces: es el de tu archivo <code>tareas.json</code>. Primero el cliente pregunta qué hay:</p>
+    <p><strong>El cliente pide la lista de herramientas:</strong></p>
+    <pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 1,
+  &quot;method&quot;: &quot;tools/list&quot;
+}</code></pre>
+    <p>Después, cuando el modelo quiere usar una, el cliente la llama por su nombre:</p>
+    <p><strong>El cliente llama a una herramienta:</strong></p>
+    <pre><code>{
+  &quot;jsonrpc&quot;: &quot;2.0&quot;,
+  &quot;id&quot;: 2,
+  &quot;method&quot;: &quot;tools/call&quot;,
+  &quot;params&quot;: {
+    &quot;name&quot;: &quot;crear_evento&quot;,
+    &quot;arguments&quot;: { &quot;titulo&quot;: &quot;Dentista&quot;, &quot;dia&quot;: &quot;2027-01-12&quot; }
+  }
+}</code></pre>
+    <p>Están simplificados: los reales llevan algunos datos más. El <code>id</code> sirve para emparejar cada respuesta con su pregunta.</p>
+    <p>Hay dos caminos para esos mensajes:</p>
+    <ul>
+<li><strong><strong>stdio</strong></strong> — Dónde está el servidor: en tu computadora · Cómo viaja: por la entrada y la salida del programa, como en la terminal</li>
+<li><strong><strong>Streamable HTTP</strong></strong> — Dónde está el servidor: normalmente en internet · Cómo viaja: por la web, con permisos</li>
+</ul>
+    <h2>5. Conecta con cuidado</h2>
+    <p>Un servidor MCP es un programa de otra persona al que le abres una puerta. Antes de conectarlo:</p>
+    <ul>
+<li><strong>Mira quién lo publica.</strong> Prefiere los oficiales de cada servicio.</li>
+<li><strong>Lee qué permisos pide.</strong> Uno que solo lee tu calendario no necesita borrar archivos.</li>
+<li><strong>Conecta solo lo que uses.</strong> Cada herramienta ocupa contexto y agrega riesgo.</li>
+<li><strong>Lee antes de aprobar.</strong> Si una acción te sorprende, recházala.</li>
+<li><strong>Desconfía del contenido.</strong> Lo que trae un servidor puede incluir órdenes escondidas.</li>
+</ul>
+    <blockquote><p>No copies en tu configuración un servidor que encontraste en un comentario. Es como ejecutar un programa de un desconocido, porque lo es.</p></blockquote>
+    <h2>6. Diseña un servidor en papel</h2>
+    <p>Imagina un servidor MCP para tu programa de tareas. Con papel y lápiz:</p>
+    <ol>
+<li>Escribe dos <strong>herramientas</strong>, cada una con un verbo y sus datos. Por ejemplo, <code>agregar_tarea(titulo)</code>.</li>
+<li>Escribe un <strong>recurso</strong>. Por ejemplo, la lista de pendientes.</li>
+<li>Escribe un <strong>prompt</strong> que una persona elegiría en un menú.</li>
+<li>Marca cuáles deberían pedir permiso.</li>
+<li>Dibuja el anfitrión, el cliente y el servidor, con sus flechas.</li>
+</ol>
+    <p>Usa lo que aprendiste en <a href="https://cswni.github.io/training-programming/manuales/buenos-nombres/#paso-3">Buenos nombres</a>: el modelo elige una herramienta leyendo su <strong>nombre y su descripción</strong>. Si se llama <code>procesar</code>, no sabrá cuándo usarla.</p>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 6 preguntas</strong> (se aprueba con 5 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/mcp/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/agentes/">Conoce los agentes de IA y sus herramientas</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/pagina-html-css/">Crea tu primera página web con HTML y CSS</a> →</p>
+    <p><em>Fuentes oficiales, en inglés: <a href="https://modelcontextprotocol.io/docs/getting-started/intro">introducción a MCP</a> y su <a href="https://modelcontextprotocol.io/docs/learn/architecture">arquitectura</a>, consultadas en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

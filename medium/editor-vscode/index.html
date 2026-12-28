@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Instala y usa el editor VS Code</title>
+  <meta name="description" content="Cómo instalar Visual Studio Code en Linux Mint, abrir un proyecto, editar archivos y hacer commits desde el editor, paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/editor-vscode/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Instala y usa el editor VS Code">
+  <meta property="og:description" content="Cómo instalar Visual Studio Code en Linux Mint, abrir un proyecto, editar archivos y hacer commits desde el editor, paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/editor-vscode/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Instala y usa el editor VS Code</h1>
+      <p class="subtitle">Cómo instalar Visual Studio Code en Linux Mint, abrir un proyecto, editar archivos y hacer commits desde el editor, paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/editor-vscode/portada.png" alt="Un editor de código con la lista de archivos y varias líneas de colores">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 1: Bases (Valle de la Terminal).</figcaption>
+    </figure>
+    <p>Al terminar, tendrás un editor de código instalado y habrás hecho un commit con él.</p>
+    <p>La idea: <code>nano</code> sirve para cambios pequeños. Un <strong>editor de código</strong> muestra todo tu proyecto a la vez, colorea el texto para que sea más fácil de leer y señala errores mientras escribes.</p>
+    <p>Seguirás trabajando en <code>mi-primer-repo</code>, el repositorio del manual anterior.</p>
+    <h2>Repaso</h2>
+    <p>Antes de empezar, intenta responder sin mirar:</p>
+    <ul>
+<li>¿Cómo entras en una carpeta desde la terminal? Con <code>cd</code>. Si no lo recuerdas, vuelve a <a href="https://cswni.medium.com/m%C3%B3dulo-1-bases-manual-01-53aa8ef0201b">Terminal básica</a>.</li>
+<li>¿Qué diferencia hay entre <code>git add</code> y <code>git commit</code>? El primero prepara y el segundo guarda la foto. Está en <a href="https://cswni.github.io/training-programming/manuales/primer-repositorio-git/#paso-4">Tu primer repositorio Git</a>.</li>
+</ul>
+    <h2>1. Descarga e instala</h2>
+    <ol>
+<li>Abre <a href="https://code.visualstudio.com/download">code.visualstudio.com/download</a>.</li>
+<li>Pulsa el botón <strong>.deb</strong>, que es el formato de Linux Mint.</li>
+<li>Espera a que termine la descarga.</li>
+</ol>
+    <p>Instala el archivo desde la terminal. El asterisco completa el resto del nombre, que cambia con cada versión:</p>
+    <pre><code>cd ~/Descargas
+sudo apt install ./code_*.deb</code></pre>
+    <p>Si tu sistema está en inglés, la carpeta se llama <code>Downloads</code>. Si durante la instalación pregunta si quieres agregar el repositorio de Microsoft, acepta: así se actualizará con el resto del sistema.</p>
+    <pre><code>code --version</code></pre>
+    <p><strong>Deberías ver un número de versión en la primera línea:</strong></p>
+    <pre><code>1.107.0</code></pre>
+    <p>El tuyo puede ser distinto.</p>
+    <h2>2. Abre tu proyecto</h2>
+    <p>Entra en la carpeta y ábrela. El punto significa «esta carpeta»:</p>
+    <pre><code>cd ~/mi-primer-repo
+code .</code></pre>
+    <p>El editor pregunta si confías en los autores de los archivos. Aquí el autor eres tú, así que puedes aceptar. Con proyectos de desconocidos, piénsalo antes: confiar permite que el proyecto ejecute código.</p>
+    <blockquote><p><strong>Abre siempre la carpeta, no un archivo suelto.</strong> Así el editor conoce todo el proyecto y sabe que es un repositorio de Git.</p></blockquote>
+    <h2>3. Reconoce la pantalla</h2>
+    <ul>
+<li>A la izquierda está el <strong>explorador</strong>, con los archivos del proyecto.</li>
+<li>En el centro editas. Cada archivo abierto es una pestaña.</li>
+<li><strong>Ctrl + P</strong> abre un archivo escribiendo parte de su nombre.</li>
+<li><strong>Ctrl + Shift + P</strong> abre la paleta de comandos, donde puedes buscar cualquier acción.</li>
+</ul>
+    <p>Para tener los menús en español, abre la paleta, escribe <code>Display Language</code>, elige <strong>Preferences: Configure Display Language</strong> y selecciona <strong>español</strong>. Cuando el editor pida reiniciarse, acepta.</p>
+    <h2>4. Edita y guarda</h2>
+    <p>Haz clic en <code>README.md</code> y agrega una línea al final:</p>
+    <pre><code>- Usar un editor de código</code></pre>
+    <p>Mira la pestaña: junto al nombre aparece un <strong>punto</strong>. Significa que hay cambios sin guardar. Pulsa <strong>Ctrl + S</strong> y el punto desaparece.</p>
+    <p>Hasta que guardas, el cambio solo existe en la pantalla. Ni la terminal ni Git pueden verlo.</p>
+    <h2>5. Usa la terminal del editor</h2>
+    <p>Pulsa <strong>Ctrl + `</strong>, la tecla del acento grave, o abre el menú <strong>Terminal</strong> y elige <strong>Nuevo terminal</strong>. Es la misma terminal de siempre y ya está en la carpeta de tu proyecto:</p>
+    <pre><code>git status
+git diff</code></pre>
+    <p><strong>Deberías reconocer tu cambio:</strong></p>
+    <pre><code>+- Usar un editor de código</code></pre>
+    <h2>6. Haz un commit desde el editor</h2>
+    <ol>
+<li>Pulsa el icono de <strong>control de código fuente</strong>, en la barra izquierda. Muestra cuántos archivos cambiaron.</li>
+<li>Haz clic en <code>README.md</code>. Verás la versión anterior y la nueva, una junto a la otra. Léelas.</li>
+<li>Pasa el ratón sobre el archivo y pulsa <strong>+</strong>. Equivale a <code>git add</code>.</li>
+<li>Escribe el mensaje <code>Agrega el editor a lo aprendido</code>.</li>
+<li>Pulsa <strong>Commit</strong>, que en español puede decir <strong>Confirmar</strong> o <strong>Confirmación</strong>. Equivale a <code>git commit</code>.</li>
+</ol>
+    <p>Comprueba en la terminal que es un commit como los demás, y súbelo:</p>
+    <pre><code>git log --oneline
+git push</code></pre>
+    <p>Los botones y las órdenes hacen lo mismo. Usa lo que te resulte más claro.</p>
+    <h2>Si algo falla</h2>
+    <h3>code: orden no encontrada</h3>
+    <p>La instalación no terminó. Repite el paso 1 y lee las últimas líneas: ahí se explica el motivo.</p>
+    <h3>Unsupported file, o No se pudo localizar el paquete</h3>
+    <p><code>apt</code> no encontró el archivo. Ejecuta <code>ls ~/Descargas</code> y comprueba que hay uno que empieza por <code>code_</code> y termina en <code>.deb</code>. No olvides el <code>./</code> del principio.</p>
+    <h3>Git no muestra mi cambio</h3>
+    <p>Busca el punto en la pestaña. Si está, falta guardar con <strong>Ctrl + S</strong>.</p>
+    <h3>El control de código fuente ofrece inicializar un repositorio</h3>
+    <p>Abriste otra carpeta. Cierra el editor, entra en <code>~/mi-primer-repo</code> y ejecuta <code>code .</code> otra vez. No inicialices un repositorio nuevo.</p>
+    <h2>Buenas costumbres</h2>
+    <ul>
+<li>Guarda a menudo con <strong>Ctrl + S</strong>.</li>
+<li>Lee los cambios antes de cada commit, igual que harías con <code>git diff</code>.</li>
+<li>Instala pocas extensiones y solo de autores conocidos: pueden leer tus archivos.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/editor-vscode/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/primer-repositorio-git/">Crea tu primer repositorio Git y súbelo a GitHub</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/leer-errores/">Aprende a leer mensajes de error</a> →</p>
+    <p><em>Fuente: <a href="https://code.visualstudio.com/docs/setup/linux">documentación oficial de Visual Studio Code para Linux</a>, en inglés, consultada en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

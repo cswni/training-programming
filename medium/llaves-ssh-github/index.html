@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Crea y configura tus llaves SSH en GitHub</title>
+  <meta name="description" content="Cómo crear una llave SSH en Linux Mint, agregarla a GitHub y comprobar que funciona, paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/llaves-ssh-github/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Crea y configura tus llaves SSH en GitHub">
+  <meta property="og:description" content="Cómo crear una llave SSH en Linux Mint, agregarla a GitHub y comprobar que funciona, paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/llaves-ssh-github/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Crea y configura tus llaves SSH en GitHub</h1>
+      <p class="subtitle">Cómo crear una llave SSH en Linux Mint, agregarla a GitHub y comprobar que funciona, paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/llaves-ssh-github/portada.png" alt="La llave privada id_ecdsa se queda en tu computadora; el candado público id_ecdsa.pub se entrega a GitHub">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 1: Bases (Valle de la Terminal).</figcaption>
+    </figure>
+    <p>Al terminar, tu computadora con Linux Mint podrá descargar y subir código a GitHub sin pedirte la contraseña de tu cuenta.</p>
+    <p>La idea: creas un par de archivos. El <strong>público</strong> es un candado que le das a GitHub. El <strong>privado</strong> es la única llave que lo abre, y nunca sale de tu computadora.</p>
+    <h2>Repaso</h2>
+    <p>Este manual usa órdenes de <a href="https://cswni.medium.com/m%C3%B3dulo-1-bases-manual-01-53aa8ef0201b">Terminal básica</a>. Comprueba que las recuerdas:</p>
+    <ul>
+<li><code>ls -a</code> muestra también los archivos ocultos, como la carpeta <code>.ssh</code>.</li>
+<li><code>cat</code> muestra el contenido de un archivo.</li>
+<li>El signo <code>~</code> es tu carpeta personal, así que <code>~/.ssh</code> es la carpeta <code>.ssh</code> que está dentro de ella.</li>
+</ul>
+    <h2>1. Prepara la terminal</h2>
+    <p>Abre la terminal con <strong>Ctrl + Alt + T</strong>. Instala Git, SSH y <code>xclip</code>, que sirve para copiar texto al portapapeles:</p>
+    <pre><code>sudo apt update
+sudo apt install -y git openssh-client xclip</code></pre>
+    <p>Te pedirá la contraseña de tu usuario de Linux Mint. Mientras la escribes no verás nada en pantalla: es normal. Pulsa Enter al terminar.</p>
+    <h2>2. Busca llaves existentes</h2>
+    <p>Quizá ya tengas una. Revísalo antes de crear otra:</p>
+    <pre><code>ls -al ~/.ssh</code></pre>
+    <ul>
+<li>Si dice que el archivo o directorio no existe, o no ves ningún archivo que termine en <code>.pub</code>, no tienes llaves. Sigue con el paso 3.</li>
+<li>Si aparecen <code>id_ecdsa</code> e <code>id_ecdsa.pub</code>, ya tienes un par. Puedes usarlo y saltar al paso 4.</li>
+<li>Si aparece otro par, como <code>id_ed25519</code> e <code>id_ed25519.pub</code>, también puedes usarlo. Salta al paso 4 y cambia el nombre <code>id_ecdsa</code> por el tuyo en el resto del manual.</li>
+</ul>
+    <h2>3. Crea tu llave</h2>
+    <pre><code>ssh-keygen -t ecdsa -b 384 -C &quot;tu_correo@ejemplo.com&quot;</code></pre>
+    <p>El correo es solo una etiqueta para reconocer la llave. El comando te hará tres preguntas:</p>
+    <ol>
+<li><strong>Dónde guardarla</strong> (<code>Enter file in which to save the key</code>). Pulsa Enter para aceptar el lugar habitual.</li>
+<li><strong>Una frase de contraseña</strong> (<code>Enter passphrase</code>). Escribe una que recuerdes. Tampoco se verá en pantalla.</li>
+<li><strong>La misma frase otra vez</strong> (<code>Enter same passphrase again</code>).</li>
+</ol>
+    <p><strong>Deberías ver algo así:</strong></p>
+    <pre><code>Your identification has been saved in /home/ana/.ssh/id_ecdsa
+Your public key has been saved in /home/ana/.ssh/id_ecdsa.pub</code></pre>
+    <blockquote><p><strong>Si pregunta <code>Overwrite (y/n)?</code>, responde <code>n</code>.</strong> Significa que ya existe una llave con ese nombre. Si la reemplazas, perderás el acceso a todo lo que la usaba.</p></blockquote>
+    <h2>4. Configura SSH</h2>
+    <p>Indica qué llave usar con GitHub y pide que la recuerde durante la sesión, para no escribir la frase a cada rato. Abre el archivo de configuración:</p>
+    <pre><code>nano ~/.ssh/config</code></pre>
+    <p>Pega este bloque con <strong>Ctrl + Shift + V</strong>:</p>
+    <pre><code>Host github.com
+    User git
+    IdentityFile ~/.ssh/id_ecdsa
+    AddKeysToAgent yes</code></pre>
+    <p>Guarda con <strong>Ctrl + O</strong> y Enter, y sal con <strong>Ctrl + X</strong>. Después deja el archivo accesible solo para ti:</p>
+    <pre><code>chmod 600 ~/.ssh/config</code></pre>
+    <p>Carga la llave ahora y escribe tu frase cuando la pida:</p>
+    <pre><code>ssh-add ~/.ssh/id_ecdsa</code></pre>
+    <p><strong>Deberías ver algo así:</strong></p>
+    <pre><code>Identity added: /home/ana/.ssh/id_ecdsa (tu_correo@ejemplo.com)</code></pre>
+    <h2>5. Agrégala a GitHub</h2>
+    <p>Copia la llave <strong>pública</strong>, la que termina en <code>.pub</code>:</p>
+    <pre><code>xclip -selection clipboard &lt; ~/.ssh/id_ecdsa.pub</code></pre>
+    <p>El comando no muestra nada, pero la llave ya está en el portapapeles. Si prefieres copiarla a mano, muéstrala y selecciona la línea completa:</p>
+    <pre><code>cat ~/.ssh/id_ecdsa.pub</code></pre>
+    <p>Ahora ve a GitHub:</p>
+    <ol>
+<li>Haz clic en tu foto de perfil, arriba a la derecha, y entra en <strong>Settings</strong>.</li>
+<li>En el menú lateral, abre <strong>SSH and GPG keys</strong>.</li>
+<li>Pulsa <strong>New SSH key</strong>. También puedes <a href="https://github.com/settings/ssh/new">abrir ese formulario directamente</a>.</li>
+<li>En <strong>Title</strong> escribe un nombre para esta computadora, por ejemplo «Laptop Mint».</li>
+<li>En <strong>Key type</strong> deja <strong>Authentication Key</strong>.</li>
+<li>En <strong>Key</strong> pega la llave con Ctrl + V. Si la creaste en el paso 3, empieza por <code>ecdsa-sha2-nistp384</code>. Una que ya tenías puede empezar por <code>ssh-ed25519</code>, <code>ssh-rsa</code> o <code>ecdsa-sha2</code>.</li>
+<li>Pulsa <strong>Add SSH key</strong> y confirma tu identidad si GitHub lo pide.</li>
+</ol>
+    <blockquote><p><strong>Si lo que copiaste empieza por <code>-----BEGIN</code>, detente.</strong> Esa es la llave privada. No la pegues en ningún sitio: copia el archivo que termina en <code>.pub</code>.</p></blockquote>
+    <h2>6. Prueba la conexión</h2>
+    <pre><code>ssh -T git@github.com</code></pre>
+    <p>La primera vez, SSH te pregunta si confías en el servidor y muestra su huella. Compárala con la que publica GitHub:</p>
+    <p><strong>Huella ED25519 de github.com:</strong></p>
+    <pre><code>SHA256:+DiY3wvvV6TuJJhbpZisF/zLDA0zPMSvHdkr4UvCOqU</code></pre>
+    <p>Si coincide, escribe <code>yes</code> y pulsa Enter. Si muestra otro tipo de huella, búscala en la <a href="https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints">lista oficial</a>. Si no está ahí, responde <code>no</code>.</p>
+    <p><strong>Deberías ver esto, con tu usuario:</strong></p>
+    <pre><code>Hi ana! You&#x27;ve successfully authenticated, but GitHub does not provide shell access.</code></pre>
+    <p>Ese mensaje es el éxito. Solo aclara que GitHub no te da una terminal en su servidor.</p>
+    <h2>7. Úsala con un repositorio</h2>
+    <p>En la página de un repositorio, pulsa <strong>Code</strong>, elige <strong>SSH</strong> y copia la dirección. Empieza por <code>git@github.com:</code>. Para descargarlo, cambia <code>USUARIO</code> y <code>REPOSITORIO</code>:</p>
+    <pre><code>git clone git@github.com:USUARIO/REPOSITORIO.git</code></pre>
+    <p>Si ya lo tenías descargado con una dirección <code>https://</code>, entra en su carpeta y cámbiala:</p>
+    <pre><code>git remote set-url origin git@github.com:USUARIO/REPOSITORIO.git</code></pre>
+    <p>Desde ahora, <code>git pull</code> y <code>git push</code> usarán tu llave.</p>
+    <h2>Si algo falla</h2>
+    <h3>Permission denied (publickey)</h3>
+    <p>GitHub no reconoció tu llave. Mira cuáles tienes cargadas:</p>
+    <pre><code>ssh-add -l</code></pre>
+    <p>Si no aparece ninguna, repite <code>ssh-add</code> del paso 4. Si aparece, comprueba que agregaste esa misma llave a tu cuenta en el paso 5.</p>
+    <h3>Could not open a connection to your authentication agent</h3>
+    <p>El programa que recuerda las llaves no está en marcha. Inícialo y repite <code>ssh-add</code> en la misma terminal:</p>
+    <pre><code>eval &quot;$(ssh-agent -s)&quot;</code></pre>
+    <h3>UNPROTECTED PRIVATE KEY FILE</h3>
+    <p>Otros usuarios de la computadora pueden leer tu llave privada y SSH se niega a usarla. Corrige los permisos:</p>
+    <pre><code>chmod 700 ~/.ssh
+chmod 600 ~/.ssh/id_ecdsa</code></pre>
+    <h3>Connection timed out, o se queda esperando</h3>
+    <p>Algunas redes de escuelas y oficinas bloquean el puerto de SSH. Prueba por el puerto 443:</p>
+    <pre><code>ssh -T -p 443 git@ssh.github.com</code></pre>
+    <p>Si funciona, agrega estas dos líneas al bloque <code>Host github.com</code> de <code>~/.ssh/config</code>:</p>
+    <pre><code>    Hostname ssh.github.com
+    Port 443</code></pre>
+    <h3>Key is already in use</h3>
+    <p>Esa llave ya está en una cuenta de GitHub, la tuya u otra. Bórrala de la cuenta que ya no la necesita, o crea una llave distinta.</p>
+    <h3>REMOTE HOST IDENTIFICATION HAS CHANGED</h3>
+    <p>La huella del servidor no es la que tu computadora recuerda. No continúes hasta comparar la nueva con la <a href="https://docs.github.com/es/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints">lista oficial de GitHub</a>.</p>
+    <h2>Cuida tu llave</h2>
+    <ul>
+<li>Nunca envíes <code>id_ecdsa</code> por correo o chat, ni lo subas a un repositorio.</li>
+<li>Crea una llave distinta en cada computadora. Así puedes quitar una sin afectar a las demás.</li>
+<li>Si pierdes la computadora o alguien ve tu llave privada, bórrala en <a href="https://github.com/settings/keys">SSH and GPG keys</a> y crea otra.</li>
+<li>Si olvidas la frase de contraseña no se puede recuperar. Crea una llave nueva y reemplaza la anterior en GitHub.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 10 preguntas</strong> (se aprueba con 8 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/llaves-ssh-github/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/tour-github/">Conoce GitHub y muévete por sus repositorios</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/primer-repositorio-git/">Crea tu primer repositorio Git y súbelo a GitHub</a> →</p>
+    <p><em>Fuente: <a href="https://docs.github.com/en/authentication/connecting-to-github-with-ssh">documentación oficial de GitHub</a>, consultada en diciembre de 2026. Las páginas en español pueden mostrar todavía otro tipo de llave, <code>ed25519</code>.</em></p>
+  </article>
+</main>
+</body>
+</html>

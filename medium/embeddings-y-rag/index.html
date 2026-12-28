@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dale memoria a la IA con embeddings y RAG</title>
+  <meta name="description" content="Cómo una IA busca por significado y responde con tus documentos: embeddings, bases vectoriales, RAG y ajuste fino, con un mapa interactivo.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/embeddings-y-rag/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Dale memoria a la IA con embeddings y RAG">
+  <meta property="og:description" content="Cómo una IA busca por significado y responde con tus documentos: embeddings, bases vectoriales, RAG y ajuste fino, con un mapa interactivo.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/embeddings-y-rag/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Dale memoria a la IA con embeddings y RAG</h1>
+      <p class="subtitle">Cómo una IA busca por significado y responde con tus documentos: embeddings, bases vectoriales, RAG y ajuste fino, con un mapa interactivo.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/embeddings-y-rag/portada.png" alt="Un mapa de puntos agrupados por significado y una lupa">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 5: Inteligencia artificial (Observatorio de la IA).</figcaption>
+    </figure>
+    <p>Al terminar, sabrás cómo un asistente responde sobre los documentos de una empresa sin haberlos estudiado.</p>
+    <p>La idea: un modelo no conoce tus archivos y no siempre caben todos en su contexto. La solución es <strong>buscar primero</strong> los trozos que importan y dárselos junto con la pregunta.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li>La ventana de contexto tiene un límite. Está en <a href="https://cswni.github.io/training-programming/manuales/tokens-y-contexto/#paso-3">Tokens y contexto</a>.</li>
+<li>Una base de datos responde preguntas exactas, como «las tareas de Ana». Está en <a href="https://cswni.github.io/training-programming/manuales/bases-de-datos/#paso-3">Bases de datos</a>.</li>
+</ul>
+    <h2>1. Buscar palabras o buscar ideas</h2>
+    <p>Buscas en un manual «cómo devolver un producto». El manual lo llama «política de reembolsos». Una búsqueda por <strong>palabras</strong> no encuentra nada, porque ninguna coincide. Una búsqueda por <strong>significado</strong> sí lo encuentra.</p>
+    <p>Para eso hay que convertir el significado en algo que una computadora pueda comparar: números.</p>
+    <h2>2. Un mapa de significados</h2>
+    <p>Un <strong>embedding</strong> es una lista de números que representa el significado de un texto. Dos textos con sentido parecido tienen listas parecidas.</p>
+    <p>Piensa en un mapa. Cada palabra tiene su posición y las ideas cercanas viven juntas. Pulsa una palabra para ver sus vecinas:</p>
+    <blockquote><p>🧩 <strong>Simulador interactivo — Mapa de palabras:</strong> Medium no permite ejecutar simuladores interactivos directamente. <a href="https://cswni.github.io/training-programming/manuales/embeddings-y-rag/#paso-2">Pruébalo gratis en la versión web de este manual</a>.</p></blockquote>
+    <p>Este mapa es inventado y tiene dos direcciones, como una hoja. Los de verdad tienen cientos o miles, y los calcula un modelo hecho para eso.</p>
+    <p>Una <strong>base de datos vectorial</strong> guarda esas listas y encuentra rápido las más cercanas a otra.</p>
+    <h2>3. RAG: buscar y luego responder</h2>
+    <p><strong>RAG</strong> viene de <em>retrieval augmented generation</em>: generación con ayuda de una búsqueda. Tiene dos momentos. Primero se prepara la biblioteca; después se responde:</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/embeddings-y-rag/recorrido-1.png" alt="RAG: los documentos se trocean y se guardan; la pregunta busca trozos y el modelo responde con ellos">
+  <figcaption>RAG: los documentos se trocean y se guardan; la pregunta busca trozos y el modelo responde con ellos</figcaption>
+</figure>
+    <ol>
+<li><strong>Preparar, una sola vez</strong>: cada documento se corta en trozos de unos pocos párrafos.</li>
+<li>Se calcula el embedding de cada trozo y se guarda en la base vectorial.</li>
+<li><strong>Responder, cada vez</strong>: llega una pregunta, «¿puedo devolver unos zapatos usados?». También se convierte en embedding y con él se busca en la base.</li>
+<li>La base entrega los pocos trozos más cercanos en significado.</li>
+<li>Se arma un prompt con la pregunta y los trozos, y el modelo responde <strong>apoyándose en ellos</strong>.</li>
+<li>Un buen sistema muestra además de qué documento salió cada cosa, para que puedas comprobarlo.</li>
+</ol>
+    <p>El modelo no cambió ni aprendió nada. Solo recibió el contexto adecuado.</p>
+    <h2>4. Dónde puede fallar</h2>
+    <p>Si la respuesta es mala, el culpable no siempre es el modelo:</p>
+    <ul>
+<li><strong>No encontró el trozo correcto.</strong> El modelo responde con lo que tiene.</li>
+<li><strong>El trozo está cortado.</strong> Dice «se permiten 30 días», pero la excepción quedó en el siguiente.</li>
+<li><strong>El documento está viejo.</strong> Responderá bien sobre una norma que ya no existe.</li>
+<li><strong>El modelo agrega algo suyo.</strong> Por eso se pide que cite y que diga «no está en los documentos».</li>
+</ul>
+    <h3>Ejercicio rápido: ¿Qué falló?</h3>
+    <ul>
+<li><strong>Trajo la política de envíos cuando preguntaste por reembolsos</strong> → <em>La búsqueda</em>. Los trozos no hablaban de lo que se pidió.</li>
+<li><strong>El trozo era correcto, pero la respuesta añade un descuento que no aparece</strong> → <em>El modelo</em>. Inventó algo que no estaba en su contexto.</li>
+<li><strong>La respuesta repite un precio del año pasado que sigue en el archivo</strong> → <em>El documento</em>. Hizo bien su trabajo con información vieja.</li>
+<li><strong>Existe la respuesta en la página 40, pero no llegó al modelo</strong> → <em>La búsqueda</em>. El trozo existe y no se encontró.</li>
+</ul>
+    <blockquote><p>💡 <em>Puedes practicar este ejercicio de forma interactiva en la <a href="https://cswni.github.io/training-programming/manuales/embeddings-y-rag/#paso-4">web del curso</a>.</em></p></blockquote>
+    <h2>5. ¿Prompt, RAG o ajuste?</h2>
+    <p>Hay tres formas de adaptar un modelo. Van de la más sencilla a la más costosa:</p>
+    <ul>
+<li><strong><strong>Prompt</strong></strong> — Qué haces: escribir mejores instrucciones y pegar lo necesario · Cuándo conviene: casi siempre, para empezar</li>
+<li><strong><strong>RAG</strong></strong> — Qué haces: buscar en tus documentos en cada pregunta · Cuándo conviene: hay muchos documentos o cambian a menudo</li>
+<li><strong><strong>Ajuste fino</strong> (<em>fine-tuning</em>)</strong> — Qué haces: seguir entrenando el modelo con ejemplos tuyos · Cuándo conviene: quieres un estilo o un formato muy concreto y tienes muchos ejemplos</li>
+</ul>
+    <p>El ajuste enseña <strong>formas de responder</strong>. Para datos que cambian, como precios u horarios, conviene RAG: basta con actualizar el documento.</p>
+    <h2>6. Practica con tarjetas</h2>
+    <p>Haz de buscador con papel:</p>
+    <ol>
+<li>Escribe ocho frases cortas en ocho papelitos: dos de comida, dos de deporte, dos de programación y dos de animales.</li>
+<li>Repártelos en la mesa. Pon cerca los que se parecen y lejos los que no.</li>
+<li>Escribe una pregunta en otro papel, por ejemplo «¿qué como después de correr?».</li>
+<li>Ponla donde le toque y toma los <strong>tres</strong> papelitos más cercanos.</li>
+<li>Responde usando <strong>solo</strong> esos tres.</li>
+</ol>
+    <p>¿Quedó la pregunta entre dos grupos? Eso les pasa también a los sistemas reales, y por eso se toman varios trozos y no uno.</p>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 6 preguntas</strong> (se aprueba con 5 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/embeddings-y-rag/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/prompts/">Escribe buenos prompts y pide lo que de verdad quieres</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/agentes/">Conoce los agentes de IA y sus herramientas</a> →</p>
+    <p><em>Fuentes, en inglés: <a href="https://platform.claude.com/docs/en/about-claude/glossary">glosario de Anthropic</a> y su artículo sobre <a href="https://www.anthropic.com/news/contextual-retrieval">recuperación con contexto</a>, consultados en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

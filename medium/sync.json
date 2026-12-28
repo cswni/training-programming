@@ -1,0 +1,667 @@
+{
+  "terminal-basica": {
+    "level": 1,
+    "module": "Bases",
+    "listName": "Módulo 1: Bases",
+    "title": "Aprende a usar la terminal de Linux",
+    "importUrl": "https://cswni.github.io/training-programming/medium/terminal-basica/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/terminal-basica/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Linux",
+      "Git",
+      "Desarrollo De Software"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "917cad4cf1975c65",
+    "status": "published",
+    "mediumUrl": "https://cswni.medium.com/m%C3%B3dulo-1-bases-manual-01-53aa8ef0201b"
+  },
+  "tour-github": {
+    "level": 2,
+    "module": "Bases",
+    "listName": "Módulo 1: Bases",
+    "title": "Conoce GitHub y muévete por sus repositorios",
+    "importUrl": "https://cswni.github.io/training-programming/medium/tour-github/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/tour-github/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Linux",
+      "Git",
+      "Desarrollo De Software"
+    ],
+    "imagesCount": 14,
+    "sourceHash": "aab796b0fd66c512",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "llaves-ssh-github": {
+    "level": 3,
+    "module": "Bases",
+    "listName": "Módulo 1: Bases",
+    "title": "Crea y configura tus llaves SSH en GitHub",
+    "importUrl": "https://cswni.github.io/training-programming/medium/llaves-ssh-github/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/llaves-ssh-github/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Linux",
+      "Git",
+      "Desarrollo De Software"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "3ffdc0da8dffd0e5",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "primer-repositorio-git": {
+    "level": 4,
+    "module": "Bases",
+    "listName": "Módulo 1: Bases",
+    "title": "Crea tu primer repositorio Git y súbelo a GitHub",
+    "importUrl": "https://cswni.github.io/training-programming/medium/primer-repositorio-git/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/primer-repositorio-git/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Linux",
+      "Git",
+      "Desarrollo De Software"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "a788edd4f038a98e",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "editor-vscode": {
+    "level": 5,
+    "module": "Bases",
+    "listName": "Módulo 1: Bases",
+    "title": "Instala y usa el editor VS Code",
+    "importUrl": "https://cswni.github.io/training-programming/medium/editor-vscode/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/editor-vscode/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Linux",
+      "Git",
+      "Desarrollo De Software"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "fb541fd1a83cace8",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "leer-errores": {
+    "level": 6,
+    "module": "Bases",
+    "listName": "Módulo 1: Bases",
+    "title": "Aprende a leer mensajes de error",
+    "importUrl": "https://cswni.github.io/training-programming/medium/leer-errores/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/leer-errores/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Linux",
+      "Git",
+      "Desarrollo De Software"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "f2fc0d38e7d5d660",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "gitignore-y-secretos": {
+    "level": 7,
+    "module": "Bases",
+    "listName": "Módulo 1: Bases",
+    "title": "Protege tus secretos con .gitignore",
+    "importUrl": "https://cswni.github.io/training-programming/medium/gitignore-y-secretos/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/gitignore-y-secretos/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Linux",
+      "Git",
+      "Desarrollo De Software"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "aa31500afe091558",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "arbol-de-carpetas": {
+    "level": 8,
+    "module": "Fundamentos de computación",
+    "listName": "Módulo 2: Fundamentos de computación",
+    "title": "Entiende el árbol de carpetas y los archivos ocultos",
+    "importUrl": "https://cswni.github.io/training-programming/medium/arbol-de-carpetas/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/arbol-de-carpetas/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Ciencias De La Computación",
+      "Algoritmos",
+      "Tecnología"
+    ],
+    "imagesCount": 2,
+    "sourceHash": "e5ae28ab59924344",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "tipos-de-aplicaciones": {
+    "level": 9,
+    "module": "Fundamentos de computación",
+    "listName": "Módulo 2: Fundamentos de computación",
+    "title": "Conoce los tipos de aplicaciones",
+    "importUrl": "https://cswni.github.io/training-programming/medium/tipos-de-aplicaciones/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/tipos-de-aplicaciones/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Ciencias De La Computación",
+      "Algoritmos",
+      "Tecnología"
+    ],
+    "imagesCount": 3,
+    "sourceHash": "b52933b665fa082b",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "sistemas-numericos": {
+    "level": 10,
+    "module": "Fundamentos de computación",
+    "listName": "Módulo 2: Fundamentos de computación",
+    "title": "Cuenta como una computadora: binario, octal y hexadecimal",
+    "importUrl": "https://cswni.github.io/training-programming/medium/sistemas-numericos/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/sistemas-numericos/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Ciencias De La Computación",
+      "Algoritmos",
+      "Tecnología"
+    ],
+    "imagesCount": 2,
+    "sourceHash": "8b0e2e4576b49449",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "logica-booleana": {
+    "level": 11,
+    "module": "Fundamentos de computación",
+    "listName": "Módulo 2: Fundamentos de computación",
+    "title": "Aprende lógica booleana con compuertas y circuitos",
+    "importUrl": "https://cswni.github.io/training-programming/medium/logica-booleana/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/logica-booleana/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Ciencias De La Computación",
+      "Algoritmos",
+      "Tecnología"
+    ],
+    "imagesCount": 2,
+    "sourceHash": "60b8743dadb7a586",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "procesadores": {
+    "level": 12,
+    "module": "Fundamentos de computación",
+    "listName": "Módulo 2: Fundamentos de computación",
+    "title": "Descubre cómo funciona un procesador: ARM, x86, RISC y CISC",
+    "importUrl": "https://cswni.github.io/training-programming/medium/procesadores/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/procesadores/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Ciencias De La Computación",
+      "Algoritmos",
+      "Tecnología"
+    ],
+    "imagesCount": 3,
+    "sourceHash": "63f7464e0e670731",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "algoritmos-y-pseudocodigo": {
+    "level": 13,
+    "module": "Fundamentos de computación",
+    "listName": "Módulo 2: Fundamentos de computación",
+    "title": "Piensa antes de programar: algoritmos y pseudocódigo",
+    "importUrl": "https://cswni.github.io/training-programming/medium/algoritmos-y-pseudocodigo/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/algoritmos-y-pseudocodigo/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Ciencias De La Computación",
+      "Algoritmos",
+      "Tecnología"
+    ],
+    "imagesCount": 3,
+    "sourceHash": "076038f6c33979a4",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "primer-programa-python": {
+    "level": 14,
+    "module": "Programar con Python",
+    "listName": "Módulo 3: Programar con Python",
+    "title": "Escribe tu primer programa en Python",
+    "importUrl": "https://cswni.github.io/training-programming/medium/primer-programa-python/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/primer-programa-python/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Python",
+      "Código",
+      "Principiantes"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "469627dffb3d1038",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "tipos-de-datos": {
+    "level": 15,
+    "module": "Programar con Python",
+    "listName": "Módulo 3: Programar con Python",
+    "title": "Conoce los tipos de datos y no los confundas",
+    "importUrl": "https://cswni.github.io/training-programming/medium/tipos-de-datos/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/tipos-de-datos/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Python",
+      "Código",
+      "Principiantes"
+    ],
+    "imagesCount": 3,
+    "sourceHash": "27ee42c927085d5e",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "estilos-de-nombres": {
+    "level": 16,
+    "module": "Programar con Python",
+    "listName": "Módulo 3: Programar con Python",
+    "title": "Distingue los estilos de nombres: camel, Pascal, snake y kebab",
+    "importUrl": "https://cswni.github.io/training-programming/medium/estilos-de-nombres/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/estilos-de-nombres/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Python",
+      "Código",
+      "Principiantes"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "713fbda5e966e1cc",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "decisiones-y-bucles": {
+    "level": 17,
+    "module": "Programar con Python",
+    "listName": "Módulo 3: Programar con Python",
+    "title": "Haz que tu programa decida y repita",
+    "importUrl": "https://cswni.github.io/training-programming/medium/decisiones-y-bucles/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/decisiones-y-bucles/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Python",
+      "Código",
+      "Principiantes"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "6cfcc1936a0422ad",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "listas-y-funciones": {
+    "level": 18,
+    "module": "Programar con Python",
+    "listName": "Módulo 3: Programar con Python",
+    "title": "Organiza tu código con listas y funciones",
+    "importUrl": "https://cswni.github.io/training-programming/medium/listas-y-funciones/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/listas-y-funciones/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Python",
+      "Código",
+      "Principiantes"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "ba950856dd3e5d86",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "buenos-nombres": {
+    "level": 19,
+    "module": "Programar con Python",
+    "listName": "Módulo 3: Programar con Python",
+    "title": "Pon buenos nombres a tus variables y archivos",
+    "importUrl": "https://cswni.github.io/training-programming/medium/buenos-nombres/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/buenos-nombres/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Python",
+      "Código",
+      "Principiantes"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "f73c2d6bbbbb4cf9",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "guardar-en-archivos": {
+    "level": 20,
+    "module": "Programar con Python",
+    "listName": "Módulo 3: Programar con Python",
+    "title": "Guarda los datos de tu programa en un archivo",
+    "importUrl": "https://cswni.github.io/training-programming/medium/guardar-en-archivos/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/guardar-en-archivos/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Python",
+      "Código",
+      "Principiantes"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "d15f99329b6ab1ee",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "bases-de-datos": {
+    "level": 21,
+    "module": "Programar con Python",
+    "listName": "Módulo 3: Programar con Python",
+    "title": "Entiende las bases de datos y haz tus primeras consultas",
+    "importUrl": "https://cswni.github.io/training-programming/medium/bases-de-datos/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/bases-de-datos/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Python",
+      "Código",
+      "Principiantes"
+    ],
+    "imagesCount": 2,
+    "sourceHash": "c1914ef80046ded9",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "ramas-y-pull-requests": {
+    "level": 22,
+    "module": "Trabajar en equipo",
+    "listName": "Módulo 4: Trabajar en equipo",
+    "title": "Propón cambios con ramas y pull requests",
+    "importUrl": "https://cswni.github.io/training-programming/medium/ramas-y-pull-requests/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/ramas-y-pull-requests/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Git",
+      "GitHub",
+      "Trabajo En Equipo"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "b6af8816d610dd6d",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "resolver-conflictos": {
+    "level": 23,
+    "module": "Trabajar en equipo",
+    "listName": "Módulo 4: Trabajar en equipo",
+    "title": "Resuelve conflictos en Git con calma",
+    "importUrl": "https://cswni.github.io/training-programming/medium/resolver-conflictos/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/resolver-conflictos/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Git",
+      "GitHub",
+      "Trabajo En Equipo"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "62ee7ef8af768c42",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "deshacer-cambios": {
+    "level": 24,
+    "module": "Trabajar en equipo",
+    "listName": "Módulo 4: Trabajar en equipo",
+    "title": "Deshaz cambios en Git sin perder tu trabajo",
+    "importUrl": "https://cswni.github.io/training-programming/medium/deshacer-cambios/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/deshacer-cambios/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Git",
+      "GitHub",
+      "Trabajo En Equipo"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "0ed6bfd7e5f7902e",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "issues-y-readme": {
+    "level": 25,
+    "module": "Trabajar en equipo",
+    "listName": "Módulo 4: Trabajar en equipo",
+    "title": "Organiza tu proyecto con issues y un buen README",
+    "importUrl": "https://cswni.github.io/training-programming/medium/issues-y-readme/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/issues-y-readme/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Git",
+      "GitHub",
+      "Trabajo En Equipo"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "8cdd7d653dd8645d",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "que-es-un-llm": {
+    "level": 26,
+    "module": "Inteligencia artificial",
+    "listName": "Módulo 5: Inteligencia artificial",
+    "title": "Entiende qué es la IA y cómo escribe un LLM",
+    "importUrl": "https://cswni.github.io/training-programming/medium/que-es-un-llm/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/que-es-un-llm/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Inteligencia Artificial",
+      "LLM",
+      "Tecnología"
+    ],
+    "imagesCount": 3,
+    "sourceHash": "862f5f2e25efaa6b",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "tokens-y-contexto": {
+    "level": 27,
+    "module": "Inteligencia artificial",
+    "listName": "Módulo 5: Inteligencia artificial",
+    "title": "Comprende los tokens y la ventana de contexto",
+    "importUrl": "https://cswni.github.io/training-programming/medium/tokens-y-contexto/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/tokens-y-contexto/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Inteligencia Artificial",
+      "LLM",
+      "Tecnología"
+    ],
+    "imagesCount": 2,
+    "sourceHash": "5274d6a2d4940634",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "prompts": {
+    "level": 28,
+    "module": "Inteligencia artificial",
+    "listName": "Módulo 5: Inteligencia artificial",
+    "title": "Escribe buenos prompts y pide lo que de verdad quieres",
+    "importUrl": "https://cswni.github.io/training-programming/medium/prompts/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/prompts/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Inteligencia Artificial",
+      "LLM",
+      "Tecnología"
+    ],
+    "imagesCount": 2,
+    "sourceHash": "6d88ef6d9dc6fc7e",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "embeddings-y-rag": {
+    "level": 29,
+    "module": "Inteligencia artificial",
+    "listName": "Módulo 5: Inteligencia artificial",
+    "title": "Dale memoria a la IA con embeddings y RAG",
+    "importUrl": "https://cswni.github.io/training-programming/medium/embeddings-y-rag/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/embeddings-y-rag/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Inteligencia Artificial",
+      "LLM",
+      "Tecnología"
+    ],
+    "imagesCount": 2,
+    "sourceHash": "b85b6f96c1ac8a23",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "agentes": {
+    "level": 30,
+    "module": "Inteligencia artificial",
+    "listName": "Módulo 5: Inteligencia artificial",
+    "title": "Conoce los agentes de IA y sus herramientas",
+    "importUrl": "https://cswni.github.io/training-programming/medium/agentes/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/agentes/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Inteligencia Artificial",
+      "LLM",
+      "Tecnología"
+    ],
+    "imagesCount": 3,
+    "sourceHash": "8a870bced47a0a20",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "mcp": {
+    "level": 31,
+    "module": "Inteligencia artificial",
+    "listName": "Módulo 5: Inteligencia artificial",
+    "title": "Conecta la IA con todo gracias a MCP",
+    "importUrl": "https://cswni.github.io/training-programming/medium/mcp/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/mcp/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Inteligencia Artificial",
+      "LLM",
+      "Tecnología"
+    ],
+    "imagesCount": 3,
+    "sourceHash": "78a81de3717b7664",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "pagina-html-css": {
+    "level": 32,
+    "module": "Tu propia web",
+    "listName": "Módulo 6: Tu propia web",
+    "title": "Crea tu primera página web con HTML y CSS",
+    "importUrl": "https://cswni.github.io/training-programming/medium/pagina-html-css/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/pagina-html-css/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Desarrollo Web",
+      "HTML",
+      "JavaScript"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "28fa106fd291481e",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "publicar-en-pages": {
+    "level": 33,
+    "module": "Tu propia web",
+    "listName": "Módulo 6: Tu propia web",
+    "title": "Publica tu página en internet con GitHub Pages",
+    "importUrl": "https://cswni.github.io/training-programming/medium/publicar-en-pages/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/publicar-en-pages/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Desarrollo Web",
+      "HTML",
+      "JavaScript"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "004db537b71d7723",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "javascript-basico": {
+    "level": 34,
+    "module": "Tu propia web",
+    "listName": "Módulo 6: Tu propia web",
+    "title": "Haz tu página interactiva con JavaScript",
+    "importUrl": "https://cswni.github.io/training-programming/medium/javascript-basico/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/javascript-basico/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Desarrollo Web",
+      "HTML",
+      "JavaScript"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "383f02389c715728",
+    "status": "ready",
+    "mediumUrl": ""
+  },
+  "proyecto-final": {
+    "level": 35,
+    "module": "Tu propia web",
+    "listName": "Módulo 6: Tu propia web",
+    "title": "Construye y publica tu propio proyecto",
+    "importUrl": "https://cswni.github.io/training-programming/medium/proyecto-final/",
+    "canonicalUrl": "https://cswni.github.io/training-programming/manuales/proyecto-final/",
+    "tags": [
+      "Programación",
+      "Aprende A Programar",
+      "Desarrollo Web",
+      "HTML",
+      "JavaScript"
+    ],
+    "imagesCount": 1,
+    "sourceHash": "2d50e5abe56029ab",
+    "status": "ready",
+    "mediumUrl": ""
+  }
+}

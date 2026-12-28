@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Escribe tu primer programa en Python</title>
+  <meta name="description" content="Cómo escribir y ejecutar un primer programa en Python con variables, texto, números y datos del usuario, paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/primer-programa-python/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Escribe tu primer programa en Python">
+  <meta property="og:description" content="Cómo escribir y ejecutar un primer programa en Python con variables, texto, números y datos del usuario, paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/primer-programa-python/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Escribe tu primer programa en Python</h1>
+      <p class="subtitle">Cómo escribir y ejecutar un primer programa en Python con variables, texto, números y datos del usuario, paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/primer-programa-python/portada.png" alt="Un programa pregunta un nombre y responde con un saludo">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 3: Programar con Python (Selva Pitón).</figcaption>
+    </figure>
+    <p>Al terminar, tendrás un programa que pregunta datos, hace una cuenta y responde.</p>
+    <p>La idea: un programa es una <strong>receta</strong>. La computadora sigue las líneas de arriba abajo, una por una, y hace exactamente lo que dicen. Ni más ni menos.</p>
+    <p>Este proyecto seguirá creciendo en los tres manuales siguientes.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li>Un repositorio nuevo empieza con <code>git init</code> dentro de la carpeta. Está en <a href="https://cswni.github.io/training-programming/manuales/primer-repositorio-git/#paso-2">Tu primer repositorio Git</a>.</li>
+<li>El <code>.gitignore</code> se crea antes del primer commit. Está en <a href="https://cswni.github.io/training-programming/manuales/gitignore-y-secretos/#paso-2">.gitignore y secretos</a>.</li>
+<li>Ante un error de Python, lee primero la última línea. Está en <a href="https://cswni.github.io/training-programming/manuales/leer-errores/#paso-2">Leer errores</a>.</li>
+</ul>
+    <h2>1. Prepara el proyecto</h2>
+    <p>Linux Mint ya trae Python. Compruébalo:</p>
+    <pre><code>python3 --version</code></pre>
+    <p><strong>Cualquier versión 3 sirve:</strong></p>
+    <pre><code>Python 3.12.3</code></pre>
+    <p>Crea una carpeta para tus programas, conviértela en repositorio y ábrela en el editor:</p>
+    <pre><code>mkdir ~/programas
+cd ~/programas
+git init
+echo &quot;__pycache__/&quot; &gt; .gitignore
+code .</code></pre>
+    <h2>2. Escribe y ejecuta</h2>
+    <p>En el editor, crea un archivo llamado <code>saludo.py</code> con esta línea:</p>
+    <pre><code>print(&quot;Hola, mundo&quot;)</code></pre>
+    <p>Guárdalo con <strong>Ctrl + S</strong>. Abre la terminal del editor y ejecútalo:</p>
+    <pre><code>python3 saludo.py</code></pre>
+    <p><strong>Deberías ver:</strong></p>
+    <pre><code>Hola, mundo</code></pre>
+    <p><code>print</code> muestra en pantalla lo que está entre paréntesis. Las comillas indican que es un <strong>texto</strong>. No aparecen en el resultado porque solo marcan dónde empieza y dónde termina.</p>
+    <h2>3. Guarda datos con nombre</h2>
+    <p>Una <strong>variable</strong> es un nombre que recuerda un dato. Cambia el contenido de <code>saludo.py</code> por este:</p>
+    <pre><code>nombre = &quot;Ana&quot;
+print(&quot;Hola,&quot;, nombre)</code></pre>
+    <p>Lee la primera línea de derecha a izquierda: el texto <code>&quot;Ana&quot;</code> se guarda en <code>nombre</code>. Aquí el signo <code>=</code> no significa «es igual a», sino «guarda esto con este nombre».</p>
+    <p>En la segunda línea, <code>&quot;Hola,&quot;</code> lleva comillas y <code>nombre</code> no. Con comillas es un texto literal. Sin comillas, Python busca la variable y usa lo que contiene.</p>
+    <h2>4. Pregunta al usuario</h2>
+    <p><code>input</code> muestra una pregunta, espera la respuesta y la entrega como texto:</p>
+    <pre><code>nombre = input(&quot;¿Cómo te llamas? &quot;)
+print(&quot;Hola,&quot;, nombre)</code></pre>
+    <p>Ejecútalo, escribe tu nombre y pulsa Enter. El programa se detiene en la primera línea hasta que respondes.</p>
+    <p>El espacio que hay antes de las comillas finales separa la pregunta de lo que escribes.</p>
+    <h2>5. Haz una cuenta</h2>
+    <p>Lo que entrega <code>input</code> siempre es texto, aunque escribas un número. Para calcular hay que convertirlo con <code>int</code>. Este es el programa completo:</p>
+    <pre><code># saludo.py
+nombre = input(&quot;¿Cómo te llamas? &quot;)
+edad = int(input(&quot;¿Cuántos años tienes? &quot;))
+futura = edad + 10
+print(f&quot;Hola, {nombre}. Dentro de 10 años tendrás {futura}.&quot;)</code></pre>
+    <p><strong>Ejecútalo y compara:</strong></p>
+    <pre><code>¿Cómo te llamas? Ana
+¿Cuántos años tienes? 20
+Hola, Ana. Dentro de 10 años tendrás 30.</code></pre>
+    <p>Hay dos cosas nuevas:</p>
+    <ul>
+<li>La línea que empieza por <code>#</code> es un <strong>comentario</strong>. Python no la ejecuta; sirve para quien lee.</li>
+<li>La <code>f</code> antes de las comillas permite meter variables dentro del texto, entre llaves.</li>
+</ul>
+    <blockquote><p><strong>Provoca un error a propósito.</strong> Ejecútalo otra vez y responde <code>veinte</code> a la edad. Lee la última línea: <code>invalid literal for int()</code> significa que ese texto no se puede convertir en número.</p></blockquote>
+    <h2>6. Guárdalo en GitHub</h2>
+    <pre><code>git add .gitignore saludo.py
+git status
+git commit -m &quot;Agrega un programa que saluda y calcula la edad&quot;</code></pre>
+    <p>Crea en <a href="https://github.com/new">github.com/new</a> un repositorio <strong>público</strong> vacío, llamado <code>programas</code>. Después conéctalo y sube. Si en el comando aparece <code>USUARIO</code>, cámbialo por tu usuario de GitHub:</p>
+    <pre><code>git remote add origin git@github.com:TU_USUARIO/programas.git
+git push -u origin main</code></pre>
+    <p>Usarás este repositorio también en los manuales de trabajo en equipo.</p>
+    <h2>Si algo falla</h2>
+    <h3>can&#x27;t open file &#x27;saludo.py&#x27;</h3>
+    <p>La terminal no está en la carpeta del programa. Entra con <code>cd ~/programas</code> y comprueba con <code>ls</code>.</p>
+    <h3>SyntaxError: unterminated string literal</h3>
+    <p>Falta cerrar unas comillas. El mensaje señala la línea.</p>
+    <h3>NameError: name &#x27;...&#x27; is not defined</h3>
+    <p>Python no conoce ese nombre. O está mal escrito, o querías un texto y olvidaste las comillas.</p>
+    <h3>TypeError: can only concatenate str (not &quot;int&quot;) to str</h3>
+    <p>Intentas sumar un texto y un número. Convierte el texto con <code>int(...)</code>.</p>
+    <h3>El programa no muestra mis cambios</h3>
+    <p>Mira si hay un punto en la pestaña del editor. Si está, falta guardar.</p>
+    <h2>Buenas costumbres</h2>
+    <ul>
+<li>Elige nombres que expliquen el dato: <code>edad</code> dice más que <code>x</code>.</li>
+<li>Ejecuta el programa después de cada cambio pequeño.</li>
+<li>Escribe los nombres de las variables sin espacios. Para unir palabras se usa el guion bajo: <code>edad_futura</code>.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/primer-programa-python/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/algoritmos-y-pseudocodigo/">Piensa antes de programar: algoritmos y pseudocódigo</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/tipos-de-datos/">Conoce los tipos de datos y no los confundas</a> →</p>
+    <p><em>Fuente: <a href="https://docs.python.org/es/3/tutorial/introduction.html">tutorial oficial de Python, en español</a>, consultado en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

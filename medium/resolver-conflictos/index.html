@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Resuelve conflictos en Git con calma</title>
+  <meta name="description" content="Qué es un conflicto en Git, cómo leer sus marcas y cómo resolverlo, provocando uno a propósito, paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/resolver-conflictos/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Resuelve conflictos en Git con calma">
+  <meta property="og:description" content="Qué es un conflicto en Git, cómo leer sus marcas y cómo resolverlo, provocando uno a propósito, paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/resolver-conflictos/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Resuelve conflictos en Git con calma</h1>
+      <p class="subtitle">Qué es un conflicto en Git, cómo leer sus marcas y cómo resolverlo, provocando uno a propósito, paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/resolver-conflictos/portada.png" alt="Dos versiones de una misma hoja que chocan">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 4: Trabajar en equipo (Archipiélago de las Ramas).</figcaption>
+    </figure>
+    <p>Al terminar, habrás creado y resuelto un conflicto, así que el próximo no te asustará.</p>
+    <p>La idea: Git une solo casi todos los cambios. Cuando dos personas modifican <strong>la misma línea</strong> de formas distintas, no puede adivinar cuál vale. Se detiene y te lo pregunta. Eso es un <strong>conflicto</strong>: una pregunta, no un daño.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li><code>git switch -c nombre</code> crea una rama y <code>git switch nombre</code> cambia a ella. Está en <a href="https://cswni.github.io/training-programming/manuales/ramas-y-pull-requests/#paso-2">Ramas y pull requests</a>.</li>
+<li>Un mensaje largo se lee completo antes de tocar nada. Está en <a href="https://cswni.github.io/training-programming/manuales/leer-errores/#paso-1">Leer errores</a>.</li>
+</ul>
+    <h2>1. Prepara el terreno</h2>
+    <p>Trabajarás en una carpeta aparte, para practicar sin tocar tus proyectos:</p>
+    <pre><code>mkdir ~/practica-conflictos
+cd ~/practica-conflictos
+git init
+echo &quot;Reunión: lunes a las 10&quot; &gt; agenda.txt
+git add agenda.txt
+git commit -m &quot;Agrega la agenda&quot;</code></pre>
+    <h2>2. Provoca el conflicto</h2>
+    <p>En una rama, cambia la hora:</p>
+    <pre><code>git switch -c cambia-hora
+echo &quot;Reunión: lunes a las 12&quot; &gt; agenda.txt
+git commit -am &quot;Cambia la hora a las 12&quot;</code></pre>
+    <p>Vuelve a <code>main</code> y cambia <strong>la misma línea</strong> de otra forma:</p>
+    <pre><code>git switch main
+echo &quot;Reunión: martes a las 10&quot; &gt; agenda.txt
+git commit -am &quot;Cambia el día al martes&quot;</code></pre>
+    <p>La opción <code>-am</code> prepara los archivos que Git ya conoce y hace el commit en un solo paso.</p>
+    <p>Ahora intenta unirlas:</p>
+    <pre><code>git merge cambia-hora</code></pre>
+    <p><strong>Deberías ver:</strong></p>
+    <pre><code>Auto-merging agenda.txt
+CONFLICT (content): Merge conflict in agenda.txt
+Automatic merge failed; fix conflicts and then commit the result.</code></pre>
+    <p>Léelo: dice en qué archivo está y qué hacer: arreglar y hacer un commit.</p>
+    <h2>3. Lee las marcas</h2>
+    <pre><code>git status
+cat agenda.txt</code></pre>
+    <p><strong>Git escribió las dos versiones en el archivo:</strong></p>
+    <pre><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+Reunión: martes a las 10
+=======
+Reunión: lunes a las 12
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; cambia-hora</code></pre>
+    <ul>
+<li>Entre <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD</code> y <code>=======</code> está la versión de la rama <strong>donde estás</strong>, <code>main</code>.</li>
+<li>Entre <code>=======</code> y <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; cambia-hora</code> está la versión que <strong>quieres traer</strong>.</li>
+</ul>
+    <p>Lo que no tiene marcas ya está unido y no hay que tocarlo.</p>
+    <h2>4. Decide y corrige</h2>
+    <p>Antes de editar, pregúntate <strong>qué quería cada cambio</strong>. Uno movió el día al martes y el otro movió la hora a las 12. Los dos tienen razón, así que la respuesta correcta combina ambos.</p>
+    <p>Abre el archivo con <code>code agenda.txt</code> y déjalo así, con una sola línea y <strong>sin marcas</strong>:</p>
+    <pre><code>Reunión: martes a las 12</code></pre>
+    <p>El editor también ofrece botones: <strong>Aceptar cambio actual</strong> conserva la tuya, <strong>Aceptar cambio entrante</strong> la otra y <strong>Aceptar ambos cambios</strong> deja las dos líneas. En inglés empiezan por <strong>Accept</strong>. Aquí ninguno da el resultado correcto: hay que pensar.</p>
+    <blockquote><p><strong>No elijas una versión solo para terminar rápido.</strong> Podrías borrar el trabajo de otra persona. Si no entiendes su cambio, pregúntale.</p></blockquote>
+    <h2>5. Termina la unión</h2>
+    <p>Comprueba que no quedan marcas, prepara el archivo y haz el commit:</p>
+    <pre><code>cat agenda.txt
+git add agenda.txt
+git commit -m &quot;Une el cambio de día y de hora&quot;
+git log --oneline --graph</code></pre>
+    <p>El dibujo de la izquierda muestra cómo los dos caminos se separan y vuelven a unirse.</p>
+    <h2>6. Practica la salida de emergencia</h2>
+    <p>Si a mitad de un conflicto te pierdes, puedes cancelar y volver a como estabas antes de <code>git merge</code>:</p>
+    <pre><code>git merge --abort</code></pre>
+    <p>Si la ejecutas ahora, dirá que no hay ninguna unión en curso, porque ya terminaste. Para practicarla, borra la carpeta y repite los pasos 1 a 3, pero esta vez cancela en lugar de resolver:</p>
+    <pre><code>cd ~
+rm -rf ~/practica-conflictos</code></pre>
+    <blockquote><p><strong><code>rm -rf</code> borra una carpeta con todo su contenido y sin preguntar.</strong> Lee la ruta completa antes de pulsar Enter.</p></blockquote>
+    <h2>Si algo falla</h2>
+    <h3>No hay conflicto y Git unió todo solo</h3>
+    <p>Los cambios estaban en líneas distintas. Repite el paso 2 y comprueba que ambas ramas modifican la misma línea.</p>
+    <h3>Committing is not possible because you have unmerged files</h3>
+    <p>Falta <code>git add</code> en los archivos que corregiste. <code>git status</code> los enumera.</p>
+    <h3>Hice el commit y las marcas siguen en el archivo</h3>
+    <p>Git no revisa el contenido. Abre el archivo, quita las marcas y haz otro commit.</p>
+    <h3>Mi pull request dice que tiene conflictos</h3>
+    <p>Trae <code>main</code> a tu rama y resuélvelos igual que aquí. En tu rama:</p>
+    <pre><code>git fetch
+git merge origin/main</code></pre>
+    <p>Corrige, haz <code>git add</code>, <code>git commit -m &quot;Une main con mi rama&quot;</code> y <code>git push</code>. El pull request se actualizará. Si Git abre <code>nano</code> para pedir un mensaje, guarda con <strong>Ctrl + O</strong> y Enter, y sal con <strong>Ctrl + X</strong>.</p>
+    <h2>Evita muchos conflictos</h2>
+    <ul>
+<li>Haz <code>git pull</code> antes de empezar a trabajar.</li>
+<li>Une tus ramas pronto. Cuanto más tiempo pasan separadas, más se alejan.</li>
+<li>Avisa si vas a cambiar mucho un archivo que otros usan.</li>
+<li>Después de resolver, ejecuta el programa: que no queden marcas no significa que funcione.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/resolver-conflictos/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/ramas-y-pull-requests/">Propón cambios con ramas y pull requests</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/deshacer-cambios/">Deshaz cambios en Git sin perder tu trabajo</a> →</p>
+    <p><em>Fuentes: <a href="https://git-scm.com/book/es/v2/Ramificaciones-en-Git-Procedimientos-B%c3%a1sicos-para-Ramificar-y-Fusionar">conflictos en el libro oficial de Git, en español</a> y la <a href="https://docs.github.com/es/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts">documentación de GitHub</a>, consultadas en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

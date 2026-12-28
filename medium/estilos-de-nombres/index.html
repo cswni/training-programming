@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Distingue los estilos de nombres: camel, Pascal, snake y kebab</title>
+  <meta name="description" content="Qué son camelCase, PascalCase, snake_case y kebab-case, y cuál usar en Python, JavaScript, CSS y archivos, con un convertidor interactivo.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/estilos-de-nombres/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Distingue los estilos de nombres: camel, Pascal, snake y kebab">
+  <meta property="og:description" content="Qué son camelCase, PascalCase, snake_case y kebab-case, y cuál usar en Python, JavaScript, CSS y archivos, con un convertidor interactivo.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/estilos-de-nombres/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Distingue los estilos de nombres: camel, Pascal, snake y kebab</h1>
+      <p class="subtitle">Qué son camelCase, PascalCase, snake_case y kebab-case, y cuál usar en Python, JavaScript, CSS y archivos, con un convertidor interactivo.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/estilos-de-nombres/portada.png" alt="Cuatro etiquetas con un nombre escrito en cada estilo">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 3: Programar con Python (Selva Pitón).</figcaption>
+    </figure>
+    <p>Al terminar, reconocerás cada estilo de un vistazo y sabrás cuál toca.</p>
+    <p>La idea: en casi ningún lenguaje un nombre puede llevar <strong>espacios</strong>. Para unir varias palabras hay cuatro costumbres, y cada una tiene su apodo.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li>Una variable guarda un dato con un nombre. Está en <a href="https://cswni.github.io/training-programming/manuales/primer-programa-python/#paso-3">Primer programa en Python</a>.</li>
+</ul>
+    <h2>1. Los cuatro estilos</h2>
+    <ul>
+<li><strong>camelCase</strong> — Ejemplo: <code>totalCompra</code> · Por qué se llama así: las mayúsculas del medio parecen las jorobas de un camello</li>
+<li><strong>PascalCase</strong> — Ejemplo: <code>TotalCompra</code> · Por qué se llama así: se popularizó con el lenguaje Pascal</li>
+<li><strong>snake_case</strong> — Ejemplo: <code>total_compra</code> · Por qué se llama así: va a ras de suelo, como una serpiente</li>
+<li><strong>kebab-case</strong> — Ejemplo: <code>total-compra</code> · Por qué se llama así: las palabras van ensartadas en un pincho</li>
+</ul>
+    <p>Hay una variante de la serpiente, toda en mayúsculas: <code>TOTAL_MAXIMO</code>. Se llama SCREAMING_SNAKE_CASE, «serpiente que grita», y se usa para valores que no cambian.</p>
+    <h2>2. Pruébalos</h2>
+    <p>Escribe una frase y mira cómo queda en cada estilo:</p>
+    <blockquote><p>🧩 <strong>Simulador interactivo — Convertidor de nombres:</strong> Medium no permite ejecutar simuladores interactivos directamente. <a href="https://cswni.github.io/training-programming/manuales/estilos-de-nombres/#paso-2">Pruébalo gratis en la versión web de este manual</a>.</p></blockquote>
+    <p>Fíjate en que desaparecen los acentos y la ñ. Algunos lenguajes los admiten, pero dan problemas al compartir archivos o al escribir con otro teclado.</p>
+    <h2>3. Cuál usa cada lenguaje</h2>
+    <ul>
+<li><strong>Python</strong> — Variables y funciones: <code>total_compra</code> · Clases o tipos: <code>CarritoCompra</code> · Constantes: <code>IVA_MAXIMO</code></li>
+<li><strong>JavaScript</strong> — Variables y funciones: <code>totalCompra</code> · Clases o tipos: <code>CarritoCompra</code> · Constantes: <code>IVA_MAXIMO</code></li>
+<li><strong>Java</strong> — Variables y funciones: <code>totalCompra</code> · Clases o tipos: <code>CarritoCompra</code> · Constantes: <code>IVA_MAXIMO</code></li>
+<li><strong>CSS</strong> — Variables y funciones: <code>boton-principal</code> · Clases o tipos: no aplica · Constantes: no aplica</li>
+</ul>
+    <p>Y en los nombres de archivos y direcciones:</p>
+    <ul>
+<li>Páginas web y sus direcciones: <code>mi-primera-pagina.html</code>. Los guiones se leen bien en un enlace.</li>
+<li>Archivos de Python: <code>lista_tareas.py</code>. Con guiones no podrías usarlo desde otro archivo con <code>import</code>.</li>
+</ul>
+    <blockquote><p>El kebab-case no sirve para variables en la mayoría de los lenguajes. <code>total-compra</code> se entiende como «total menos compra».</p></blockquote>
+    <h2>4. Juega a reconocerlos</h2>
+    <h3>Ejercicio rápido: ¿Qué estilo es?</h3>
+    <ul>
+<li><strong>precioFinal</strong> → <em>camelCase</em>. Empieza en minúscula y cada palabra nueva lleva mayúscula.</li>
+<li><strong>UsuarioNuevo</strong> → <em>PascalCase</em>. Todas las palabras empiezan en mayúscula, también la primera.</li>
+<li><strong>fecha_de_entrega</strong> → <em>snake_case</em>. Las palabras van unidas con guiones bajos.</li>
+<li><strong>menu-lateral</strong> → <em>kebab-case</em>. Las palabras van unidas con guiones normales.</li>
+<li><strong>numeroDeIntentos</strong> → <em>camelCase</em>. La primera palabra va en minúscula: esa es la diferencia con PascalCase.</li>
+<li><strong>leer_archivo</strong> → <em>snake_case</em>. Es el estilo de las funciones en Python.</li>
+<li><strong>BaseDeDatos</strong> → <em>PascalCase</em>. Es el estilo habitual de las clases.</li>
+</ul>
+    <blockquote><p>💡 <em>Puedes practicar este ejercicio de forma interactiva en la <a href="https://cswni.github.io/training-programming/manuales/estilos-de-nombres/#paso-4">web del curso</a>.</em></p></blockquote>
+    <h2>5. La regla más importante</h2>
+    <p><strong>Copia el estilo del proyecto donde estás.</strong> Un código que mezcla <code>totalCompra</code>, <code>total_venta</code> y <code>TotalPago</code> obliga a recordar cómo se escribió cada uno. La constancia vale más que tu preferencia.</p>
+    <p>Las mayúsculas cuentan. <code>total</code> y <code>Total</code> son dos variables distintas en Python y en JavaScript. En Linux, <code>Fotos</code> y <code>fotos</code> son dos carpetas distintas.</p>
+    <h2>6. Un cambio pequeño en tu código</h2>
+    <p>Abre un programa tuyo y busca nombres que no sigan el estilo de Python:</p>
+    <pre><code>cd ~/programas
+grep -nE &#x27;[a-z][A-Z]&#x27; *.py</code></pre>
+    <p><code>grep</code> busca una minúscula seguida de una mayúscula, la señal del camelCase. Si no muestra nada, ya vas bien. También puede señalar textos que no son nombres; no los cambies.</p>
+    <p>En VS Code, pon el cursor sobre un nombre y pulsa <strong>F2</strong> para cambiarlo en todos los sitios a la vez. Si F2 no responde, usa <strong>Ctrl + Shift + L</strong> para seleccionar todas las apariciones.</p>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 6 preguntas</strong> (se aprueba con 5 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/estilos-de-nombres/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/tipos-de-datos/">Conoce los tipos de datos y no los confundas</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/decisiones-y-bucles/">Haz que tu programa decida y repita</a> →</p>
+    <p><em>Fuentes, en inglés: <a href="https://peps.python.org/pep-0008/">PEP 8, la guía de estilo de Python</a> y las <a href="https://google.github.io/styleguide/">guías de estilo de Google</a>, consultadas en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

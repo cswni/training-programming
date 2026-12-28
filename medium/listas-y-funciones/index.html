@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Organiza tu código con listas y funciones</title>
+  <meta name="description" content="Cómo usar listas y funciones en Python para construir un programa de tareas pendientes, paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/listas-y-funciones/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Organiza tu código con listas y funciones">
+  <meta property="og:description" content="Cómo usar listas y funciones en Python para construir un programa de tareas pendientes, paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/listas-y-funciones/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Organiza tu código con listas y funciones</h1>
+      <p class="subtitle">Cómo usar listas y funciones en Python para construir un programa de tareas pendientes, paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/listas-y-funciones/portada.png" alt="Una lista de tareas con dos hechas y piezas que encajan">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 3: Programar con Python (Selva Pitón).</figcaption>
+    </figure>
+    <p>Al terminar, tendrás un programa con menú para anotar y completar tareas.</p>
+    <p>La idea: una <strong>lista</strong> guarda muchos datos con un solo nombre. Una <strong>función</strong> guarda muchas instrucciones con un solo nombre. Las dos sirven para lo mismo: ordenar.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li><code>while</code> repite mientras se cumple una condición y <code>for</code> recorre algo de principio a fin. Está en <a href="https://cswni.github.io/training-programming/manuales/decisiones-y-bucles/#paso-3">Decisiones y bucles</a>.</li>
+<li>El espacio al principio de la línea dice a qué bloque pertenece. Lo usarás mucho hoy.</li>
+</ul>
+    <pre><code>cd ~/programas
+code .</code></pre>
+    <h2>1. Guarda varios datos en una lista</h2>
+    <p>Crea <code>prueba.py</code> para experimentar:</p>
+    <pre><code># prueba.py
+tareas = [&quot;Leer&quot;, &quot;Practicar&quot;]
+tareas.append(&quot;Descansar&quot;)
+print(tareas)
+print(len(tareas))
+print(tareas[0])</code></pre>
+    <p><strong>Deberías ver:</strong></p>
+    <pre><code>[&#x27;Leer&#x27;, &#x27;Practicar&#x27;, &#x27;Descansar&#x27;]
+3
+Leer</code></pre>
+    <ul>
+<li>Los corchetes crean la lista y las comas separan sus elementos.</li>
+<li><code>append</code> agrega al final.</li>
+<li><code>len</code> dice cuántos hay.</li>
+<li><code>tareas[0]</code> es el <strong>primero</strong>. Python cuenta desde cero: el segundo es <code>tareas[1]</code>.</li>
+</ul>
+    <h2>2. Recorre la lista</h2>
+    <p>Agrega al final de <code>prueba.py</code>:</p>
+    <pre><code>for tarea in tareas:
+    print(&quot;-&quot;, tarea)</code></pre>
+    <p>En cada vuelta, <code>tarea</code> contiene un elemento distinto. No hace falta saber cuántos hay.</p>
+    <p>Para mostrarlos numerados se usa <code>enumerate</code>, que entrega la posición y el elemento:</p>
+    <pre><code>for numero, tarea in enumerate(tareas, start=1):
+    print(f&quot;{numero}. {tarea}&quot;)</code></pre>
+    <p><code>start=1</code> hace que cuente desde uno, como lo haría una persona.</p>
+    <h2>3. Crea una función</h2>
+    <pre><code>def saludar(nombre):
+    print(f&quot;Hola, {nombre}&quot;)
+
+saludar(&quot;Ana&quot;)
+saludar(&quot;Luis&quot;)</code></pre>
+    <ul>
+<li><code>def</code> <strong>define</strong> la función, pero no la ejecuta. Es escribir la receta, no cocinar.</li>
+<li><code>nombre</code> es un <strong>parámetro</strong>: un hueco que se llena cada vez que la usas.</li>
+<li><code>saludar(&quot;Ana&quot;)</code> la <strong>llama</strong>. Ahí es cuando se ejecuta.</li>
+</ul>
+    <p>Una función también puede devolver un resultado con <code>return</code>:</p>
+    <pre><code>def sumar(a, b):
+    return a + b
+
+total = sumar(3, 4)
+print(total)</code></pre>
+    <p><code>print</code> muestra algo en pantalla. <code>return</code> entrega el valor al programa para que siga trabajando con él.</p>
+    <h2>4. Escribe el programa de tareas</h2>
+    <p>Crea <code>tareas.py</code>. Primero lee solo los nombres de las funciones: ya cuentan qué hace el programa.</p>
+    <pre><code># tareas.py
+def mostrar(tareas):
+    if len(tareas) == 0:
+        print(&quot;No hay tareas.&quot;)
+    for numero, tarea in enumerate(tareas, start=1):
+        print(f&quot;{numero}. {tarea}&quot;)
+
+
+def agregar(tareas):
+    tarea = input(&quot;Nueva tarea: &quot;)
+    tareas.append(tarea)
+
+
+def completar(tareas):
+    mostrar(tareas)
+    numero = int(input(&quot;¿Qué número terminaste? &quot;))
+    if 1 &lt;= numero &lt;= len(tareas):
+        hecha = tareas.pop(numero - 1)
+        print(f&quot;Completada: {hecha}&quot;)
+    else:
+        print(&quot;Ese número no está en la lista.&quot;)
+
+
+tareas = []
+opcion = &quot;&quot;
+while opcion != &quot;4&quot;:
+    print(&quot;\n1. Ver  2. Agregar  3. Completar  4. Salir&quot;)
+    opcion = input(&quot;Elige: &quot;)
+    if opcion == &quot;1&quot;:
+        mostrar(tareas)
+    elif opcion == &quot;2&quot;:
+        agregar(tareas)
+    elif opcion == &quot;3&quot;:
+        completar(tareas)
+print(&quot;Hasta luego.&quot;)</code></pre>
+    <p>Ejecútalo, agrega dos tareas, completa una y sal.</p>
+    <h2>5. Entiende lo que escribiste</h2>
+    <p>Vuelve al programa y busca estas ideas:</p>
+    <ul>
+<li><code>pop(numero - 1)</code> quita un elemento y lo entrega. Se resta uno porque la persona cuenta desde 1 y Python desde 0.</li>
+<li><code>1 &lt;= numero &lt;= len(tareas)</code> comprueba que el número exista <strong>antes</strong> de usarlo.</li>
+<li><code>opcion</code> se compara con <code>&quot;4&quot;</code>, entre comillas, porque <code>input</code> entrega texto.</li>
+<li><code>completar</code> llama a <code>mostrar</code>. Una función puede usar otra, y así no repites código.</li>
+<li><code>\n</code> dentro de un texto significa «línea nueva».</li>
+</ul>
+    <blockquote><p><strong>Cierra el programa y vuelve a abrirlo.</strong> Las tareas desaparecieron. La lista vive en la memoria mientras el programa funciona. Lo resolverás en el próximo manual.</p></blockquote>
+    <h2>6. Guarda tu trabajo</h2>
+    <p><code>prueba.py</code> era solo para experimentar. Bórralo y guarda lo demás:</p>
+    <pre><code>rm prueba.py
+git status
+git add tareas.py
+git commit -m &quot;Agrega un programa de tareas pendientes&quot;
+git push</code></pre>
+    <h2>Si algo falla</h2>
+    <h3>IndexError: list index out of range</h3>
+    <p>Pediste una posición que no existe. En una lista de tres elementos, la última es la 2.</p>
+    <h3>TypeError: ... missing 1 required positional argument</h3>
+    <p>Llamaste a una función sin darle un dato que necesita. Mira qué hay entre los paréntesis de su <code>def</code>.</p>
+    <h3>La función no hace nada</h3>
+    <p>La definiste, pero no la llamaste. Falta escribir su nombre con paréntesis.</p>
+    <h3>Aparece None</h3>
+    <p>Usaste el resultado de una función que no tiene <code>return</code>. Si solo muestra algo con <code>print</code>, no devuelve ningún valor.</p>
+    <h2>Buenas costumbres</h2>
+    <ul>
+<li>Da a cada función un nombre que sea una acción: <code>mostrar</code>, <code>agregar</code>, <code>completar</code>.</li>
+<li>Una función debería hacer una sola cosa.</li>
+<li>Si copias y pegas las mismas líneas, probablemente ahí falta una función.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/listas-y-funciones/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/decisiones-y-bucles/">Haz que tu programa decida y repita</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/buenos-nombres/">Pon buenos nombres a tus variables y archivos</a> →</p>
+    <p><em>Fuentes: tutorial oficial de Python en español sobre <a href="https://docs.python.org/es/3/tutorial/datastructures.html">listas</a> y <a href="https://docs.python.org/es/3/tutorial/controlflow.html#defining-functions">funciones</a>, consultado en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

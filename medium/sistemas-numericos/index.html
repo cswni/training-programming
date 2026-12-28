@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cuenta como una computadora: binario, octal y hexadecimal</title>
+  <meta name="description" content="Qué son los números binarios, octales, decimales y hexadecimales, cómo se convierten y dónde los verás, con un convertidor interactivo.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/sistemas-numericos/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Cuenta como una computadora: binario, octal y hexadecimal">
+  <meta property="og:description" content="Qué son los números binarios, octales, decimales y hexadecimales, cómo se convierten y dónde los verás, con un convertidor interactivo.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/sistemas-numericos/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Cuenta como una computadora: binario, octal y hexadecimal</h1>
+      <p class="subtitle">Qué son los números binarios, octales, decimales y hexadecimales, cómo se convierten y dónde los verás, con un convertidor interactivo.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/sistemas-numericos/portada.png" alt="Interruptores de bits que forman el número 77">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 2: Fundamentos de computación (Cuevas del Binario).</figcaption>
+    </figure>
+    <p>Al terminar, sabrás qué significan <code>1010</code>, <code>755</code> y <code>#FFC629</code>, y podrás pasar de unos a otros.</p>
+    <p>La idea: un número es una cantidad. La <strong>base</strong> es solo la forma de escribirla. Doce huevos son doce, se escriban como <code>12</code>, <code>1100</code> o <code>C</code>.</p>
+    <h2>1. Por qué contamos de diez en diez</h2>
+    <p>Usamos diez cifras, del 0 al 9, probablemente porque tenemos diez dedos. Cuando se acaban, sumamos uno a la izquierda y volvemos a empezar: después del 9 viene el 10.</p>
+    <p>Cada posición vale diez veces más que la de su derecha:</p>
+    <ul>
+<li><strong>Vale</strong> — 3: 100 · 0: 10 · 7: 1</li>
+<li><strong>Aporta</strong> — 3: 300 · 0: 0 · 7: 7</li>
+</ul>
+    <p>Con otra base, la regla es la misma. Solo cambia cuántas cifras hay antes de saltar de posición:</p>
+    <ul>
+<li><strong>Binario (BIN)</strong> — Base: 2 · Cifras: 0 y 1</li>
+<li><strong>Octal (OCT)</strong> — Base: 8 · Cifras: del 0 al 7</li>
+<li><strong>Decimal (DEC)</strong> — Base: 10 · Cifras: del 0 al 9</li>
+<li><strong>Hexadecimal (HEX)</strong> — Base: 16 · Cifras: del 0 al 9, y luego A, B, C, D, E y F</li>
+</ul>
+    <h2>2. Binario: encendido o apagado</h2>
+    <p>Por dentro, una computadora solo distingue dos estados: hay señal o no la hay. Por eso usa dos cifras. Cada una se llama <strong>bit</strong>, y ocho bits juntos forman un <strong>byte</strong>.</p>
+    <p>En binario, cada posición vale <strong>el doble</strong> que la de su derecha: 1, 2, 4, 8, 16, 32, 64 y 128. Para leer un número, suma los valores que están encendidos.</p>
+    <p>Pulsa los bits y mira cómo cambia el número. También puedes escribir en cualquier casilla:</p>
+    <blockquote><p>🧩 <strong>Simulador interactivo — Ocho interruptores:</strong> Medium no permite ejecutar simuladores interactivos directamente. <a href="https://cswni.github.io/training-programming/manuales/sistemas-numericos/#paso-2">Pruébalo gratis en la versión web de este manual</a>.</p></blockquote>
+    <p>Prueba esto:</p>
+    <ul>
+<li>Enciende solo el bit de la derecha. Después solo el siguiente. ¿Qué patrón ves?</li>
+<li>Forma tu edad.</li>
+<li>Enciende los ocho. Ese es el número más grande que cabe en un byte: 255.</li>
+</ul>
+    <h2>3. Hexadecimal: binario abreviado</h2>
+    <p><code>11111111</code> es largo y fácil de copiar mal. El hexadecimal lo resume: <strong>cada cifra representa cuatro bits</strong>.</p>
+    <figure>
+  <img src="https://cswni.github.io/training-programming/medium/assets/sistemas-numericos/diagrama-1.png" alt="El byte 01001101 se parte en dos grupos de cuatro bits: 0100 es 4 y 1101 es D">
+  <figcaption>El byte 01001101 se parte en dos grupos de cuatro bits: 0100 es 4 y 1101 es D</figcaption>
+</figure>
+    <p>Como solo hay diez cifras, para el diez, once, doce, trece, catorce y quince se usan letras: A, B, C, D, E y F.</p>
+    <p>Para distinguirlo, suele llevar una marca delante: <code>0x4D</code> en muchos lenguajes, o <code>#</code> en los colores.</p>
+    <h2>4. Los colores son números</h2>
+    <p>Un color de una página web son tres bytes: cuánto rojo, cuánto verde y cuánto azul. Cada uno va de 0 a 255, es decir, de <code>00</code> a <code>FF</code>.</p>
+    <blockquote><p>🧩 <strong>Simulador interactivo — Mezcla un color:</strong> Medium no permite ejecutar simuladores interactivos directamente. <a href="https://cswni.github.io/training-programming/manuales/sistemas-numericos/#paso-4">Pruébalo gratis en la versión web de este manual</a>.</p></blockquote>
+    <p>Busca el blanco, el negro y un gris. ¿Qué tienen en común los tres números del gris?</p>
+    <h2>5. Octal: los permisos de Linux</h2>
+    <p>En octal, cada cifra representa <strong>tres bits</strong>. Hoy se ve sobre todo en los permisos de archivos, donde hay justo tres: leer (4), escribir (2) y ejecutar (1).</p>
+    <ul>
+<li><strong>7</strong> — Bits: <code>111</code> · Permiso: leer, escribir y ejecutar</li>
+<li><strong>6</strong> — Bits: <code>110</code> · Permiso: leer y escribir</li>
+<li><strong>5</strong> — Bits: <code>101</code> · Permiso: leer y ejecutar</li>
+<li><strong>4</strong> — Bits: <code>100</code> · Permiso: solo leer</li>
+<li><strong>0</strong> — Bits: <code>000</code> · Permiso: nada</li>
+</ul>
+    <p>El permiso <code>755</code> se lee cifra por cifra: el dueño puede todo; el grupo y los demás pueden leer y ejecutar.</p>
+    <h2>6. Practica con papel y terminal</h2>
+    <p>Convierte con papel antes de comprobar. Para pasar 45 a binario, resta el valor más grande que quepa y repite:</p>
+    <ol>
+<li>Cabe 32. Quedan 13.</li>
+<li>Cabe 8. Quedan 5.</li>
+<li>Cabe 4. Queda 1.</li>
+<li>Cabe 1. Queda 0.</li>
+</ol>
+    <p>Encendiste 32, 8, 4 y 1: <code>101101</code>.</p>
+    <p>Ahora hazlo tú con 20, 63 y 100. Comprueba con la terminal:</p>
+    <pre><code>echo $((2#101101))
+printf &#x27;%x\n&#x27; 255
+printf &#x27;%o\n&#x27; 493
+echo $((0x4D))</code></pre>
+    <p><strong>Las respuestas, en orden:</strong></p>
+    <pre><code>45
+ff
+755
+77</code></pre>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 6 preguntas</strong> (se aprueba con 5 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/sistemas-numericos/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/tipos-de-aplicaciones/">Conoce los tipos de aplicaciones</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/logica-booleana/">Aprende lógica booleana con compuertas y circuitos</a> →</p>
+    <p><em>Fuente: documentación de Python sobre las funciones <a href="https://docs.python.org/es/3/library/functions.html">bin, oct, hex e int</a>, consultada en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

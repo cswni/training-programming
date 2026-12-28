@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Crea tu primera página web con HTML y CSS</title>
+  <meta name="description" content="Cómo crear una página web personal desde cero, con HTML para el contenido y CSS para el aspecto, paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/pagina-html-css/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Crea tu primera página web con HTML y CSS">
+  <meta property="og:description" content="Cómo crear una página web personal desde cero, con HTML para el contenido y CSS para el aspecto, paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/pagina-html-css/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Crea tu primera página web con HTML y CSS</h1>
+      <p class="subtitle">Cómo crear una página web personal desde cero, con HTML para el contenido y CSS para el aspecto, paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/pagina-html-css/portada.png" alt="La misma página, primero sin estilos y después con colores">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 6: Tu propia web (Ciudad de las Nubes).</figcaption>
+    </figure>
+    <p>Al terminar, tendrás una página personal que se ve bien en la computadora y en el teléfono.</p>
+    <p>La idea: una página tiene dos partes. <strong>HTML</strong> dice <strong>qué es</strong> cada cosa: un título, un párrafo, un enlace. <strong>CSS</strong> dice <strong>cómo se ve</strong>: colores, tamaños, espacios. Se escriben en archivos separados, igual que separaste el código de los datos.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li>Un proyecto nuevo empieza con una carpeta y <code>git init</code>. Está en <a href="https://cswni.github.io/training-programming/manuales/primer-repositorio-git/#paso-2">Tu primer repositorio Git</a>.</li>
+<li>El punto en la pestaña del editor indica que falta guardar. Está en <a href="https://cswni.github.io/training-programming/manuales/editor-vscode/#paso-4">Editor VS Code</a>.</li>
+<li>En Markdown, <code>#</code> marca un título. HTML hace lo mismo con otra escritura. Está en <a href="https://cswni.github.io/training-programming/manuales/issues-y-readme/#paso-2">Issues y README</a>.</li>
+</ul>
+    <h2>1. Crea el proyecto</h2>
+    <pre><code>mkdir ~/mi-pagina
+cd ~/mi-pagina
+git init
+code .</code></pre>
+    <p>En el editor, crea un archivo llamado exactamente <code>index.html</code>. Ese nombre es especial: es el que un sitio web muestra primero.</p>
+    <h2>2. Escribe el contenido</h2>
+    <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;es&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;utf-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+  &lt;title&gt;Ana López&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hola, soy Ana&lt;/h1&gt;
+  &lt;p&gt;Estoy aprendiendo a programar.&lt;/p&gt;
+  &lt;h2&gt;Lo que sé hacer&lt;/h2&gt;
+  &lt;ul&gt;
+    &lt;li&gt;Usar la terminal&lt;/li&gt;
+    &lt;li&gt;Escribir programas en Python&lt;/li&gt;
+  &lt;/ul&gt;
+  &lt;p&gt;Mira &lt;a href=&quot;https://github.com/TU_USUARIO&quot;&gt;mis proyectos en GitHub&lt;/a&gt;.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+    <p>Cambia el nombre, los textos y, si aparece, <code>USUARIO</code> por los tuyos. Guarda y abre la página en el navegador:</p>
+    <pre><code>xdg-open index.html</code></pre>
+    <h2>3. Entiende las etiquetas</h2>
+    <p>Casi todo se escribe entre una <strong>etiqueta</strong> que abre y otra que cierra, que lleva una barra: <code>&lt;p&gt;</code> y <code>&lt;/p&gt;</code>.</p>
+    <ul>
+<li><code>&lt;head&gt;</code> contiene datos sobre la página que no aparecen en ella, como el título de la pestaña.</li>
+<li><code>&lt;body&gt;</code> contiene lo que se ve.</li>
+<li><code>&lt;h1&gt;</code> es el título principal y <code>&lt;h2&gt;</code> un subtítulo.</li>
+<li><code>&lt;ul&gt;</code> es una lista y cada <code>&lt;li&gt;</code> uno de sus elementos.</li>
+<li><code>&lt;a href=&quot;...&quot;&gt;</code> es un enlace. <code>href</code> es un <strong>atributo</strong>: un dato extra de la etiqueta.</li>
+</ul>
+    <p>La línea <code>charset</code> hace que los acentos se vean bien. La línea <code>viewport</code> adapta la página al teléfono.</p>
+    <blockquote><p><strong>Elige la etiqueta por su significado y no por su tamaño.</strong> Quien usa un lector de pantalla se guía por los títulos para moverse por la página.</p></blockquote>
+    <h2>4. Agrega estilo</h2>
+    <p>Crea otro archivo, <code>estilos.css</code>:</p>
+    <pre><code>body {
+  max-width: 640px;
+  margin: 40px auto;
+  padding: 0 20px;
+  font-family: sans-serif;
+  line-height: 1.6;
+  color: #0c2b23;
+  background: #e9f7ef;
+}
+
+h1 {
+  color: #b83019;
+}</code></pre>
+    <p>Falta conectarlos. En <code>index.html</code>, agrega esta línea debajo de <code>&lt;title&gt;</code>:</p>
+    <pre><code>  &lt;link rel=&quot;stylesheet&quot; href=&quot;estilos.css&quot;&gt;</code></pre>
+    <p>Guarda los dos archivos y recarga la página con <strong>F5</strong>.</p>
+    <h2>5. Entiende las reglas</h2>
+    <p>Una regla de CSS se lee así: a <strong>quién</strong> se aplica, y entre llaves, <strong>qué</strong> cambia.</p>
+    <ul>
+<li><code>max-width</code> limita el ancho para que las líneas no sean larguísimas.</li>
+<li><code>margin: 40px auto</code> deja espacio arriba y abajo, y centra la página.</li>
+<li><code>color</code> es el color del texto y <code>background</code> el del fondo.</li>
+<li>Cada línea termina con punto y coma.</li>
+</ul>
+    <p>Para dar estilo a un solo elemento se usa una <strong>clase</strong>. En el HTML:</p>
+    <pre><code>&lt;p class=&quot;destacado&quot;&gt;Estoy aprendiendo a programar.&lt;/p&gt;</code></pre>
+    <p>Y en el CSS, con un punto delante del nombre:</p>
+    <pre><code>.destacado {
+  font-size: 22px;
+  font-weight: bold;
+}</code></pre>
+    <p>Haz cambios pequeños y recarga después de cada uno. Pulsa <strong>F12</strong> en el navegador para ver las reglas que se aplican a cada elemento.</p>
+    <h2>6. Comprueba y guarda</h2>
+    <p>Haz la ventana muy estrecha, como un teléfono. El texto debe adaptarse sin que tengas que moverte hacia los lados. Después guarda el trabajo:</p>
+    <pre><code>git add index.html estilos.css
+git status
+git commit -m &quot;Crea mi página personal&quot;</code></pre>
+    <p>En el próximo manual la publicarás en internet.</p>
+    <h2>Si algo falla</h2>
+    <h3>Los estilos no se aplican</h3>
+    <p>Comprueba que <code>href=&quot;estilos.css&quot;</code> coincide letra por letra con el nombre del archivo y que los dos están en la misma carpeta.</p>
+    <h3>Una regla no funciona y las siguientes tampoco</h3>
+    <p>Falta una llave <code>}</code> o un punto y coma en la regla anterior.</p>
+    <h3>Todo aparece en negrita o como enlace</h3>
+    <p>Falta cerrar una etiqueta, por ejemplo <code>&lt;/a&gt;</code> o <code>&lt;/h1&gt;</code>.</p>
+    <h3>Los acentos se ven mal</h3>
+    <p>Falta la línea <code>&lt;meta charset=&quot;utf-8&quot;&gt;</code> dentro de <code>&lt;head&gt;</code>.</p>
+    <h2>Buenas costumbres</h2>
+    <ul>
+<li>Deja mucho contraste entre el texto y el fondo.</li>
+<li>Escribe enlaces que se entiendan solos: «mis proyectos» dice más que «haz clic aquí».</li>
+<li>Usa minúsculas y guiones en los nombres de archivos.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/pagina-html-css/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/mcp/">Conecta la IA con todo gracias a MCP</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/publicar-en-pages/">Publica tu página en internet con GitHub Pages</a> →</p>
+    <p><em>Fuente: <a href="https://developer.mozilla.org/es/docs/Learn_web_development">Aprende desarrollo web, de MDN, en español</a>, consultado en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

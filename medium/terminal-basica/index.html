@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Aprende a usar la terminal de Linux</title>
+  <meta name="description" content="Cómo moverte entre carpetas y crear, copiar, renombrar y borrar archivos desde la terminal de Linux Mint, paso a paso.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/terminal-basica/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Aprende a usar la terminal de Linux">
+  <meta property="og:description" content="Cómo moverte entre carpetas y crear, copiar, renombrar y borrar archivos desde la terminal de Linux Mint, paso a paso.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/terminal-basica/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Aprende a usar la terminal de Linux</h1>
+      <p class="subtitle">Cómo moverte entre carpetas y crear, copiar, renombrar y borrar archivos desde la terminal de Linux Mint, paso a paso.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/terminal-basica/portada.png" alt="Una terminal junto a una carpeta">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 1: Bases (Valle de la Terminal).</figcaption>
+    </figure>
+    <p>Al terminar, sabrás moverte por tu computadora y manejar archivos sin usar el ratón.</p>
+    <p>La idea: la terminal es una <strong>conversación</strong>. Tú escribes una orden, pulsas Enter y ella responde. Si no responde nada, casi siempre significa que todo salió bien.</p>
+    <p>Todos los manuales que siguen usan la terminal, así que este es el mejor lugar para empezar.</p>
+    <h2>1. Abre la terminal y ubícate</h2>
+    <p>Pulsa <strong>Ctrl + Alt + T</strong>. Verás una línea parecida a esta:</p>
+    <p><strong>Así se presenta la terminal:</strong></p>
+    <pre><code>ana@mint:~$</code></pre>
+    <p>Léela por partes: <code>ana</code> es tu usuario, <code>mint</code> es la computadora y <code>~</code> es la carpeta donde estás. Ese signo, <code>~</code>, es una abreviatura de tu <strong>carpeta personal</strong>. El <code>$</code> indica que la terminal espera una orden. No lo escribas.</p>
+    <p>Pregunta en qué carpeta estás:</p>
+    <pre><code>pwd</code></pre>
+    <p><strong>Deberías ver algo así:</strong></p>
+    <pre><code>/home/ana</code></pre>
+    <p>Esa dirección se llama <strong>ruta</strong>. Se lee de izquierda a derecha: dentro de <code>home</code> está <code>ana</code>.</p>
+    <h2>2. Mira qué hay</h2>
+    <pre><code>ls</code></pre>
+    <p>Aparecen los archivos y carpetas del lugar donde estás, como <code>Descargas</code> o <code>Documentos</code>. Algunos están ocultos: su nombre empieza por un punto. Para verlos también, agrega <code>-a</code>:</p>
+    <pre><code>ls -a</code></pre>
+    <p>Lo que va después de la orden y empieza por un guion se llama <strong>opción</strong>. Cambia cómo trabaja la orden. El espacio entre <code>ls</code> y <code>-a</code> es obligatorio.</p>
+    <h2>3. Crea una carpeta y entra</h2>
+    <pre><code>mkdir ~/practica
+cd ~/practica
+pwd</code></pre>
+    <p><strong>Ahora estás dentro:</strong></p>
+    <pre><code>/home/ana/practica</code></pre>
+    <p><code>mkdir</code> crea la carpeta y <code>cd</code> te lleva a ella. Para subir a la carpeta que la contiene se usan dos puntos seguidos. Prueba a salir y volver a entrar:</p>
+    <pre><code>cd ..
+cd practica</code></pre>
+    <blockquote><p><strong>Usa la tecla Tab.</strong> Escribe <code>cd pra</code> y pulsa Tab: la terminal completa el nombre. Escribirás menos y evitarás errores de letras.</p></blockquote>
+    <h2>4. Crea un archivo y léelo</h2>
+    <pre><code>echo &quot;Hoy aprendí a usar la terminal&quot; &gt; nota.txt
+cat nota.txt</code></pre>
+    <p><strong>Deberías ver el texto:</strong></p>
+    <pre><code>Hoy aprendí a usar la terminal</code></pre>
+    <p><code>echo</code> repite un texto y el signo <code>&gt;</code> lo guarda en un archivo. <code>cat</code> muestra lo que contiene. Para agregar otra línea se usan dos signos:</p>
+    <pre><code>echo &quot;Mañana aprenderé Git&quot; &gt;&gt; nota.txt
+cat nota.txt</code></pre>
+    <blockquote><p><strong>Un solo <code>&gt;</code> reemplaza todo el contenido.</strong> Si el archivo ya existía, lo anterior se pierde sin avisar. Con <code>&gt;&gt;</code> se agrega al final.</p></blockquote>
+    <h2>5. Copia, renombra y mueve</h2>
+    <p>Primero va el archivo que ya existe y después el nombre nuevo:</p>
+    <pre><code>cp nota.txt copia.txt
+mv copia.txt diario.txt
+ls</code></pre>
+    <p><strong>Deberías ver dos archivos:</strong></p>
+    <pre><code>diario.txt  nota.txt</code></pre>
+    <p><code>cp</code> hizo una copia y <code>mv</code> le cambió el nombre. La misma orden <code>mv</code> también mueve: si al final pones una carpeta, el archivo termina dentro.</p>
+    <pre><code>mkdir viejos
+mv diario.txt viejos
+ls viejos</code></pre>
+    <h2>6. Borra con cuidado</h2>
+    <pre><code>rm -i viejos/diario.txt
+rmdir viejos</code></pre>
+    <p>Con <code>-i</code>, la terminal pregunta antes de borrar. Responde <code>s</code> o <code>y</code>, según el idioma en que pregunte. <code>rmdir</code> borra una carpeta solo si está vacía, así que es difícil equivocarse con ella.</p>
+    <blockquote><p><strong><code>rm</code> no usa la papelera.</strong> Lo que borras no se puede recuperar. Lee la línea completa antes de pulsar Enter y nunca pegues una orden con <code>rm</code> que no entiendas.</p></blockquote>
+    <h2>Si algo falla</h2>
+    <h3>orden no encontrada, o command not found</h3>
+    <p>El nombre de la orden está mal escrito o falta un espacio. <code>cd..</code> falla y <code>cd ..</code> funciona. Las mayúsculas también cuentan: <code>LS</code> no es <code>ls</code>.</p>
+    <h3>No existe el archivo o el directorio, o No such file or directory</h3>
+    <p>Lo que buscas no está en la carpeta donde estás. Ejecuta <code>pwd</code> y <code>ls</code>, y compara el nombre letra por letra. <code>Nota.txt</code> y <code>nota.txt</code> son archivos distintos.</p>
+    <h3>Demasiados argumentos, o too many arguments</h3>
+    <p>El nombre tiene espacios y la terminal cree que son varios. Escríbelo entre comillas:</p>
+    <pre><code>cd &quot;Mis documentos&quot;</code></pre>
+    <h3>La terminal no responde</h3>
+    <p>Puede que una orden siga trabajando o espere algo. Pulsa <strong>Ctrl + C</strong> para detenerla y volver al <code>$</code>.</p>
+    <h2>Trabaja con cuidado</h2>
+    <ul>
+<li>Antes de borrar o mover, ejecuta <code>pwd</code> para saber dónde estás.</li>
+<li>La flecha hacia arriba recupera la orden anterior. Sirve para corregirla sin escribirla de nuevo.</li>
+<li><code>sudo</code> da permisos para cambiar todo el sistema. Úsalo solo si entiendes la orden.</li>
+<li>Evita espacios y acentos en los nombres: <code>mi-proyecto</code> da menos problemas que <code>Mi proyección</code>.</li>
+</ul>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 8 preguntas</strong> (se aprueba con 7 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/terminal-basica/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/tour-github/">Conoce GitHub y muévete por sus repositorios</a> →</p>
+    <p><em>Fuentes: la <a href="https://ubuntu.com/tutorials/command-line-for-beginners">guía de Ubuntu sobre la línea de comandos</a> y el <a href="https://www.gnu.org/software/coreutils/manual/coreutils.html">manual de GNU Coreutils</a>, ambos en inglés, consultados en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>

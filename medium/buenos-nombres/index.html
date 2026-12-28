@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Pon buenos nombres a tus variables y archivos</title>
+  <meta name="description" content="Consejos para nombrar variables, funciones y archivos de forma que se entiendan solos, con ejemplos de antes y después.">
+  <link rel="canonical" href="https://cswni.github.io/training-programming/manuales/buenos-nombres/">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Pon buenos nombres a tus variables y archivos">
+  <meta property="og:description" content="Consejos para nombrar variables, funciones y archivos de forma que se entiendan solos, con ejemplos de antes y después.">
+  <meta property="og:image" content="https://cswni.github.io/training-programming/medium/assets/buenos-nombres/portada.png">
+  <style>
+    body { max-width: 720px; margin: 40px auto; padding: 0 20px; font: 18px/1.7 Georgia, serif; color: #242424; }
+    h1, h2, h3, .subtitle { font-family: system-ui, -apple-system, sans-serif; }
+    h1 { font-size: 38px; line-height: 1.15; margin: 0 0 10px; }
+    .subtitle { font-size: 21px; line-height: 1.35; color: #6b6b6b; margin: 0 0 24px; }
+    h2 { font-size: 26px; margin: 36px 0 12px; }
+    h3 { font-size: 20px; margin: 24px 0 8px; }
+    figure { margin: 24px 0; }
+    figure img { max-width: 100%; height: auto; display: block; border-radius: 6px; }
+    figcaption { text-align: center; font: 14px/1.4 system-ui, sans-serif; color: #6b6b6b; margin-top: 8px; }
+    pre { background: #f2f2f2; padding: 16px; border-radius: 6px; overflow-x: auto; font: 14px/1.5 ui-monospace, monospace; }
+    code { background: #f2f2f2; padding: 2px 5px; border-radius: 3px; font: .88em ui-monospace, monospace; }
+    pre code { background: none; padding: 0; }
+    blockquote { border-left: 3px solid #242424; margin: 20px 0; padding: 4px 0 4px 20px; font-style: italic; }
+    hr { border: 0; border-top: 1px solid #e5e5e5; margin: 32px 0; }
+    a { color: #1a8917; }
+  </style>
+</head>
+<body>
+<main>
+  <article>
+    <header>
+      <h1>Pon buenos nombres a tus variables y archivos</h1>
+      <p class="subtitle">Consejos para nombrar variables, funciones y archivos de forma que se entiendan solos, con ejemplos de antes y después.</p>
+    </header>
+    <figure>
+      <img src="https://cswni.github.io/training-programming/medium/assets/buenos-nombres/portada.png" alt="Una caja con la etiqueta x tachada y otra con un nombre claro">
+      <figcaption>Ilustración del curso «Aprende a programar» — Módulo 3: Programar con Python (Selva Pitón).</figcaption>
+    </figure>
+    <p>Al terminar, tus nombres dirán qué guardan y qué hacen, sin necesidad de explicarlos.</p>
+    <p>La idea: el código se escribe una vez y se <strong>lee muchas</strong>. Un buen nombre le ahorra trabajo a quien lo lee. Casi siempre, esa persona serás tú dentro de un mes.</p>
+    <h2>Repaso</h2>
+    <ul>
+<li>Una función agrupa pasos y les da un nombre. Está en <a href="https://cswni.github.io/training-programming/manuales/listas-y-funciones/">Listas y funciones</a>.</li>
+<li>Cada lenguaje tiene su estilo para unir palabras. Está en <a href="https://cswni.github.io/training-programming/manuales/estilos-de-nombres/#paso-3">Estilos de nombres</a>.</li>
+</ul>
+    <h2>1. El mismo programa, dos veces</h2>
+    <p>Lee este código e intenta decir qué hace:</p>
+    <p><strong>Antes:</strong></p>
+    <pre><code>def f(a, b):
+    c = 0
+    for x in a:
+        if x &gt; b:
+            c = c + x
+    return c</code></pre>
+    <p>Ahora este:</p>
+    <p><strong>Después:</strong></p>
+    <pre><code>def sumar_gastos_grandes(gastos, limite):
+    total = 0
+    for gasto in gastos:
+        if gasto &gt; limite:
+            total = total + gasto
+    return total</code></pre>
+    <p>Los dos hacen exactamente lo mismo. Solo cambiaron los nombres.</p>
+    <h2>2. Seis consejos para variables</h2>
+    <ol>
+<li><strong>Di qué es, no de qué tipo es.</strong> <code>edades</code> mejor que <code>lista1</code>.</li>
+<li><strong>Incluye la unidad.</strong> <code>espera_segundos</code> mejor que <code>espera</code>. ¿Eran segundos o minutos?</li>
+<li><strong>Plural para varias cosas.</strong> <code>tarea</code> es una; <code>tareas</code> son muchas. Así, <code>for tarea in tareas</code> se lee solo.</li>
+<li><strong>Pregunta para verdadero o falso.</strong> <code>esta_pagado</code>, <code>tiene_permiso</code>, <code>es_mayor</code>.</li>
+<li><strong>Evita abreviar.</strong> <code>cantidad</code> mejor que <code>cnt</code>. Las que todo el mundo conoce, como <code>id</code> o <code>url</code>, están bien.</li>
+<li><strong>Largo según su vida.</strong> Una variable que vive en dos líneas puede ser corta. Una que se usa en todo el archivo necesita un nombre completo.</li>
+</ol>
+    <h2>3. Las funciones hacen, así que usan verbos</h2>
+    <p>Una función realiza una acción. Empieza por un verbo:</p>
+    <ul>
+<li><strong><code>usuario()</code></strong> — <code>buscar_usuario()</code></li>
+<li><strong><code>datos()</code></strong> — <code>guardar_tareas()</code></li>
+<li><strong><code>verificacion()</code></strong> — <code>es_correo_valido()</code></li>
+<li><strong><code>procesar()</code></strong> — <code>calcular_total()</code></li>
+</ul>
+    <p>Si solo se te ocurre <code>guardar_y_enviar_y_borrar</code>, el problema no es el nombre: la función hace demasiadas cosas. Divídela.</p>
+    <p>Usa la misma palabra para la misma idea. Si en un sitio es <code>borrar</code>, que no sea <code>eliminar</code> en otro y <code>quitar</code> en un tercero.</p>
+    <h2>4. Elige el mejor</h2>
+    <h3>Ejercicio rápido: ¿Es un buen nombre?</h3>
+    <ul>
+<li><strong>datos2</strong> → <em>Se puede mejorar</em>. No dice qué datos son ni por qué hay un 2.</li>
+<li><strong>precio_con_descuento</strong> → <em>Buen nombre</em>. Se sabe qué es y en qué se diferencia de precio.</li>
+<li><strong>tiempo</strong> → <em>Se puede mejorar</em>. ¿Segundos, minutos o una hora del día? Mejor duracion_minutos.</li>
+<li><strong>esta_conectado</strong> → <em>Buen nombre</em>. Se lee como una pregunta de sí o no.</li>
+<li><strong>listaDeTareasDelUsuarioQueEstanPendientes</strong> → <em>Se puede mejorar</em>. Dice demasiado. Basta con tareas_pendientes.</li>
+<li><strong>temp</strong> → <em>Se puede mejorar</em>. ¿Temporal o temperatura? Escrito completo no hay duda.</li>
+<li><strong>enviar_factura</strong> → <em>Buen nombre</em>. Es una función: tiene un verbo y dice sobre qué actúa.</li>
+<li><strong>no_esta_inactivo</strong> → <em>Se puede mejorar</em>. Dos negaciones juntas confunden. Mejor esta_activo.</li>
+</ul>
+    <blockquote><p>💡 <em>Puedes practicar este ejercicio de forma interactiva en la <a href="https://cswni.github.io/training-programming/manuales/buenos-nombres/#paso-4">web del curso</a>.</em></p></blockquote>
+    <h2>5. Nombres de archivos</h2>
+    <ul>
+<li><strong>Sin espacios ni acentos.</strong> <code>informe-ventas.pdf</code> no da problemas en la terminal.</li>
+<li><strong>Fechas en orden año, mes y día.</strong> Así se ordenan solas:</li>
+</ul>
+    <p><strong>Orden alfabético y de fechas a la vez:</strong></p>
+    <pre><code>2026-01-15-acta.md
+2026-02-03-acta.md
+2026-11-20-acta.md</code></pre>
+    <ul>
+<li><strong>Números con ceros delante</strong> si van en serie: <code>01</code>, <code>02</code>… <code>10</code>. Sin el cero, el 10 aparece antes que el 2.</li>
+<li><strong>No guardes versiones en el nombre.</strong> <code>trabajo_final_final_ahora_si.docx</code> es una mala copia de lo que Git hace bien.</li>
+</ul>
+    <h2>6. Mejora un programa tuyo</h2>
+    <p>Abre <code>tareas.py</code> y léelo como si fuera de otra persona:</p>
+    <pre><code>cd ~/programas
+code tareas.py</code></pre>
+    <ol>
+<li>Busca tres nombres que obliguen a pensar.</li>
+<li>Cámbialos en todos los sitios donde aparecen.</li>
+<li>Ejecuta el programa y comprueba que todo sigue igual.</li>
+<li>Guarda el cambio:</li>
+</ol>
+    <pre><code>python3 tareas.py
+git diff
+git add tareas.py
+git commit -m &quot;Mejora los nombres de tareas.py&quot;
+git push</code></pre>
+    <p>Cambiar nombres sin cambiar lo que hace el programa se llama <strong>refactorizar</strong>. Hazlo en un commit aparte para que se revise con facilidad.</p>
+    <h2>Dudas comunes</h2>
+    <h3>¿Nombres en español o en inglés?</h3>
+    <p>En proyectos con gente de varios países se usa inglés. En los tuyos, elige uno y no los mezcles.</p>
+    <h3>¿Y la i de los bucles?</h3>
+    <p><code>i</code> para contar vueltas es una costumbre que todo el mundo reconoce. Si recorres cosas con nombre propio, usa ese nombre: <code>for tarea in tareas</code>.</p>
+    <hr>
+    <h2>Pon a prueba lo que aprendiste</h2>
+    <p>Este manual incluye un <strong>quiz interactivo de 6 preguntas</strong> (se aprueba con 5 aciertos) para comprobar tu lectura, ganar estrellas y desbloquear el siguiente nivel del curso.</p>
+    <p>👉 <strong><a href="https://cswni.github.io/training-programming/manuales/buenos-nombres/#quiz">Hacer el quiz interactivo en la web del curso</a></strong></p>
+    <hr>
+    <p><strong>Navegación del curso:</strong> ← Anterior: <a href="https://cswni.github.io/training-programming/manuales/listas-y-funciones/">Organiza tu código con listas y funciones</a> · <a href="https://cswni.github.io/training-programming/#manuales">Mapa del curso</a> · Siguiente: <a href="https://cswni.github.io/training-programming/manuales/guardar-en-archivos/">Guarda los datos de tu programa en un archivo</a> →</p>
+    <p><em>Fuentes, en inglés: <a href="https://peps.python.org/pep-0008/">PEP 8, la guía de estilo de Python</a> y las <a href="https://google.github.io/styleguide/">guías de estilo de Google</a>, consultadas en diciembre de 2026.</em></p>
+  </article>
+</main>
+</body>
+</html>
