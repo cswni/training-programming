@@ -49,7 +49,7 @@ const minimum = ({ preguntas }) => Math.ceil(preguntas.length * PASS_RATIO);
 function footer(slug) {
   const at = order.indexOf(slug);
   const link = (target, label) => target && `<a href="../${target}/">${label}: ${escapeHtml(manuals.get(target).corto)}</a>`;
-  return [link(order[at - 1], 'Anterior'), link(order[at + 1], 'Siguiente'), '<a href="../../#manuales">Mapa del curso</a>'].filter(Boolean).join(' · ');
+  return `<span>${link(order[at - 1], 'Anterior') ?? ''}</span><a href="../../#manuales">Mapa del curso</a><span>${link(order[at + 1], 'Siguiente') ?? ''}</span>`;
 }
 
 function manualPage(manual) {
@@ -63,6 +63,7 @@ function manualPage(manual) {
     preguntas: manual.preguntas.map(({ id, leer, codigo, pregunta, opciones, review }) => ({ id, leer, codigo, pregunta, opciones, releer: reviewLink(manual, review) })),
   };
   const values = {
+    SLUG: manual.slug,
     NIVEL: at + 1,
     MUNDO: escapeHtml(stage.mundo),
     ESCENA: stage.escena,

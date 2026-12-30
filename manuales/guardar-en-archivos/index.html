@@ -30,18 +30,19 @@ p,ul,ol{margin:0;max-width:66ch}li+li{margin-top:6px}a{color:inherit;text-underl
 .paisaje{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:130px}
 [hidden]{display:none!important}
 .logros{list-style:none;padding:0;margin:14px 0 22px;font-size:16px}.logros li{display:flex;gap:9px;align-items:center;margin:0;padding-block:3px}.logros svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--soft);stroke-width:1.800;stroke-linejoin:round}.logros .ok svg{fill:#ffc629;stroke:light-dark(#8f6500,#ffc629)}
-.cerrado :is(.toc,main>section,.fuentes){display:none!important}.cerrado .body{grid-template-columns:minmax(0,1fr)}
+:is(.cerrado,.comprobando) :is(.toc,main>section,.fuentes){display:none!important}:is(.cerrado,.comprobando) .body{grid-template-columns:minmax(0,1fr)}.cerrado #cuenta-github{max-width:none}
+#comprobando{min-height:60vh}body:not(.comprobando) #comprobando,.comprobando #cuenta-github{display:none}
 #puerta{background:var(--tint);border-radius:14px;padding:clamp(22px,4vw,44px);margin-bottom:28px}#puerta>*+*{margin-top:14px}#puerta svg{width:52px}
 .oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.enlace{display:inline-block;text-decoration:none}
+.enlace{display:inline-flex;align-items:center;text-decoration:none}
 header .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding-block:12px}
 header a{padding-block:10px}.brand{font-weight:700;font-size:20px;text-decoration:none}
 .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center;padding-top:20px}
-.hero p{font-size:19px;margin-top:18px}
+.hero p{font-size:20px;margin-top:18px}
 .hero svg{display:block;width:100%;height:auto}
 .body{display:grid;grid-template-columns:250px minmax(0,1fr);gap:clamp(28px,5vw,72px);padding-block:48px 72px}
 .toc{position:sticky;top:24px;align-self:start}
-.toc ol{list-style:none;padding:0;margin-top:10px}
+.toc ol{list-style:none;padding:0;margin-top:10px}.toc details{border:0}.toc summary{display:none}
 .toc li+li{margin:0}.toc a{display:block;padding:8px 0;text-decoration:none;border-bottom:1px solid var(--line)}
 .toc a:hover{text-decoration:underline}.toc a.ok::after{content:" ✓";font-weight:700}
 progress{width:100%;height:10px;accent-color:light-dark(#1c7a4f,#ffc629)}
@@ -49,22 +50,22 @@ main>section{padding-bottom:52px}main>section>*+*{margin-top:16px}
 .cmd{position:relative;max-width:760px;background:var(--dark);color:#e6f5ec;border-radius:8px;display:flex;align-items:stretch}
 pre{margin:0;overflow-x:auto;font:16px/1.55 ui-monospace,"DejaVu Sans Mono",Consolas,monospace}
 .cmd pre{flex:1;padding:16px}
-.cmd button{flex:none;min-width:88px;min-height:44px;border:0;border-left:1px solid #e6f5ec33;background:none;color:var(--key);font:700 15px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;border-radius:0 8px 8px 0}
+.cmd button{flex:none;min-width:88px;min-height:44px;border:0;border-left:1px solid #e6f5ec33;background:none;color:var(--key);font:700 16px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer;border-radius:0 8px 8px 0}
 .cmd button:hover{background:#ffffff14}
 .out{max-width:760px;border:1px solid var(--line);border-radius:8px;padding:12px 16px 14px}
-.out b{display:block;font-size:15px;color:var(--soft)}.out pre{font-size:15px}
+.out b{display:block;font-size:16px;color:var(--soft)}
 code{font-family:ui-monospace,"DejaVu Sans Mono",Consolas,monospace;font-size:.94em;overflow-wrap:anywhere}
 :is(p,li,summary) code{background:var(--tint);padding:1px 5px;border-radius:4px}
 .note{background:var(--warn);padding:16px 18px;border-radius:8px;max-width:760px}
-.mail{background:var(--tint);padding:18px;border-radius:8px;max-width:760px}
+.mail{background:var(--tint);padding:18px;border-radius:14px;max-width:760px}
 .mail label{font-weight:700;display:block}
-.mail input{display:block;width:100%;max-width:420px;min-height:46px;margin-block:8px;padding:8px 12px;font:16px "Atkinson Hyperlegible",system-ui,sans-serif;border:2px solid var(--soft);border-radius:6px;background:var(--bg);color:var(--ink)}
-.mail small{font-size:15px;color:var(--soft)}
+.mail input{display:block;width:100%;max-width:420px;min-height:46px;margin-block:8px;padding:8px 12px;font:16px "Atkinson Hyperlegible",system-ui,sans-serif;border:2px solid var(--soft);border-radius:8px;background:var(--bg);color:var(--ink)}
+.mail small{font-size:16px;color:var(--soft)}
 .done{display:inline-flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}
 .done input{width:22px;height:22px;accent-color:light-dark(#1c7a4f,#ffc629)}
-.captura{margin:0;max-width:940px}.marco{overflow-x:auto;padding:29px;background:var(--tint);border-radius:12px}.lienzo{position:relative;min-width:600px}.lienzo.corto{min-width:420px}
-.lienzo img{display:block;width:100%;height:auto;border-radius:6px;outline:1px solid var(--line)}
-.senal{position:absolute;outline:3px solid #d0321f;border-radius:5px}.senal b,.captura li::before{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#c22e1c;color:#fff;font:700 15px/1 "Atkinson Hyperlegible",system-ui,sans-serif}
+.captura{margin:0;max-width:940px}.marco{overflow-x:auto;padding:29px;background:var(--tint);border-radius:14px}.lienzo{position:relative;min-width:600px}.lienzo.corto{min-width:420px}
+.lienzo img{display:block;width:100%;height:auto;border-radius:8px;outline:1px solid var(--line)}
+.senal{position:absolute;outline:3px solid #d0321f;border-radius:4px}.senal b,.captura li::before{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#c22e1c;color:#fff;font:700 16px/1 "Atkinson Hyperlegible",system-ui,sans-serif}
 .senal b{position:absolute;box-shadow:0 0 0 2px #fff}.senal:is(.izquierda,.derecha) b{top:50%;translate:0 -50%}.senal:is(.arriba,.abajo) b{left:50%;translate:-50%}
 .izquierda b{right:calc(100% + 5px)}.derecha b{left:calc(100% + 5px)}.arriba b{bottom:calc(100% + 5px)}.abajo b{top:calc(100% + 5px)}
 .captura ol{list-style:none;padding:0;margin:14px 0 10px;counter-reset:senal}.captura li{position:relative;padding-left:37px;counter-increment:senal}.captura li::before{content:counter(senal);position:absolute;left:0;top:1px}.captura li+li{margin-top:8px}
@@ -73,28 +74,43 @@ details{max-width:760px;border-bottom:1px solid var(--line)}
 summary{padding:14px 0;font-weight:700;cursor:pointer}
 details>*:not(summary){margin-bottom:14px}
 #cuenta-github{margin-bottom:52px}#cuenta-github>*+*{margin-top:14px}#cuenta-github small{display:block}#aviso:empty{display:none}
+#cuenta-github.dentro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding-block:10px}#cuenta-github.dentro>*{margin:0}#cuenta-github.dentro small{display:none}#cuenta-github.dentro #aviso{flex-basis:100%}
 .go{min-height:48px;padding:10px 22px;border:0;border-radius:8px;background:light-dark(#0c2b23,#ffc629);color:light-dark(#fff,#0c2b23);font:700 17px "Atkinson Hyperlegible",system-ui,sans-serif;cursor:pointer}
-.go:hover{filter:brightness(1.15)}.go:disabled{opacity:.6;cursor:wait}
+.go{transition:transform .15s}.go:hover{transform:translateY(-2px)}.go:active{transform:none}.go.quieto{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.go:disabled{opacity:.6;cursor:wait}
 #repaso{background:var(--tint);border-radius:14px;padding:clamp(20px,3vw,32px);margin-bottom:52px}
 #quiz{background:var(--tint);border-radius:14px;padding:clamp(20px,4vw,44px);margin-bottom:52px}
 #preguntas>*+.go,#resultado>*+*{margin-top:14px}#resultado{margin-top:26px}
 fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:26px 0}
-legend{float:left;width:100%;padding:0;margin-bottom:14px;font:700 21px/1.2 "Familjen Grotesk",system-ui,sans-serif}
+legend{float:left;width:100%;padding:0;margin-bottom:14px;font:700 20px/1.2 "Familjen Grotesk",system-ui,sans-serif}
 legend~*{clear:both}
-.read{font-size:19px;line-height:1.65;max-width:62ch;margin-bottom:12px}
+.read{font-size:20px;line-height:1.65;max-width:62ch;margin-bottom:12px}
 fieldset pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--dark);color:#e6f5ec;border-radius:8px;padding:14px 16px;margin-bottom:14px;max-width:760px}
 .ask{font-weight:700;margin-bottom:6px}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:8px;cursor:pointer;max-width:66ch}
 .opt:hover,.opt:has(:checked){background:var(--bg)}.opt input{flex:none;width:20px;height:20px;margin:4px 0 0;accent-color:light-dark(#1c7a4f,#ffc629)}
 .mark{margin-top:8px;font-weight:700}.mark:not(:empty){background:var(--bg);padding:12px 14px;border-radius:8px;max-width:760px}
-.score{font:700 clamp(32px,4vw,46px)/1.1 "Familjen Grotesk",system-ui,sans-serif}
+.score{font:700 clamp(26px,3vw,34px)/1.1 "Familjen Grotesk",system-ui,sans-serif}
+.vecinos{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px}.vecinos span{flex:1 1 0}.vecinos span:last-child{text-align:right}
 footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
-@media(max-width:860px){.hero,.body{grid-template-columns:minmax(0,1fr)}.toc{position:static}.body{padding-top:32px}}
+@media(max-width:860px){.hero,.body{grid-template-columns:minmax(0,1fr)}.toc{position:static}.toc summary{display:list-item;padding:12px 0 0}.body{padding-block:28px 56px;gap:24px}.top{padding-bottom:84px}.paisaje{height:76px}.hero{gap:20px}.hero p{font-size:17px;margin-top:12px}.hero svg{max-width:340px;margin-inline:auto}#cuenta-github{margin-bottom:36px}}
+@media(max-width:600px){.vecinos{display:grid}.vecinos span:last-child{text-align:left}.vecinos span:empty{display:none}}
+@media(prefers-reduced-motion:reduce){.go{transition:none}}
 @media(max-width:480px){.cmd{display:block}.cmd button{width:100%;border-left:0;border-top:1px solid #e6f5ec33;border-radius:0 0 8px 8px}}
 </style>
 
 </head>
 <body>
+<script>
+// Hasta saber si el nivel está abierto no se muestra, para que no aparezca y desaparezca.
+{
+  const read = key => { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } };
+  const [session, map] = [read('sesion'), read('mapa')]; // «mapa» es el último resumen que guardó la portada
+  const isSeenOpen = () => { try { return sessionStorage.getItem('abierto-guardar-en-archivos') === session.usuario; } catch { return false; } }; // ya se abrió en esta pestaña
+  const isInMap = () => map?.usuario === session.usuario && Boolean(map.abiertos?.includes('guardar-en-archivos'));
+  const isKnownOpen = Boolean(session?.usuario) && (isSeenOpen() || isInMap());
+  if (20 > 1 && !isKnownOpen) document.body.classList.add('comprobando');
+}
+</script>
 <a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="top selva">
 <header><div class="in"><a class="brand" href="../../">Aprende a programar</a><a href="../../#mundo-3">Selva Pitón, nivel 20</a></div></header>
@@ -113,6 +129,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 <nav class="toc" aria-label="Pasos del manual">
 <label for="avance"><strong id="cuenta">0 de 6 pasos listos</strong></label>
 <progress id="avance" max="6" value="0"></progress>
+<details id="indice" open><summary>Índice y estrellas</summary>
 <ul class="logros" aria-label="Estrellas de este nivel">
 <li id="logro-pasos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Todos los pasos listos<span class="oculto"></span></span></li>
 <li id="logro-quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.800l3.100 6.500 7.100.9-5.200 4.900 1.300 7.100L12 17.700l-6.300 3.500L7 14.100 1.800 9.200l7.100-.9z"/></svg><span>Quiz aprobado<span class="oculto"></span></span></li>
@@ -130,8 +147,18 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 <li><a href="#cuidados">Buenas costumbres</a></li>
 <li><a href="#quiz">Quiz de lectura</a></li>
 </ol>
+</details>
+<script>
+{
+  const isNarrow = matchMedia('(max-width:860px)');
+  const fold = () => { document.getElementById('indice').open = !isNarrow.matches; };
+  isNarrow.addEventListener('change', fold);
+  fold();
+}
+</script>
 </nav>
 <main id="contenido">
+<p id="comprobando" role="status">Comprobando tu nivel…</p>
 <div id="puerta" hidden>
 <svg viewBox="0 0 80 100" aria-hidden="true"><path d="M20 48V32a20 20 0 0 1 40 0v16" fill="none" stroke="currentColor" stroke-width="10"/><rect x="8" y="44" width="64" height="50" rx="9" fill="#ffc629"/><circle cx="40" cy="64" r="7" fill="#0c2b23"/><path d="M37 66h6l3 16H34z" fill="#0c2b23"/></svg>
 <h2>Este nivel está cerrado</h2><p id="puerta-texto"></p>
@@ -141,7 +168,7 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--soft)}
 <p id="saludo"><strong>Entra con GitHub para guardar tu avance y hacer el quiz.</strong> ¿Aún no tienes cuenta? <a href="https://github.com/signup" target="_blank" rel="noopener">Créala gratis</a>.</p>
 <button id="entrar" type="button" class="go">Entrar con GitHub</button>
 <p id="aviso" role="status"></p>
-<small>Solo leemos tu perfil público. Se guardan tu usuario, los pasos que marcas y tus respuestas. El resultado del quiz se publica en el canal de Slack del curso, donde lo ven los demás.</small>
+<small>Solo leemos tu perfil público. Se guardan tu usuario, tus pasos y tus respuestas, y el resultado del quiz se publica en el Slack del curso.</small>
 </div>
 <section id="repaso">
 <h2>Repaso</h2>
@@ -279,7 +306,7 @@ git push</code></pre></div>
 </main>
 </div>
 <div id="aviso-copia" class="skip" role="status"></div>
-<footer><div class="in"><a href="../buenos-nombres/">Anterior: Buenos nombres</a> · <a href="../bases-de-datos/">Siguiente: Bases de datos</a> · <a href="../../#manuales">Mapa del curso</a></div></footer>
+<footer><nav class="in vecinos" aria-label="Otros manuales"><span><a href="../buenos-nombres/">Anterior: Buenos nombres</a></span><a href="../../#manuales">Mapa del curso</a><span><a href="../bases-de-datos/">Siguiente: Bases de datos</a></span></nav></footer>
 <script>
 {
   const { slug: MANUAL, anterior: PREVIOUS, siguiente: NEXT, minimo: MINIMO, aprobado: APROBADO, listo: DONE_LABEL, preguntas: QUESTIONS } = {
@@ -506,6 +533,7 @@ git push</code></pre></div>
   // --- Avance y quiz ---------------------------------------------------------
   const SYNC_DELAY_MS = 1500;
   const REQUEST_TIMEOUT_MS = 15000;
+  const CHECK_LIMIT_MS = 4000; // si el servicio tarda más, el manual se muestra igual
   const API = 'https://manuales-aprender.cswni.workers.dev';
   const SESSION_KEY = 'sesion'; // compartida por todos los manuales
   const LOGIN_KEY = 'entrada';
@@ -535,7 +563,8 @@ git push</code></pre></div>
     }).catch(() => { throw new Error('No hay conexión con el servicio. Revisa tu internet e inténtalo de nuevo.'); });
     const body = await response.json().catch(() => ({}));
     if (response.status === 401 && token && session?.token === token) setSession(null);
-    if (!response.ok) throw new Error(body.error || 'Algo falló al guardar. Inténtalo de nuevo.');
+    const isServiceDown = response.status >= 500;
+    if (!response.ok) throw new Error((!isServiceDown && body.error) || 'El servicio no respondió bien. Inténtalo en unos minutos.');
     return body;
   };
 
@@ -550,7 +579,10 @@ git push</code></pre></div>
       : signedOutGreeting));
     const [usuario] = /^[\w-]+$/.exec(session?.usuario ?? '') ?? ['USUARIO'];
     for (const span of document.querySelectorAll('.usuario')) span.textContent = usuario;
+    byId('cuenta-github').classList.toggle('dentro', Boolean(session));
     byId('entrar').textContent = session ? 'Salir' : 'Entrar con GitHub';
+    byId('entrar').classList.toggle('quieto', Boolean(session));
+    byId('puerta-enlace').classList.toggle('quieto', !session);
     submit.textContent = session ? 'Enviar mis respuestas' : 'Entrar con GitHub para enviar';
   };
   const setSession = value => {
@@ -578,7 +610,7 @@ git push</code></pre></div>
       writeStore(PENDING_KEY, true);
       throw error;
     }
-    notify('Avance guardado.');
+    notify('');
   };
   const sendProgress = () => {
     queue = queue.then(pushProgress).catch(error => notify(error.message));
@@ -621,7 +653,7 @@ git push</code></pre></div>
     try {
       const { sesion, usuario } = await request('POST', '/sesion', { codigo, verificador: pending.verificador });
       setSession({ token: sesion, usuario });
-      if (pending.target === 'quiz') submit.scrollIntoView({ block: 'center' });
+      isGoingToQuiz = pending.target === 'quiz';
     } catch (error) {
       notify(error.message);
     }
@@ -633,20 +665,35 @@ git push</code></pre></div>
     render();
     for (const key of [BEST_KEY, DRAFT_KEY, PENDING_KEY, OWNER_KEY]) writeStore(key, null);
     quizForm.reset();
+    submit.classList.remove('quieto');
     result.replaceChildren();
     showQuizStars(0);
     for (const mark of quizForm.querySelectorAll('.mark')) mark.replaceChildren();
   };
 
   // Un nivel cerrado no muestra su contenido. Si el servicio no responde, el manual se puede leer igual.
+  let isGoingToQuiz = false; // al volver de GitHub, si se entró desde el quiz
   const isClosed = () => document.body.classList.contains('cerrado');
+  const isChecking = () => document.body.classList.contains('comprobando');
+  const goToQuiz = () => {
+    isGoingToQuiz = false;
+    submit.scrollIntoView({ block: 'center' });
+  };
   const showDoor = isOpen => {
+    const wasChecking = isChecking();
+    document.body.classList.remove('comprobando');
     document.body.classList.toggle('cerrado', !isOpen);
     byId('puerta').hidden = isOpen;
-    if (isOpen) return;
+    if (isOpen) {
+      // El salto a un paso no funciona mientras el contenido está oculto: se repite al mostrarlo.
+      if (isGoingToQuiz) goToQuiz();
+      else if (wasChecking) byId(location.hash.slice(1))?.scrollIntoView();
+      return;
+    }
     byId('puerta-texto').textContent = session
       ? `Para abrirlo, aprueba el quiz del nivel ${PREVIOUS.nivel}: ${PREVIOUS.titulo}.`
       : 'Entra con GitHub para comprobar si ya lo abriste, o vuelve al mapa y empieza por el primer nivel.';
+    if (!wasChecking) byId('puerta').scrollIntoView({ block: 'center' }); // se cerró mientras alguien leía
   };
 
   // Lo guardado en la cuenta manda. Si aquí hay pasos sin enviar, se suman.
@@ -658,6 +705,7 @@ git push</code></pre></div>
     if (owner && owner !== usuario) clearLocal();
     writeStore(OWNER_KEY, usuario);
     showDoor(abierto !== false);
+    try { sessionStorage.setItem(`abierto-${MANUAL}`, abierto === false ? '' : usuario); } catch { /* sin almacenamiento */ }
     const isPending = readStore(PENDING_KEY);
     for (const step of steps) {
       const box = byId(`listo-${step.id}`);
@@ -671,10 +719,11 @@ git push</code></pre></div>
   };
   const restoreProgress = () => {
     if (!session) return;
-    queue = queue.then(pullProgress).then(() => notify('Tu avance está al día.')).then(pushProgress)
+    queue = queue.then(pullProgress).then(() => notify('')).then(pushProgress)
       .catch(error => {
         notify(error.message);
         if (!session) showDoor(!PREVIOUS); // la sesión caducó
+        else if (isChecking()) showDoor(true);
       });
   };
 
@@ -752,6 +801,7 @@ git push</code></pre></div>
   const showResult = data => {
     showMarks(data.fallos);
     showQuizStars(data.mejor);
+    submit.classList.toggle('quieto', data.aprobado); // al aprobar, lo principal es volver al mapa
     result.replaceChildren(
       element('p', { className: 'score', textContent: `${data.aciertos} de ${data.total}` }),
       element('p', { textContent: data.aprobado
@@ -780,7 +830,7 @@ git push</code></pre></div>
       writeStore(PENDING_KEY, false);
       showResult(data);
     } catch (error) {
-      result.replaceChildren(element('p', { className: 'note', textContent: error.message }));
+      result.replaceChildren(element('p', { className: 'note' }, element('strong', { textContent: 'No se pudo enviar. Tus respuestas siguen aquí.' }), ` ${error.message}`));
       result.focus();
     } finally {
       submit.disabled = false;
@@ -795,8 +845,10 @@ git push</code></pre></div>
   addEventListener('storage', event => { if (event.key === SESSION_KEY) location.reload(); });
   // «Atrás» puede traer la página tal como estaba, con la cuenta de quien ya salió.
   addEventListener('pageshow', event => { if (event.persisted && readStore(SESSION_KEY)?.token !== session?.token) location.reload(); });
+  setTimeout(() => { if (isChecking()) showDoor(true); }, CHECK_LIMIT_MS);
   finishLogin().then(() => {
     if (!session) showDoor(!PREVIOUS);
+    if (isGoingToQuiz && !isChecking()) goToQuiz();
     restoreProgress();
   });
 }
