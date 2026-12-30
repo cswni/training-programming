@@ -11,7 +11,10 @@ const LOGIN_KEY = 'entrada';
 const SEEN_KEY = 'mapa'; // el último resumen que vio el alumno: se muestra al cargar y sirve para celebrar lo nuevo
 const MANUAL_KEYS = ['manual', 'pendiente', 'de', 'borrador', 'quiz']; // lo que guarda cada manual en esta computadora
 const shortDate = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short', year: 'numeric' });
-const notify = text => { byId('estado').textContent = text; };
+const notify = (text, canRetry = false) => {
+  byId('estado').textContent = text;
+  byId('reintentar').hidden = !canRetry;
+};
 const signedOutText = byId('perfil-texto').textContent;
 
 // El curso se lee de la lista de la página: así el perfil siempre coincide con ella.
@@ -65,12 +68,11 @@ const withProgress = ({ manuales, avances, abiertos }) => new Map(manuals.map(ma
 const showNote = ({ note, row }, { quiz, isOpen }) => {
   row.classList.toggle('cerrado', !isOpen);
   note.hidden = isOpen && !quiz;
-  if (!isOpen) note.replaceChildren(element('span', { textContent: 'Nivel cerrado' }));
+  if (!isOpen) note.replaceChildren(element('span', { className: 'candado' }, icon('m-candado'), element('span', { className: 'oculto', textContent: 'Nivel cerrado' })));
   if (!quiz) return;
   note.replaceChildren(
     element('b', { textContent: `${quiz.mejor} de ${quiz.total}` }),
-    element('span', { textContent: count(quiz.intentos, 'intento', 'intentos') }),
-    element('span', { textContent: `Último: ${shortDate.format(new Date(quiz.ultimo))}` }));
+    element('span', { textContent: count(quiz.intentos, 'intento', 'intentos') }));
 };
 
 const render = progress => {
@@ -96,15 +98,13 @@ const showNews = async (seen, progress, isCurrent) => {
 const showProgress = progress => {
   const rows = [...progress.values()];
   const sum = pick => rows.reduce((total, row) => total + pick(row), 0);
-  const attempts = sum(({ quiz }) => quiz?.intentos ?? 0);
   const lastSeen = rows.flatMap(row => row.lastSeen).filter(Boolean).sort().at(-1);
   byId('aprobados').textContent = `${sum(({ stars }) => stars.filter(Boolean).length)} de ${manuals.length * 3} estrellas`;
-  byId('detalle').textContent = [
-    `${sum(({ isPassed }) => Number(isPassed))} de ${manuals.length} quizzes aprobados`,
-    `${sum(({ steps }) => steps)} de ${manuals.reduce((total, { steps }) => total + steps, 0)} pasos listos`,
-    count(attempts, 'intento de quiz', 'intentos de quiz'),
-    ...(lastSeen ? [`última actividad: ${shortDate.format(new Date(lastSeen))}`] : []),
-  ].join(', ');
+  byId('detalle').replaceChildren(...[
+    ['Quizzes aprobados', `${sum(({ isPassed }) => Number(isPassed))} de ${manuals.length}`],
+    ['Pasos listos', `${sum(({ steps }) => steps)} de ${manuals.reduce((total, { steps }) => total + steps, 0)}`],
+    ...(lastSeen ? [['Última actividad', shortDate.format(new Date(lastSeen))]] : []),
+  ].map(([name, value]) => element('div', {}, element('dt', { textContent: name }), element('dd', { textContent: value }))));
   const next = manuals.find(manual => progress.get(manual).isOpen && !progress.get(manual).isPassed);
   byId('siguiente').hidden = !next;
   if (next) {
@@ -112,7 +112,7 @@ const showProgress = progress => {
     byId('siguiente').textContent = `${progress.get(next).isStarted ? 'Continuar' : 'Empezar'} el nivel ${next.number}`;
   }
   byId('mochila').replaceChildren(...map.relics().map(({ id, name, world, isWon }) => element('li', { className: isWon ? '' : 'falta' }, icon(id),
-    element('div', {}, element('b', { textContent: isWon ? name : 'Reliquia por descubrir' }), element('span', { textContent: isWon ? `Ganada en ${world}` : `Completa ${world}` })))));
+    element('div', {}, ...(isWon ? [element('b', { textContent: name })] : []), element('span', { textContent: isWon ? `Ganada en ${world}` : `Completa ${world}` })))));
   byId('avance').hidden = false;
 };
 
@@ -160,7 +160,7 @@ const load = async () => {
     await showNews(seen, progress, isCurrent);
   } catch (error) {
     console.error(error);
-    if (isCurrent()) notify('No se pudo cargar tu progreso. Recarga la página en un momento.');
+    if (isCurrent()) notify('No se pudo cargar tu progreso. Sigue guardado en tu cuenta.', true);
   }
 };
 
@@ -220,20 +220,29 @@ const signOut = async () => {
 };
 
 byId('cuenta').addEventListener('click', () => (readSession() ? signOut() : startLogin()));
+byId('reintentar').addEventListener('click', () => { notify('Cargando tu progreso…'); load(); });
 addEventListener('storage', event => { if (event.key === SESSION_KEY) { notify(''); load(); } });
 addEventListener('pageshow', () => finishLogin().then(load));
 
-const showView = isList => {
+// La vista va en la dirección: así se conserva al recargar, al volver y al compartir.
+const showView = () => {
+  const isList = new URLSearchParams(location.search).get('vista') === 'lista';
   byId('lista').hidden = !isList;
   byId('mapa').hidden = isList;
   byId('ver-lista').setAttribute('aria-pressed', String(isList));
 };
-byId('ver-lista').addEventListener('click', () => showView(!byId('mapa').hidden));
+byId('ver-lista').addEventListener('click', () => {
+  const url = new URL(location.href);
+  if (byId('mapa').hidden) url.searchParams.delete('vista'); else url.searchParams.set('vista', 'lista');
+  history.pushState(null, '', url);
+  showView();
+});
+addEventListener('popstate', showView);
 byId('sonido').setAttribute('aria-pressed', String(isSoundOn()));
 byId('sonido').addEventListener('click', () => {
   setSound(!isSoundOn());
   byId('sonido').setAttribute('aria-pressed', String(isSoundOn()));
   play('abrir');
 });
-showView(false);
+showView();
 render(withProgress(EMPTY));
