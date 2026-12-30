@@ -13,7 +13,10 @@ const MANUAL_KEYS = ['manual', 'pendiente', 'de', 'borrador', 'quiz']; // lo que
 const shortDate = new Intl.DateTimeFormat('es', { day: 'numeric', month: 'short', year: 'numeric' });
 const notify = (text, canRetry = false) => {
   byId('estado').textContent = text;
-  byId('reintentar').hidden = !canRetry;
+  const retry = byId('reintentar');
+  const losesFocus = !canRetry && document.activeElement === retry;
+  retry.hidden = !canRetry;
+  if (losesFocus) byId('perfil-nombre').focus(); // quien usa teclado sigue en su perfil
 };
 const signedOutText = byId('perfil-texto').textContent;
 
@@ -83,13 +86,15 @@ const render = progress => {
 // Si desde la última visita se superó un nivel, el explorador camina hasta lo que se abrió.
 const readSeen = usuario => { const seen = readStore(SEEN_KEY); return seen?.usuario === usuario ? seen : null; };
 const passedIn = progress => manuals.filter(manual => progress.get(manual).isPassed);
-const showNews = async (seen, progress, isCurrent) => {
+const findNews = (seen, progress) => {
   const before = withProgress(seen ?? EMPTY);
   const [passed, ...others] = passedIn(progress).filter(manual => !before.get(manual).isPassed);
-  if (!passed || others.length) return;
+  if (!passed || others.length) return null;
   const next = manuals[manuals.indexOf(passed) + 1];
   const isNew = next ? !before.get(next).isOpen && !progress.get(next).isStarted : passedIn(progress).length === manuals.length;
-  if (!isNew) return;
+  return isNew ? { passed, next } : null;
+};
+const showNews = async ({ passed, next }, progress, isCurrent) => {
   // Antes de la ceremonia, el nivel nuevo se muestra cerrado.
   render(new Map([...progress].map(([manual, row]) => [manual, manual === next ? { ...row, isOpen: false } : row])));
   await map.celebrate(passed, next, progress, isCurrent);
@@ -125,9 +130,11 @@ const showPhoto = url => {
 
 let shownToken; // de qué sesión son los datos en pantalla
 let lastLoad = 0;
+let hasPendingNews = false; // hay un nivel que celebrar, pero el mapa está oculto
 const load = async () => {
   const session = readSession();
   lastLoad += 1;
+  hasPendingNews = false;
   const id = lastLoad;
   const isCurrent = () => id === lastLoad && readSession()?.token === session.token;
   if (shownToken !== session?.token) clearProgress();
@@ -136,7 +143,7 @@ const load = async () => {
   if (!session) return;
   const seen = readSeen(session.usuario);
   if (byId('avance').hidden) {
-    notify('Cargando tu progreso…');
+    notify('Cargando tu progreso…', !byId('reintentar').hidden);
     if (seen) render(withProgress(seen));
   }
   try {
@@ -156,8 +163,12 @@ const load = async () => {
     render(progress);
     showProgress(progress);
     notify('');
+    const news = findNews(seen, progress);
+    // En la vista de lista la ceremonia espera: no se da por vista hasta abrir el mapa.
+    hasPendingNews = Boolean(news) && byId('mapa').hidden;
+    if (hasPendingNews) return;
     try { localStorage.setItem(SEEN_KEY, JSON.stringify(summary)); } catch { /* sin espacio: solo se pierde la animación */ }
-    await showNews(seen, progress, isCurrent);
+    if (news) await showNews(news, progress, isCurrent);
   } catch (error) {
     console.error(error);
     if (isCurrent()) notify('No se pudo cargar tu progreso. Sigue guardado en tu cuenta.', true);
@@ -220,7 +231,7 @@ const signOut = async () => {
 };
 
 byId('cuenta').addEventListener('click', () => (readSession() ? signOut() : startLogin()));
-byId('reintentar').addEventListener('click', () => { notify('Cargando tu progreso…'); load(); });
+byId('reintentar').addEventListener('click', () => { notify('Cargando tu progreso…', true); load(); });
 addEventListener('storage', event => { if (event.key === SESSION_KEY) { notify(''); load(); } });
 addEventListener('pageshow', () => finishLogin().then(load));
 
@@ -230,6 +241,7 @@ const showView = () => {
   byId('lista').hidden = !isList;
   byId('mapa').hidden = isList;
   byId('ver-lista').setAttribute('aria-pressed', String(isList));
+  if (!isList && hasPendingNews) load();
 };
 byId('ver-lista').addEventListener('click', () => {
   const url = new URL(location.href);
